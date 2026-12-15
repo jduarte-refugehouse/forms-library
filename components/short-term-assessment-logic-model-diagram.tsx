@@ -307,6 +307,7 @@ const ShortTermAssessmentLogicModel = () => {
               <p className="text-xs text-gray-500 text-center">STASS-Specific Measurables</p>
             </CardHeader>
             <CardContent className="space-y-2">
+              <div className="text-sm text-gray-700">• TBRI® training completed by staff and caregivers; TBRI® strategies documented in Service Plans</div>
               <div className="text-sm text-gray-700">• Number of STASS children served</div>
               <div className="bg-gradient-to-r from-amber-50 to-yellow-50 border-l-4 border-[#f59e0b] pl-3 py-2 rounded-r flex items-center justify-between">
                 <span className="text-sm text-gray-800 font-semibold">• Service Plans within 30 days (100%)</span>
@@ -396,7 +397,7 @@ const ShortTermAssessmentLogicModel = () => {
                       <strong className="text-xs text-[#f59e0b]">IMMEDIATE (Week 1)</strong>
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
-                      Stabilization achieved • Felt safety established • Basic needs met • Assessment planning begun
+                      Stabilization achieved • Felt safety established • Basic needs met • Assessment planning begun • Trust with caregiver begun (TBRI® Connecting)
                     </p>
                   </CardContent>
                 </Card>
@@ -408,7 +409,7 @@ const ShortTermAssessmentLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Assessments completed • CANS 3.0 administered • Data gathered & analyzed • Service Package
-                      identified
+                      identified • Self-regulation gains (TBRI® Empowering)
                     </p>
                   </CardContent>
                 </Card>
@@ -420,7 +421,7 @@ const ShortTermAssessmentLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Appropriate placement identified • Smooth transition achieved • Assessment data transferred •
-                      Family engaged in planning
+                      Family engaged in planning • Healthy behavior and relationships sustained (TBRI® Correcting)
                     </p>
                   </CardContent>
                 </Card>
@@ -620,6 +621,7 @@ const ShortTermAssessmentLogicModel = () => {
                   <li>• Transition planning quality</li>
                   <li>• Foster parent feedback on STASS-specific training</li>
                   <li>• Service Package matching accuracy</li>
+                  <li>• TBRI® fidelity review</li>
                 </ul>
               </CardContent>
             </Card>
@@ -640,6 +642,7 @@ const ShortTermAssessmentLogicModel = () => {
                   <li>• Family engagement strategy refinement</li>
                   <li>• Service Package determination criteria updates</li>
                   <li>• Annual Logic Model updates</li>
+                  <li>• TBRI® training and coaching adjustments</li>
                 </ul>
               </CardContent>
             </Card>

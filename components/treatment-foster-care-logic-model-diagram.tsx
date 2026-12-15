@@ -350,6 +350,7 @@ const TreatmentFosterCareLogicModel = () => {
               <p className="text-xs text-gray-500 text-center">TFC-Specific Measurables</p>
             </CardHeader>
             <CardContent className="space-y-2">
+              <div className="text-sm text-gray-700">• TBRI® training completed by staff and caregivers; TBRI® strategies documented in Service Plans</div>
               <div className="text-sm text-gray-700">• Number of TFC children served</div>
               <div className="text-sm text-gray-700">• Service Plans within 30 days (100%)</div>
               <div className="text-sm text-gray-700">• Service Plan reviews every 60 days (100%)</div>
@@ -447,7 +448,7 @@ const TreatmentFosterCareLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Crisis reduction ≥75% • CANS improvement 2+ areas • Medication stabilization • Consistent therapy
-                      engagement
+                      engagement • Felt safety and trust (TBRI® Connecting)
                     </p>
                   </CardContent>
                 </Card>
@@ -459,7 +460,7 @@ const TreatmentFosterCareLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Behavioral incidents ≥40% reduction • Functional improvement • 85% placement stability • Progress
-                      toward permanency
+                      toward permanency • Self-regulation gains (TBRI® Empowering)
                     </p>
                   </CardContent>
                 </Card>
@@ -471,7 +472,7 @@ const TreatmentFosterCareLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Service Plan goals achieved • Step-down to MH or Basic • Permanency achievement • Sustained
-                      stability
+                      stability • Healthy behavior and relationships sustained (TBRI® Correcting)
                     </p>
                   </CardContent>
                 </Card>

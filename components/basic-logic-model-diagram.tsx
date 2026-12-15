@@ -6,6 +6,8 @@ const LogicModel = () => {
       </h1>
       <p className="text-sm text-center mb-6">
         Compliant with T3C Blueprint, Texas Administrative Code Chapter 749, and RCC Requirements
+        <br />
+        Last Updated: December 15, 2026
       </p>
 
       <div className="flex flex-col">
@@ -105,9 +107,9 @@ const LogicModel = () => {
                 <li>Service Plans completed</li>
                 <li>CANS 3.0 assessments</li>
                 <li>Family outreach documented</li>
-                <li>Foster parent training hours</li>
+                <li>Foster parent TBRI® training hours</li>
                 <li>Intermittent care utilization</li>
-                <li>Treatment model fidelity</li>
+                <li>TBRI® treatment model fidelity</li>
                 <li>Service coordination data</li>
               </ul>
             </div>
@@ -123,8 +125,8 @@ const LogicModel = () => {
             <div className="bg-orange-100 p-2 rounded-lg mb-2">
               <h3 className="font-bold text-orange-800">SHORT-TERM</h3>
               <ul className="text-xs text-left list-disc pl-4">
-                <li>Improved regulation</li>
-                <li>Increased trust</li>
+                <li>Improved regulation (TBRI® Empowering)</li>
+                <li>Increased trust (TBRI® Connecting)</li>
                 <li>Decreased fear behaviors</li>
                 <li>Placement stability</li>
               </ul>
@@ -134,14 +136,14 @@ const LogicModel = () => {
               <ul className="text-xs text-left list-disc pl-4">
                 <li>Enhanced well-being</li>
                 <li>Strengthened family connections</li>
-                <li>Improved caregiver capacity</li>
+                <li>Improved caregiver capacity in TBRI®</li>
               </ul>
             </div>
             <div className="bg-orange-100 p-2 rounded-lg">
               <h3 className="font-bold text-orange-800">LONG-TERM</h3>
               <ul className="text-xs text-left list-disc pl-4">
                 <li>Permanency achievement</li>
-                <li>Trauma healing</li>
+                <li>Trauma healing through TBRI® relationships</li>
                 <li>System impact</li>
               </ul>
             </div>
@@ -162,6 +164,7 @@ const LogicModel = () => {
               <ul className="text-xs list-disc pl-4">
                 <li>Child outcomes tracking</li>
                 <li>Foster home-level analysis</li>
+                <li>TBRI® strategies documented</li>
                 <li>CANS 3.0 data utilization</li>
               </ul>
             </div>
@@ -177,7 +180,7 @@ const LogicModel = () => {
               <h3 className="font-bold text-center">Implementation Adjustments</h3>
               <ul className="text-xs list-disc pl-4">
                 <li>Service delivery refinement</li>
-                <li>Training enhancement</li>
+                <li>TBRI® training enhancement</li>
                 <li>Resource optimization</li>
               </ul>
             </div>

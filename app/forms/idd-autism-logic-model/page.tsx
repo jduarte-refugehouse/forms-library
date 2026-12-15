@@ -51,7 +51,7 @@ export default function IddAutismLogicModelPage() {
           <p className="text-sm text-gray-600 italic">"A home is in the heart of every child."</p>
           <div className="mt-4 pt-4 border-t border-gray-200 max-w-md mx-auto">
             <p className="text-sm text-gray-500">
-              <strong>Last Revised:</strong> September 2025
+              <strong>Last Updated:</strong> December 15, 2026
             </p>
           </div>
         </div>

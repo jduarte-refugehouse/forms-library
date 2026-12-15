@@ -327,6 +327,7 @@ const MentalBehavioralLogicModel = () => {
               <p className="text-xs text-gray-500 text-center">MH-Specific Measurables</p>
             </CardHeader>
             <CardContent className="space-y-2">
+              <div className="text-sm text-gray-700">• TBRI® training completed by staff and caregivers; TBRI® strategies documented in Service Plans</div>
               <div className="text-sm text-gray-700">• Number of MH children served</div>
               <div className="text-sm text-gray-700">• Service Plans completed within 90 days (100%)</div>
               <div className="text-sm text-gray-700">• CANS 3.0 completed every 90 days (100%)</div>
@@ -406,7 +407,7 @@ const MentalBehavioralLogicModel = () => {
                       <strong className="text-xs text-[#5E3989]">SHORT-TERM (90 days)</strong>
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
-                      Behavioral stabilization • Crisis reduction • Medication stability • Therapeutic engagement
+                      Behavioral stabilization • Crisis reduction • Medication stability • Therapeutic engagement • Felt safety and trust (TBRI® Connecting)
                     </p>
                   </CardContent>
                 </Card>
@@ -418,7 +419,7 @@ const MentalBehavioralLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       CANS improvement ≥20% • Treatment goals achieved • Family functioning improved • School
-                      performance gains
+                      performance gains • Self-regulation gains (TBRI® Empowering)
                     </p>
                   </CardContent>
                 </Card>
@@ -429,7 +430,7 @@ const MentalBehavioralLogicModel = () => {
                       <strong className="text-xs text-[#5E3989]">LONG-TERM (12+ months)</strong>
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
-                      Step-down to Basic package • Permanency achievement • Sustained stability • Community integration
+                      Step-down to Basic package • Permanency achievement • Sustained stability • Community integration • Healthy behavior and relationships sustained (TBRI® Correcting)
                     </p>
                   </CardContent>
                 </Card>
@@ -522,6 +523,7 @@ const MentalBehavioralLogicModel = () => {
                   <li>• Family engagement strategies</li>
                   <li>• Training enhancements for MH</li>
                   <li>• Annual Logic Model updates</li>
+                  <li>• TBRI® training and coaching adjustments</li>
                 </ul>
               </CardContent>
             </Card>

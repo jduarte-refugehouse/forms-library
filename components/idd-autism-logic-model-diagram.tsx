@@ -68,7 +68,7 @@ export function IddAutismLogicModelDiagram() {
         </CardHeader>
         <CardContent>
           <p className="text-gray-700 leading-relaxed">
-            To provide trauma-informed therapeutic foster care for children with DSM-5 diagnoses or pending diagnoses of
+            To provide trauma-informed, TBRI®-based therapeutic foster care for children with DSM-5 diagnoses or pending diagnoses of
             Intellectual or Developmental Disability and/or Autism Spectrum Disorder, delivering routine clinical
             intervention, structure, and therapeutic services to support daily activities while promoting development,
             independence, and permanency.
@@ -323,6 +323,7 @@ export function IddAutismLogicModelDiagram() {
               <p className="text-xs text-gray-500 text-center">IDD-Specific Measurables</p>
             </CardHeader>
             <CardContent className="space-y-2">
+              <div className="text-sm text-gray-700">• TBRI® training completed by staff and caregivers; TBRI® strategies documented in Service Plans</div>
               <div className="text-sm text-gray-700">• Number of IDD/Autism children served</div>
               <div className="text-sm text-gray-700">• Service Plans completed within 90 days (100%)</div>
               <div className="text-sm text-gray-700">• CANS 3.0 completed every 90 days (100%)</div>
@@ -394,7 +395,7 @@ export function IddAutismLogicModelDiagram() {
                       <strong className="text-xs text-[#5E3989]">SHORT-TERM (90 days)</strong>
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
-                      Behavioral stabilization • Routine establishment • Communication gains • Safety awareness
+                      Behavioral stabilization • Routine establishment • Communication gains • Safety awareness • Felt safety and trust (TBRI® Connecting)
                     </p>
                   </CardContent>
                 </Card>
@@ -406,7 +407,7 @@ export function IddAutismLogicModelDiagram() {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Developmental progress • Life skills improvement • Social engagement gains • Educational
-                      advancement
+                      advancement • Self-regulation gains (TBRI® Empowering)
                     </p>
                   </CardContent>
                 </Card>
@@ -417,7 +418,7 @@ export function IddAutismLogicModelDiagram() {
                       <strong className="text-xs text-[#5E3989]">LONG-TERM (12+ months)</strong>
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
-                      Maximum independence • Community integration • Sustained progress • Successful transitions
+                      Maximum independence • Community integration • Sustained progress • Successful transitions • Healthy behavior and relationships sustained (TBRI® Correcting)
                     </p>
                   </CardContent>
                 </Card>
@@ -507,6 +508,7 @@ export function IddAutismLogicModelDiagram() {
                   <li>• Family engagement strategies</li>
                   <li>• Training enhancements for IDD</li>
                   <li>• Annual Logic Model updates</li>
+                  <li>• TBRI® training and coaching adjustments</li>
                 </ul>
               </CardContent>
             </Card>

@@ -301,6 +301,7 @@ const SubstanceUseLogicModel = () => {
               <p className="text-xs text-gray-500 text-center">SU-Specific Measurables</p>
             </CardHeader>
             <CardContent className="space-y-2">
+              <div className="text-sm text-gray-700">• TBRI® training completed by staff and caregivers; TBRI® strategies documented in Service Plans</div>
               <div className="text-sm text-gray-700">• Number of SU children served</div>
               <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border-l-4 border-[#10b981] pl-3 py-2 rounded-r flex items-center justify-between">
                 <span className="text-sm text-gray-800 font-semibold">• SU assessments within 30 days (100%)</span>
@@ -367,7 +368,7 @@ const SubstanceUseLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Treatment engagement • Reduced substance use • Crisis reduction • CANS improvement • School
-                      stabilization
+                      stabilization • Felt safety and trust (TBRI® Connecting)
                     </p>
                   </CardContent>
                 </Card>
@@ -379,7 +380,7 @@ const SubstanceUseLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Sustained recovery periods • Placement stability (85%+) • Faster relapse recovery • Expanding coping
-                      skills
+                      skills • Self-regulation gains (TBRI® Empowering)
                     </p>
                   </CardContent>
                 </Card>
@@ -391,7 +392,7 @@ const SubstanceUseLogicModel = () => {
                     </div>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       Sustained recovery • Permanency achievement • Transition to Basic • Community connections • Family
-                      improvement
+                      improvement • Healthy behavior and relationships sustained (TBRI® Correcting)
                     </p>
                   </CardContent>
                 </Card>
@@ -553,6 +554,7 @@ const SubstanceUseLogicModel = () => {
                   <li>• MAT coordination (when applicable)</li>
                   <li>• Aftercare engagement rates</li>
                   <li>• Treatment model fidelity assessment</li>
+                  <li>• TBRI® fidelity review</li>
                 </ul>
               </CardContent>
             </Card>
@@ -573,6 +575,7 @@ const SubstanceUseLogicModel = () => {
                   <li>• Family engagement strategies</li>
                   <li>• Aftercare process refinements</li>
                   <li>• Annual Logic Model updates</li>
+                  <li>• TBRI® training and coaching adjustments</li>
                 </ul>
               </CardContent>
             </Card>
