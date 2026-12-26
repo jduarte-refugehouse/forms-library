@@ -24,7 +24,7 @@ A name in brackets means the line shows only for that package.
   _FC-04.1 §3.3_
 - 988 Suicide & Crisis Lifeline: 988  
   _T3C Crisis Response Training Curriculum, Third-Party Resources_
-- Refuge House: 1. The child's Case Specialist; 2. Treatment Manager; 3. Program Director  
+- Refuge House: 1. The child's Case Specialist; 2. Treatment Manager; 3. Program Director; 4. Executive Director  
   _Refuge House call order, 12/26/2026_
 - STAR Health Behavioral Health Crisis Line: 1-866-912-6283 (When it answers, press * (star).)  
   _Superior HealthPlan STAR Health crisis flyer, 10/2024_

@@ -46,6 +46,7 @@ export const CALL_ORDER: { role: string; display?: string; tel?: string }[] = [
   { role: "The child's Case Specialist" },
   { role: "Treatment Manager" },
   { role: "Program Director" },
+  { role: "Executive Director" },
 ]
 
 export interface Contact {
