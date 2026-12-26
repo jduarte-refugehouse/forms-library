@@ -24,8 +24,8 @@ A name in brackets means the line shows only for that package.
   _FC-04.1 §3.3_
 - 988 Suicide & Crisis Lifeline: 988  
   _T3C Crisis Response Training Curriculum, Third-Party Resources_
-- Refuge House On-Call: **NUMBER NEEDED**  
-  _FC-04.1 §3.3; FC-OC-01_
+- Refuge House: 1. The child's Case Specialist; 2. Treatment Manager; 3. Program Director  
+  _Refuge House call order, 12/26/2026_
 - STAR Health Behavioral Health Crisis Line: 1-866-912-6283 (When it answers, press * (star).)  
   _Superior HealthPlan STAR Health crisis flyer, 10/2024_
 - STAR Health Nurse Advice Line: 1-866-912-6283  
@@ -35,7 +35,7 @@ A name in brackets means the line shows only for that package.
 
 ## `danger`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
@@ -45,15 +45,15 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §3.2_
 - Stay with the child if you can do so safely.  
   _FC-04.1 §6.3_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Tell 911 how the child communicates, what sounds or touch upset them, and about any medical conditions. Send their communication device with them. **[IDD/Autism]**  
   _FC-04.1 §2.2; Crisis Training Curriculum 2B-3_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -77,7 +77,7 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -105,7 +105,7 @@ Any one of these is a 911 call:
 
 ## `medical911`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
@@ -113,15 +113,15 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §3.3, §4.2_
 - Stay with the child until help arrives.  
   _FC-04.1 §4.2_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Tell 911 how the child communicates, what sounds or touch upset them, and about any medical conditions. Send their communication device with them. **[IDD/Autism]**  
   _FC-04.1 §2.2; Crisis Training Curriculum 2B-3_
 - Follow the child's medical care protocol while you wait. **[IDD/Autism]**  
   _FC-IDD-01 §5.4_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -142,51 +142,55 @@ Call: Emergency services, Refuge House On-Call
 - Review the crisis and update the Personal Safety Plan within 3 business days.  
   _FC-04.1 §7.2_
 
-## `medicalSoon`: Call the nurse line
+## `medicalSoon`: Call the Case Specialist, then the nurse line
 
-Call: STAR Health Nurse Advice Line, Refuge House On-Call
+Call: Refuge House, STAR Health Nurse Advice Line
 
 **Do this now**
 
-- Call the nurse line and follow the nurse's advice.  
+- Call the Case Specialist first.  
+  _Refuge House call order, 12/26/2026_
+- Then call the nurse line and follow the nurse's advice. If you cannot reach Refuge House quickly, call the nurse line while you keep trying.  
   _T3C Professional Staffing Plan, Part E; Superior STAR Health crisis flyer_
 - Call 911 if the child gets worse or shows any emergency sign.  
   _FC-04.1 §3.3_
-- If the child is hurt badly enough to need a doctor, call Refuge House On-Call now. It may be a reportable injury.  
+- If the child is hurt badly enough to need a doctor, say so when you call. It may be a reportable injury.  
   _FC-SIR-01.1; TAC §749.503(a)(2)_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- If a new or changed medicine may be the cause, tell On-Call so the prescriber can be reached. **[Mental & Behavioral Health]**  
+- If a new or changed medicine may be the cause, tell the Case Specialist so the prescriber can be reached. **[Mental & Behavioral Health]**  
   _FC-MH-01 §5.3_
 - If this could be withdrawal, use the alcohol and drug path. Severe withdrawal is a 911 call. **[Substance Use]**  
   _FC-04.1 §4.1_
 - Tell the nurse the child's medical history may be incomplete. **[Short-Term Assessment]**  
   _FC-04.1 §2.2_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
 
 - Write down the symptoms, the times, and what the nurse said.  
   _FC-04.1 §7.1_
-- Tell your Case Manager what the nurse advised.  
+- Tell the Case Specialist what the nurse advised.  
   _FC-04.1 §3.2_
 
 **What Refuge House staff do next**
 
-- Case Manager decides with the caregiver whether this meets the serious incident standard.  
+- Case Specialist decides with the caregiver whether this meets the serious incident standard.  
   _FC-SIR-01.1; TAC §749.503(b)_
 
 **Then**
 
 - [ ] It is getting worse → `medical911`
 
-## `medicalRoutine`: Call the doctor's office when it opens
+## `medicalRoutine`: Call the Case Specialist, then the doctor's office
 
-Call: STAR Health Nurse Advice Line
+Call: Refuge House, STAR Health Nurse Advice Line
 
 **Do this now**
 
+- Call the Case Specialist first.  
+  _Refuge House call order, 12/26/2026_
 - Watch the child. If anything worsens, call the nurse line or 911.  
   _FC-04.1 §3.3; Superior STAR Health crisis flyer_
 - Make an appointment with the child's doctor.  
@@ -194,7 +198,7 @@ Call: STAR Health Nurse Advice Line
 
 **When everyone is safe**
 
-- Write down the symptoms and tell your Case Manager.  
+- Write down the symptoms and what the doctor says.  
   _FC-04.1 §7.1_
 
 **Then**
@@ -209,7 +213,7 @@ Call: STAR Health Nurse Advice Line
 
 ## `behavior911`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
@@ -219,15 +223,15 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §3.2_
 - Give the child space. Keep them in sight. Keep your voice low.  
   _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Tell 911 how the child communicates, what sounds or touch upset them, and about any medical conditions. Send their communication device with them. **[IDD/Autism]**  
   _FC-04.1 §2.2; Crisis Training Curriculum 2B-3_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -251,7 +255,7 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -269,7 +273,7 @@ These are the five levels on the Feelings Thermometer. If you are between two, p
 
 ## `level12`: Stay close and check in
 
-Call: Refuge House On-Call
+Call: Refuge House
 
 **Do this now**
 
@@ -290,7 +294,7 @@ Call: Refuge House On-Call
 
 **When everyone is safe**
 
-- Tell your Case Manager about any new trigger or warning sign.  
+- Tell the Case Specialist about any new trigger or warning sign.  
   _FC-04.1 §1.2_
 - Write down what helped, what did not, and the child's own words about what helps. It informs the assessment and goes with the child to the next home. **[Short-Term Assessment]**  
   _FC-04.1 §5.4; FC-STASS-01 §14.2_
@@ -301,7 +305,7 @@ Call: Refuge House On-Call
 
 ## `level3`: Slow things down
 
-Call: Refuge House On-Call
+Call: Refuge House
 
 **Do this now**
 
@@ -323,14 +327,14 @@ Call: Refuge House On-Call
   _FC-04.1 §2.2, §4.1_
 - Assume there is trauma you have not been told about. Try more than one approach and notice which one helps. **[Short-Term Assessment]**  
   _FC-04.1 §5.1_
-- If it is not settling, call Refuge House On-Call. You do not have to wait for it to get worse.  
+- If it is not settling, call the Case Specialist. You do not have to wait for it to get worse.  
   _FC-04.1 §3.2_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
 
-- Tell your Case Manager what set it off and what helped.  
+- Tell the Case Specialist what set it off and what helped.  
   _FC-04.1 §7.1_
 - Write down what helped, what did not, and the child's own words about what helps. It informs the assessment and goes with the child to the next home. **[Short-Term Assessment]**  
   _FC-04.1 §5.4; FC-STASS-01 §14.2_
@@ -340,13 +344,13 @@ Call: Refuge House On-Call
 - [ ] It is settling → `afterCrisis`
 - [ ] It is getting worse → `level4`
 
-## `level4`: Call Refuge House On-Call
+## `level4`: Call the Case Specialist
 
-Call: Refuge House On-Call, Emergency services
+Call: Refuge House, Emergency services
 
 **Do this now**
 
-- Call On-Call now. They can coach you by phone.  
+- Call the Case Specialist now. They can coach you by phone.  
   _FC-04.1 §3.2, §3.3_
 - Move to a safe, quiet space, or move others away.  
   _FC-04.1 §2.1, §3.2_
@@ -360,9 +364,9 @@ Call: Refuge House On-Call, Emergency services
   _Crisis Training Curriculum 2B-3_
 - Check for pain or illness: sudden start with no trigger, fever, vomiting, staring, a recent fall, or a medicine change in the last 72 hours. If you see any, go to the medical path. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-5_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Look for signs of alcohol or drug use or withdrawal: slurred speech, poor balance, shaking, confusion. If you see any, go to the alcohol and drug path. **[Substance Use]**  
   _FC-04.1 §2.2, §4.1_
@@ -382,7 +386,7 @@ Call: Refuge House On-Call, Emergency services
 
 **What Refuge House staff do next**
 
-- On-Call answers within 15 minutes, coaches by phone, and goes to the home within 1 hour if a call is not enough.  
+- Whoever takes the call answers within 15 minutes, coaches by phone, and goes to the home within 1 hour if a call is not enough.  
   _FC-04.1 §3.3_
 - Coordinate with emergency behavioral health services, and with the child's prescriber if medication may be involved. **[Mental & Behavioral Health]**  
   _FC-04.1 §3.3; FC-MH-01 §5.3_
@@ -392,7 +396,7 @@ Call: Refuge House On-Call, Emergency services
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -400,13 +404,13 @@ Call: Refuge House On-Call, Emergency services
 - [ ] It is settling → `afterCrisis`
 - [ ] It is getting worse → `level5`
 
-## `level5`: Call Refuge House On-Call now. Call 911 if anyone is in danger.
+## `level5`: Call the Case Specialist now. Call 911 if anyone is in danger.
 
-Call: Refuge House On-Call, Emergency services
+Call: Refuge House, Emergency services
 
 **Do this now**
 
-- Call On-Call now.  
+- Call the Case Specialist now.  
   _FC-04.1 §2.1, §3.2_
 - Call 911 if anyone is hurt or about to be.  
   _FC-04.1 §3.3_
@@ -422,13 +426,13 @@ Call: Refuge House On-Call, Emergency services
   _Crisis Training Curriculum 2B-3_
 - Check for pain or illness: sudden start with no trigger, fever, vomiting, staring, a recent fall, or a medicine change in the last 72 hours. If you see any, go to the medical path. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-5_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Look for signs of alcohol or drug use or withdrawal: slurred speech, poor balance, shaking, confusion. If you see any, go to the alcohol and drug path. **[Substance Use]**  
   _FC-04.1 §2.2, §4.1_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -442,7 +446,7 @@ Call: Refuge House On-Call, Emergency services
 
 **What Refuge House staff do next**
 
-- On-Call answers within 15 minutes and goes to the home within 1 hour if a call is not enough.  
+- Whoever takes the call answers within 15 minutes and goes to the home within 1 hour if a call is not enough.  
   _FC-04.1 §3.3_
 - Coordinate with emergency behavioral health services, and with the child's prescriber if medication may be involved. **[Mental & Behavioral Health]**  
   _FC-04.1 §3.3; FC-MH-01 §5.3_
@@ -452,7 +456,7 @@ Call: Refuge House On-Call, Emergency services
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -469,7 +473,7 @@ This includes a hold of less than a minute.
 
 ## `afterCrisis`: After the crisis
 
-Call: Refuge House On-Call
+Call: Refuge House
 
 **Do this now**
 
@@ -481,7 +485,7 @@ Call: Refuge House On-Call
   _FC-04.1 §7.1_
 - Tell Refuge House what happened if you have not already.  
   _FC-04.1 §3.2_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
@@ -507,14 +511,14 @@ Call: Refuge House On-Call
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 - Arrange added supports within 1 week: therapy, medication review, respite, training.  
   _FC-04.1 §7.2_
 
 ## `restraint`: After a restraint
 
-Call: Refuge House On-Call, Emergency services
+Call: Refuge House, Emergency services
 
 **Do this now**
 
@@ -522,13 +526,13 @@ Call: Refuge House On-Call, Emergency services
   _FC-16.06.1, During a Personal Restraint; FC-04.1 §3.4_
 - Watch the child for at least 15 minutes after letting go.  
   _FC-16.06.1, Immediately After the Restraint_
-- Call your Case Manager or On-Call right away, and never later than 2 hours.  
+- Call the Case Specialist right away, and never later than 2 hours.  
   _FC-04.1 §3.4; FC-16.06.1, Documentation_
 - Say so if the hold ran long, if anyone was hurt, or if it was not a hold you were trained to use. Those must be reported within 24 hours.  
   _FC-16.06.1, Documentation; TAC §749.503(e)(9)_
 - Ask for the Registered Nurse if the child has a medical condition. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-4; FC-IDD-01 §5.4_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
@@ -564,7 +568,7 @@ Call: Refuge House On-Call, Emergency services
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -582,7 +586,7 @@ Take every statement about suicide seriously. Stay with the child while you answ
 
 ## `suicide911`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call, 988 Suicide & Crisis Lifeline
+Call: Emergency services, Refuge House, 988 Suicide & Crisis Lifeline
 
 **Do this now**
 
@@ -592,11 +596,11 @@ Call: Emergency services, Refuge House On-Call, 988 Suicide & Crisis Lifeline
   _FC-04.1 §6.3, §11_
 - Move anything harmful out of reach if you can do it safely.  
   _FC-04.1 §6.3, §11_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Tell 911 how the child communicates, what sounds or touch upset them, and about any medical conditions. Send their communication device with them. **[IDD/Autism]**  
   _FC-04.1 §2.2; Crisis Training Curriculum 2B-3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -626,12 +630,12 @@ Call: Emergency services, Refuge House On-Call, 988 Suicide & Crisis Lifeline
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 ## `suicideHigh`: Stay with the child and call now
 
-Call: STAR Health Behavioral Health Crisis Line, 988 Suicide & Crisis Lifeline, Refuge House On-Call, Emergency services
+Call: Refuge House, STAR Health Behavioral Health Crisis Line, 988 Suicide & Crisis Lifeline, Emergency services
 
 **Do this now**
 
@@ -639,10 +643,10 @@ Call: STAR Health Behavioral Health Crisis Line, 988 Suicide & Crisis Lifeline, 
   _FC-04.1 §11; TAC §749.137(e)(1)(B)_
 - Say: "I'm glad you told me. We'll keep you safe." Do not promise to keep it secret.  
   _Crisis Training Curriculum 2A-2_
-- Call the crisis line with the child near you. 988 is there too, by call or text.  
+- Call the Case Specialist right away. Refuge House arranges the assessment.  
+  _FC-04.1 §11; Refuge House call order, 12/26/2026_
+- Then call the crisis line, or call or text 988. If no one at Refuge House answers quickly, do this first and keep trying.  
   _Superior STAR Health crisis flyer; Crisis Training Curriculum_
-- Call Refuge House On-Call right away. They arrange the assessment.  
-  _FC-04.1 §11; FC-OC-01.1 step 16_
 - Remove or lock up anything the child could use to hurt themselves.  
   _FC-04.1 §11; TAC §749.137(e)(1)(C)_
 - Listen. Do not ask about or discuss methods.  
@@ -651,11 +655,11 @@ Call: STAR Health Behavioral Health Crisis Line, 988 Suicide & Crisis Lifeline, 
   _FC-04.1 §11; TAC §749.137(e)(1)(D)_
 - Call 911 if the child tries to hurt themselves or you cannot keep them safe.  
   _FC-04.1 §3.3, §6.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -683,7 +687,7 @@ Call: STAR Health Behavioral Health Crisis Line, 988 Suicide & Crisis Lifeline, 
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -692,13 +696,13 @@ Call: STAR Health Behavioral Health Crisis Line, 988 Suicide & Crisis Lifeline, 
 
 ## `psychosis`: Call 911 if anyone may be in danger, or if you are not sure
 
-Call: Emergency services, Refuge House On-Call, STAR Health Behavioral Health Crisis Line
+Call: Emergency services, Refuge House, STAR Health Behavioral Health Crisis Line
 
 **Do this now**
 
 - Do not leave the child alone.  
   _FC-04.1 §6.3_
-- Call 911 if there is any danger. If there is none, call On-Call and the crisis line now.  
+- Call 911 if there is any danger. If there is none, call the Case Specialist, then the crisis line.  
   _FC-04.1 §6.3; Superior STAR Health crisis flyer_
 - Remove anything the child could use to hurt themselves or others.  
   _FC-04.1 §6.3_
@@ -710,7 +714,7 @@ Call: Emergency services, Refuge House On-Call, STAR Health Behavioral Health Cr
   _Crisis Training Curriculum 2B-5; FC-04.1 §2.2_
 - Hallucinations can be severe withdrawal. That is a 911 call. **[Substance Use]**  
   _FC-04.1 §4.1_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -736,12 +740,12 @@ Call: Emergency services, Refuge House On-Call, STAR Health Behavioral Health Cr
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 ## `panic`: Help the child feel safe, and call for support
 
-Call: STAR Health Behavioral Health Crisis Line, Refuge House On-Call
+Call: Refuge House, STAR Health Behavioral Health Crisis Line
 
 **Do this now**
 
@@ -749,7 +753,7 @@ Call: STAR Health Behavioral Health Crisis Line, Refuge House On-Call
   _FC-04.1 §3.2 (relaxation techniques)_
 - Move somewhere quiet. Ask for nothing.  
   _FC-04.1 §2.1_
-- Call the crisis line if it is not easing.  
+- If it is not easing, call the Case Specialist, then the crisis line.  
   _Superior STAR Health crisis flyer_
 - Trouble breathing that does not ease, chest pain or fainting is medical. Call 911.  
   _FC-04.1 §3.3; Crisis Training Curriculum 2B-5_
@@ -763,14 +767,14 @@ Call: STAR Health Behavioral Health Crisis Line, Refuge House On-Call
   _Crisis Training Curriculum 2B-5_
 - Look for signs of alcohol or drug use or withdrawal: slurred speech, poor balance, shaking, confusion. If you see any, go to the alcohol and drug path. **[Substance Use]**  
   _FC-04.1 §2.2, §4.1_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Assume there is trauma you have not been told about. Try more than one approach and notice which one helps. **[Short-Term Assessment]**  
   _FC-04.1 §5.1_
 
 **When everyone is safe**
 
-- Tell your Case Manager what set it off and what helped.  
+- Tell the Case Specialist what set it off and what helped.  
   _FC-04.1 §7.1_
 - Write down what helped, what did not, and the child's own words about what helps. It informs the assessment and goes with the child to the next home. **[Short-Term Assessment]**  
   _FC-04.1 §5.4; FC-STASS-01 §14.2_
@@ -783,7 +787,7 @@ Call: STAR Health Behavioral Health Crisis Line, Refuge House On-Call
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -804,7 +808,7 @@ Relapse is a clinical event, not misbehavior. The child's safety comes first.
 
 ## `overdose`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
@@ -816,13 +820,13 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §4.2 (recovery position)_
 - Do not leave the child alone. Stay until help arrives.  
   _FC-04.1 §4.2_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Tell responders what was taken, how much and when, if you know.  
   _FC-04.1 §4.2 (follow responder instructions)_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 
 **When everyone is safe**
@@ -834,7 +838,7 @@ Call: Emergency services, Refuge House On-Call
 
 **What Refuge House staff do next**
 
-- On-Call goes to the home or hospital and tells the Treatment Director.  
+- Refuge House goes to the home or hospital and tells the Treatment Director.  
   _FC-04.1 §4.2_
 - Treatment Director consults within 4 hours and coordinates with treatment providers.  
   _FC-04.1 §4.2_
@@ -845,7 +849,7 @@ Call: Emergency services, Refuge House On-Call
 
 ## `withdrawalSevere`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
@@ -853,13 +857,13 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §4.1; FC-SU-01 §5.6, §15.3_
 - Stay with the child and watch for seizures.  
   _FC-SU-01 §15.3; FC-04.1 §4.2_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Tell responders what was used and when it was last used, if you know.  
   _FC-04.1 §4.2 (follow responder instructions)_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 
 **When everyone is safe**
@@ -869,7 +873,7 @@ Call: Emergency services, Refuge House On-Call
 
 **What Refuge House staff do next**
 
-- On-Call tells the Treatment Director and coordinates with medical providers.  
+- Refuge House tells the Treatment Director and coordinates with medical providers.  
   _FC-04.1 §4.2_
 - Report the serious incident: verbal report to the SSCC within 12 hours; written report through the Texas Provider Gateway within 24 hours.  
   _FC-04.1 §14; FC-SIR-01.1_
@@ -878,23 +882,23 @@ Call: Emergency services, Refuge House On-Call
 
 ## `intoxicated`: Get medical advice now, and stay with the child
 
-Call: STAR Health Nurse Advice Line, Refuge House On-Call, Emergency services
+Call: Refuge House, STAR Health Nurse Advice Line, Emergency services
 
 **Do this now**
 
 - Call 911 if the child cannot be woken, has trouble breathing, or gets worse.  
   _FC-04.1 §4.1, §4.2_
-- Call the nurse line for a medical assessment.  
+- Call the Case Specialist.  
+  _FC-04.1 §4.3; Refuge House call order, 12/26/2026_
+- Then call the nurse line for a medical assessment. Do not wait for a call back.  
   _FC-04.1 §4.1; T3C Professional Staffing Plan, Part E_
 - Stay with the child and keep checking on them.  
   _FC-04.1 §4.1; FC-SU-01 §5.6_
-- Call Refuge House On-Call.  
-  _FC-04.1 §4.3_
 - Keep calm. No lecture, no punishment.  
   _FC-04.1 §4.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 
 **When everyone is safe**
@@ -913,23 +917,23 @@ Call: STAR Health Nurse Advice Line, Refuge House On-Call, Emergency services
 
 - [ ] It is getting worse → `overdose`
 
-## `withdrawalMild`: Call the nurse line, and watch closely
+## `withdrawalMild`: Call the Case Specialist and the nurse line, and watch closely
 
-Call: STAR Health Nurse Advice Line, Refuge House On-Call, Emergency services
+Call: Refuge House, STAR Health Nurse Advice Line, Emergency services
 
 **Do this now**
 
-- Call the nurse line and follow the nurse's advice.  
+- Call the Case Specialist.  
+  _FC-04.1 §4.3; Refuge House call order, 12/26/2026_
+- Then call the nurse line and follow the nurse's advice. Do not wait for a call back.  
   _FC-04.1 §4.3 (determine if medical evaluation is needed)_
 - Withdrawal can turn severe. Call 911 for a seizure, severe shaking, hallucinations, extreme agitation or vomiting.  
   _FC-04.1 §4.1_
 - Stay with the child.  
   _FC-04.1 §4.2_
-- Call Refuge House On-Call.  
-  _FC-04.1 §4.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 
 **When everyone is safe**
@@ -948,9 +952,9 @@ Call: STAR Health Nurse Advice Line, Refuge House On-Call, Emergency services
 
 - [ ] It is getting worse → `withdrawalSevere`
 
-## `relapse`: Call Refuge House On-Call
+## `relapse`: Call the Case Specialist
 
-Call: Refuge House On-Call, STAR Health Nurse Advice Line
+Call: Refuge House, STAR Health Nurse Advice Line
 
 **Do this now**
 
@@ -958,11 +962,11 @@ Call: Refuge House On-Call, STAR Health Nurse Advice Line
   _FC-04.1 §4.3_
 - Stay calm and kind. Do not lecture, punish or show disappointment.  
   _FC-04.1 §4.3_
-- Call your Case Manager or On-Call.  
+- Call the Case Specialist.  
   _FC-04.1 §4.3_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 
 **When everyone is safe**
@@ -985,9 +989,9 @@ Call: Refuge House On-Call, STAR Health Nurse Advice Line
 
 - [ ] The child is getting worse → `substance`
 
-## `craving`: Stay close, and call Refuge House
+## `craving`: Stay close, and call the Case Specialist
 
-Call: Refuge House On-Call
+Call: Refuge House
 
 **Do this now**
 
@@ -997,11 +1001,11 @@ Call: Refuge House On-Call
   _FC-04.1 §4.1_
 - Secure medicines and anything else that could be misused.  
   _FC-04.1 §4.4_
-- Call your Case Manager or On-Call. Do not wait for a relapse.  
+- Call the Case Specialist. Do not wait for a relapse.  
   _FC-04.1 §4.1, §4.4_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
-- Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
+- Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call. **[Substance Use]**  
   _T3C Blueprint p.62; FC-SU-01 §5.6, §6.4_
 
 **When everyone is safe**
@@ -1034,13 +1038,13 @@ The times on the next screen are the latest you may call. You never have to wait
 
 ## `missingNow`: Call 911 now
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
 - Call 911 now. Do not finish searching first.  
   _FC-04.1 §12; TAC §749.503(a)(8), (10)_
-- Call Refuge House On-Call right after.  
+- Call the Case Specialist right after.  
   _FC-04.1 §12_
 - Keep searching while you wait, and keep your phone free.  
   _FC-SIR-01.1; TAC §749.513 (efforts to locate)_
@@ -1048,7 +1052,7 @@ Call: Emergency services, Refuge House On-Call
   _FC-SIR-01.1; TAC §749.513 (efforts to locate)_
 - Tell police how the child communicates and what draws or frightens them. **[IDD/Autism]**  
   _FC-04.1 §2.2; FC-IDD-01 §5.5_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -1077,19 +1081,19 @@ Call: Emergency services, Refuge House On-Call
 
 ## `missing612`: Search now. Call 911 within 2 hours at the latest.
 
-Call: Emergency services, Refuge House On-Call
+Call: Refuge House, Emergency services
 
 **Do this now**
 
 - Search the home and nearby. Call friends and the places they go.  
   _FC-SIR-01.1; TAC §749.513 (efforts to locate)_
-- Call Refuge House On-Call now, while you search.  
+- Call the Case Specialist now, while you search.  
   _FC-04.1 §12_
 - Call 911 as soon as you are worried, and no later than 2 hours after you found the child gone.  
   _FC-04.1 §12; TAC §749.503(a)(9)_
 - Call 911 now if the child cannot keep themselves safe outdoors or near water or traffic. **[IDD/Autism]**  
   _FC-04.1 §3.3; FC-IDD-01 §5.5_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -1117,13 +1121,13 @@ Call: Emergency services, Refuge House On-Call
 - [ ] The child is back → `returned`
 - [ ] Something has changed. I need to call now → `missingNow`
 
-## `missing13`: Call Refuge House now. Call 911 within 6 hours at the latest.
+## `missing13`: Call the Case Specialist now. Call 911 within 6 hours at the latest.
 
-Call: Refuge House On-Call, Emergency services
+Call: Refuge House, Emergency services
 
 **Do this now**
 
-- Call Refuge House On-Call now. They help you decide when to call police.  
+- Call the Case Specialist now. They help you decide when to call police.  
   _FC-04.1 §12_
 - Try the child's phone, friends, and the places they go.  
   _FC-SIR-01.1; TAC §749.513 (efforts to locate)_
@@ -1131,11 +1135,11 @@ Call: Refuge House On-Call, Emergency services
   _FC-04.1 §12; TAC §749.503(a)(10)_
 - Call 911 now if you learn the child may have been taken, may be trafficked, or does not mean to come back.  
   _FC-04.1 §12; TAC §749.503(a)(10)_
-- Tell On-Call if the child may have left to use substances. **[Substance Use]**  
+- Tell the Case Specialist if the child may have left to use substances. **[Substance Use]**  
   _FC-04.1 §4.1_
 - Call 911 now if the child cannot keep themselves safe outdoors or near water or traffic. **[IDD/Autism]**  
   _FC-04.1 §3.3; FC-IDD-01 §5.5_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
@@ -1165,7 +1169,7 @@ Call: Refuge House On-Call, Emergency services
 
 ## `returned`: The child is back
 
-Call: Refuge House On-Call, Emergency services
+Call: Refuge House, Emergency services
 
 **Do this now**
 
@@ -1173,13 +1177,13 @@ Call: Refuge House On-Call, Emergency services
   _FC-04.1 §7.1_
 - Check for injury or illness. Call 911 if it is an emergency.  
   _FC-04.1 §3.3, §7.1_
-- Tell On-Call right away, and tell police if you called them.  
+- Tell the Case Specialist right away, and tell police if you called them.  
   _FC-04.1 §12; FC-SIR-01.1_
 - If the child says someone hurt or used them, listen. Then go to the abuse and trafficking path.  
   _FC-04.1 §12_
 - Check for signs of substance use. **[Substance Use]**  
   _FC-04.1 §4.1_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
@@ -1199,7 +1203,7 @@ Call: Refuge House On-Call, Emergency services
   _FC-SIR-01.1; TAC §749.503(c), §749.513_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -1216,7 +1220,7 @@ You do not need proof, and you do not need permission. You report it yourself.
 
 ## `abuse`: Call the Abuse Hotline now
 
-Call: Texas Abuse and Neglect Hotline, Refuge House On-Call, Emergency services
+Call: Texas Abuse and Neglect Hotline, Refuge House, Emergency services
 
 **Do this now**
 
@@ -1226,9 +1230,9 @@ Call: Texas Abuse and Neglect Hotline, Refuge House On-Call, Emergency services
   _FC-SIR-01.1, Mandatory Direct Reporting; FC-04.1 §14_
 - Write down the reference number, the name or ID of the person you spoke to, and the time.  
   _FC-SIR-01.1, Mandatory Direct Reporting_
-- Then call Refuge House On-Call.  
+- Then call the Case Specialist.  
   _FC-SIR-01.1, Workflow_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
@@ -1247,7 +1251,7 @@ Call: Texas Abuse and Neglect Hotline, Refuge House On-Call, Emergency services
 
 ## `trafficking`: Call 911 and the Abuse Hotline now
 
-Call: Emergency services, Texas Abuse and Neglect Hotline, Refuge House On-Call
+Call: Emergency services, Texas Abuse and Neglect Hotline, Refuge House
 
 **Do this now**
 
@@ -1257,11 +1261,11 @@ Call: Emergency services, Texas Abuse and Neglect Hotline, Refuge House On-Call
   _FC-04.1 §12, §14_
 - Write down the reference number, the name or ID of the person you spoke to, and the time.  
   _FC-SIR-01.1, Mandatory Direct Reporting_
-- Call Refuge House On-Call.  
+- Call the Case Specialist.  
   _FC-SIR-01.1, Workflow; FC-OC-01.1 step 17_
 - Keep the child with you. Do not blame or question them.  
   _FC-04.1 §7.1_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
@@ -1285,7 +1289,7 @@ Call: Emergency services, Texas Abuse and Neglect Hotline, Refuge House On-Call
 
 ## `home911`: Get everyone out or to safety, then call 911
 
-Call: Emergency services, Refuge House On-Call
+Call: Emergency services, Refuge House
 
 **Do this now**
 
@@ -1293,7 +1297,7 @@ Call: Emergency services, Refuge House On-Call
   _FC-04.1 §13 (home emergency plan)_
 - Call 911.  
   _FC-04.1 §3.3_
-- Call Refuge House On-Call as soon as you have called 911.  
+- As soon as you have called 911, call the Case Specialist.  
   _FC-04.1 §4.2, §6.3_
 - Bring medicines, medical equipment and communication devices if you can do it safely. **[IDD/Autism]**  
   _FC-04.1 §13 (medical and sensory needs)_
@@ -1308,15 +1312,15 @@ Call: Emergency services, Refuge House On-Call
 - Report a home that is unsafe or must close to Child Care Regulation and parents within 24 hours, and to the SSCC and DFPS as soon as possible, no later than 24 hours.  
   _TAC §749.503(e)(1), (2); FC-04.1 §14_
 
-## `homeProblem`: Call Refuge House
+## `homeProblem`: Call the Case Specialist
 
-Call: Refuge House On-Call
+Call: Refuge House
 
 **Do this now**
 
 - Keep the children away from the hazard.  
   _FC-04.1 §3.2_
-- Call your Case Manager or On-Call and make a plan together.  
+- Call the Case Specialist and make a plan together.  
   _FC-OC-01.1 step 23_
 
 **When everyone is safe**
@@ -1354,13 +1358,13 @@ Signs it may be medical:
 - [ ] No, but something is wrong → `unsureCall`
 - [ ] No, the child is upset or escalating → `behavior`
 
-## `unsureCall`: Call Refuge House On-Call and talk it through
+## `unsureCall`: Call the Case Specialist and talk it through
 
-Call: Refuge House On-Call, STAR Health Behavioral Health Crisis Line, Emergency services
+Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency services
 
 **Do this now**
 
-- Call On-Call and describe what you see. You do not need to know what it is.  
+- Call the Case Specialist and describe what you see. You do not need to know what it is.  
   _FC-04.1 §3.2, §3.3_
 - Stay close and watch the child.  
   _FC-04.1 §5.1, §5.2_
@@ -1370,7 +1374,7 @@ Call: Refuge House On-Call, STAR Health Behavioral Health Crisis Line, Emergency
   _FC-04.1 §5.1_
 - Tell whoever answers that this is an assessment placement and much of the child's history may be unknown. **[Short-Term Assessment]**  
   _FC-04.1 §5.5_
-- In the first 48 hours, supervise more closely and report what you see to the Case Manager every day. **[Short-Term Assessment]**  
+- In the first 48 hours, supervise more closely and report what you see to the Case Specialist every day. **[Short-Term Assessment]**  
   _FC-04.1 §5.2_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
   _FC-04.1 §2.3; FC-IDD-01 §5.5; Crisis Training Curriculum 2B-2_
@@ -1378,11 +1382,11 @@ Call: Refuge House On-Call, STAR Health Behavioral Health Crisis Line, Emergency
   _Crisis Training Curriculum 2B-3_
 - Check for pain or illness: sudden start with no trigger, fever, vomiting, staring, a recent fall, or a medicine change in the last 72 hours. If you see any, go to the medical path. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-5_
-- Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
+- Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package. **[IDD/Autism]**  
   _T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3_
 - Look for signs of alcohol or drug use or withdrawal: slurred speech, poor balance, shaking, confusion. If you see any, go to the alcohol and drug path. **[Substance Use]**  
   _FC-04.1 §2.2, §4.1_
-- Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
   _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
 
 **When everyone is safe**
@@ -1402,7 +1406,7 @@ Call: Refuge House On-Call, STAR Health Behavioral Health Crisis Line, Emergency
   _FC-04.1 §7.2; FC-MH-01 §5.3_
 - Tell the child's treating therapist within 24 hours. Treatment Director reviews within 3 business days. Include this crisis in the 60-day pattern review and step-down planning. **[Treatment Foster Family Care]**  
   _FC-04.1 §6.4, §6.5, §6.6_
-- Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
+- Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary. **[Short-Term Assessment]**  
   _FC-04.1 §5.4, §5.5_
 
 **Then**
@@ -1426,5 +1430,5 @@ Call: Refuge House On-Call, STAR Health Behavioral Health Crisis Line, Emergency
   _Crisis Training Curriculum, Module 1 (policy maximum is 30; stricter figure shown)_
 - Never face-down or face-up. Never arms behind the back, pressure points, tying, locking a child in a room, or medicine to control behavior.  
   _FC-16.06, Prohibited Forms_
-- Touch can make overload worse. Clear the space around the child instead when you can, and call On-Call sooner. **[IDD/Autism]**  
+- Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-4_

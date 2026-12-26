@@ -154,7 +154,7 @@ export default function CrisisDecisionTool() {
       : "border-2 border-[#5E3989] bg-white text-[#5E3989] hover:bg-purple-50"
     return (
       <li key={id} className="rounded-lg border border-gray-300 bg-white p-4">
-        <p className="font-semibold text-gray-900">{c.name}</p>
+        <p className="font-semibold text-gray-900">{c.order ? `${c.name}: call in this order` : c.name}</p>
         {c.tel ? (
           <div className="mt-2 flex flex-wrap gap-2">
             <a href={`tel:${c.tel}`} className={`inline-flex min-h-12 items-center gap-2 rounded-lg px-4 py-3 text-lg font-bold ${callClass} ${FOCUS}`}>
@@ -169,10 +169,23 @@ export default function CrisisDecisionTool() {
             )}
           </div>
         ) : (
-          <p className="mt-2 rounded-lg border-2 border-dashed border-gray-500 px-4 py-3 text-base font-semibold text-gray-900">
-            Call the on-call number Refuge House gave you.
-            <span className="block text-sm font-normal text-gray-700">Preview: the number will appear here before the tool is put to use.</span>
-          </p>
+          <ol className="mt-2 space-y-2">
+            {c.order?.map((p, i) => (
+              <li key={p.role} className="flex flex-wrap items-center justify-between gap-2 py-1 text-lg font-semibold text-gray-900">
+                <span className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#5E3989] text-base text-white">
+                    {i + 1}
+                  </span>
+                  {p.role}
+                </span>
+                {p.tel && (
+                  <a href={`tel:${p.tel}`} className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 font-bold ${callClass} ${FOCUS}`}>
+                    <Phone size={18} className="shrink-0" aria-hidden="true" /> Call {p.display}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
         )}
         {c.dial && <p className="mt-2 text-base font-semibold text-gray-900">{c.dial}</p>}
         {c.note && <p className="mt-2 text-sm text-gray-700">{c.note}</p>}

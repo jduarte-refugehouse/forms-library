@@ -36,14 +36,26 @@ export const PACKAGES: { id: PackageChoice; label: string; detail?: string; appl
 // Contacts
 // ---------------------------------------------------------------------------
 
-export type ContactId = "911" | "oncall" | "starCrisis" | "starNurse" | "988" | "hotline"
+export type ContactId = "911" | "rh" | "starCrisis" | "starNurse" | "988" | "hotline"
+
+// WHO TO CALL AT REFUGE HOUSE (current practice, 12/26/2026)
+// Every first call starts with the Case Specialist, then falls back in this order.
+// The exception is a true emergency: 911 first, then this list.
+// This is the only place the order is set. Add display/tel to show a call button.
+export const CALL_ORDER: { role: string; display?: string; tel?: string }[] = [
+  { role: "The child's Case Specialist" },
+  { role: "Treatment Manager" },
+  { role: "Program Director" },
+]
 
 export interface Contact {
   name: string
-  /** null = not supplied yet. The screen then tells the caregiver to use the number they were given. */
+  /** null = no single number. */
   display: string | null
   tel: string | null
   sms?: string
+  /** People to try, in order. */
+  order?: typeof CALL_ORDER
   /** What to press once the line answers. */
   dial?: string
   note?: string
@@ -52,12 +64,13 @@ export interface Contact {
 
 export const CONTACTS: Record<ContactId, Contact> = {
   "911": { name: "Emergency services", display: "911", tel: "911", src: "FC-04.1 §3.3" },
-  oncall: {
-    name: "Refuge House On-Call",
-    display: null, // Jeannie to supply. Example: display "555-555-0100", tel "+15555550100"
+  rh: {
+    name: "Refuge House",
+    display: null,
     tel: null,
-    note: "Answers day and night. Expect a call back within 15 minutes, and someone in person within 1 hour if a call is not enough.",
-    src: "FC-04.1 §3.3; FC-OC-01",
+    order: CALL_ORDER,
+    note: "Use the numbers Refuge House gave you. If one does not answer, go straight to the next. Do not wait for a call back.",
+    src: "Refuge House call order, 12/26/2026",
   },
   starCrisis: {
     name: "STAR Health Behavioral Health Crisis Line",
@@ -141,7 +154,7 @@ export type Step = Question | Outcome
 // ---------------------------------------------------------------------------
 
 const CALL_ONCALL_AFTER_911: Item = {
-  text: "Call Refuge House On-Call as soon as you have called 911.",
+  text: "As soon as you have called 911, call the Case Specialist.",
   src: "FC-04.1 §4.2, §6.3",
 }
 const OTHERS_SAFE: Item = { text: "Move the other children to a safe place.", src: "FC-04.1 §3.2" }
@@ -151,17 +164,17 @@ const TELL_911_IDD: Item = {
   only: ["idd"],
 }
 const ASK_RN: Item = {
-  text: "Ask On-Call to bring in the Registered Nurse. A nurse is available 24 hours a day for this package.",
+  text: "Ask Refuge House to bring in the Registered Nurse. A nurse is available 24 hours a day for this package.",
   src: "T3C Blueprint p.127; FC-IDD-01 §5.4; FC-04.1 §3.3",
   only: ["idd"],
 }
 const ASK_THERAPIST: Item = {
-  text: "Ask On-Call to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package.",
+  text: "Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package.",
   src: "T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3",
   only: ["tffc"],
 }
 const ASK_LCDC: Item = {
-  text: "Ask On-Call to bring in the on-call chemical dependency counselor. This never delays a 911 call.",
+  text: "Ask Refuge House to bring in the on-call chemical dependency counselor. This never delays a 911 call.",
   src: "T3C Blueprint p.62; FC-SU-01 §5.6, §6.4",
   only: ["su"],
 }
@@ -198,7 +211,7 @@ const STAFF_TFFC: Item = {
   only: ["tffc"],
 }
 const STAFF_STASS: Item = {
-  text: "Case Manager reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary.",
+  text: "Case Specialist reviews within 24 hours for what it says about the package recommendation, and carries it into the Transition Summary.",
   src: "FC-04.1 §5.4, §5.5",
   only: ["stass"],
 }
@@ -264,7 +277,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     now: [
       { text: "Call 911.", src: "FC-04.1 §3.3" },
       OTHERS_SAFE,
@@ -310,7 +323,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     now: [
       { text: "Call 911 and follow what they tell you.", src: "FC-04.1 §3.3, §4.2" },
       { text: "Stay with the child until help arrives.", src: "FC-04.1 §4.2" },
@@ -331,39 +344,41 @@ export const STEPS: Record<string, Step> = {
   },
   medicalSoon: {
     kind: "outcome",
-    title: "Call the nurse line",
+    title: "Call the Case Specialist, then the nurse line",
     tone: "orange",
-    contacts: ["starNurse", "oncall"],
+    contacts: ["rh", "starNurse"],
     now: [
-      { text: "Call the nurse line and follow the nurse's advice.", src: "T3C Professional Staffing Plan, Part E; Superior STAR Health crisis flyer" },
+      { text: "Call the Case Specialist first.", src: "Refuge House call order, 12/26/2026" },
+      { text: "Then call the nurse line and follow the nurse's advice. If you cannot reach Refuge House quickly, call the nurse line while you keep trying.", src: "T3C Professional Staffing Plan, Part E; Superior STAR Health crisis flyer" },
       { text: "Call 911 if the child gets worse or shows any emergency sign.", src: "FC-04.1 §3.3" },
-      { text: "If the child is hurt badly enough to need a doctor, call Refuge House On-Call now. It may be a reportable injury.", src: "FC-SIR-01.1; TAC §749.503(a)(2)" },
+      { text: "If the child is hurt badly enough to need a doctor, say so when you call. It may be a reportable injury.", src: "FC-SIR-01.1; TAC §749.503(a)(2)" },
       ASK_RN,
-      { text: "If a new or changed medicine may be the cause, tell On-Call so the prescriber can be reached.", src: "FC-MH-01 §5.3", only: ["mbh"] },
+      { text: "If a new or changed medicine may be the cause, tell the Case Specialist so the prescriber can be reached.", src: "FC-MH-01 §5.3", only: ["mbh"] },
       { text: "If this could be withdrawal, use the alcohol and drug path. Severe withdrawal is a 911 call.", src: "FC-04.1 §4.1", only: ["su"] },
       { text: "Tell the nurse the child's medical history may be incomplete.", src: "FC-04.1 §2.2", only: ["stass"] },
       ASK_THERAPIST,
     ],
     after: [
       { text: "Write down the symptoms, the times, and what the nurse said.", src: "FC-04.1 §7.1" },
-      { text: "Tell your Case Manager what the nurse advised.", src: "FC-04.1 §3.2" },
+      { text: "Tell the Case Specialist what the nurse advised.", src: "FC-04.1 §3.2" },
     ],
     staff: [
-      { text: "Case Manager decides with the caregiver whether this meets the serious incident standard.", src: "FC-SIR-01.1; TAC §749.503(b)" },
+      { text: "Case Specialist decides with the caregiver whether this meets the serious incident standard.", src: "FC-SIR-01.1; TAC §749.503(b)" },
     ],
     next: [{ label: "It is getting worse", to: "medical911", tone: "red" }],
   },
   medicalRoutine: {
     kind: "outcome",
-    title: "Call the doctor's office when it opens",
+    title: "Call the Case Specialist, then the doctor's office",
     tone: "green",
-    contacts: ["starNurse"],
+    contacts: ["rh", "starNurse"],
     now: [
+      { text: "Call the Case Specialist first.", src: "Refuge House call order, 12/26/2026" },
       { text: "Watch the child. If anything worsens, call the nurse line or 911.", src: "FC-04.1 §3.3; Superior STAR Health crisis flyer" },
       { text: "Make an appointment with the child's doctor.", src: "Superior STAR Health crisis flyer" },
     ],
     after: [
-      { text: "Write down the symptoms and tell your Case Manager.", src: "FC-04.1 §7.1" },
+      { text: "Write down the symptoms and what the doctor says.", src: "FC-04.1 §7.1" },
     ],
     staff: [],
     next: [{ label: "It is getting worse", to: "medical", tone: "orange" }],
@@ -383,7 +398,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     holds: true,
     now: [
       { text: "Call 911 when you cannot keep everyone safe.", src: "FC-04.1 §3.3; FC-16.06, Authorized Use" },
@@ -415,7 +430,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Stay close and check in",
     tone: "green",
-    contacts: ["oncall"],
+    contacts: ["rh"],
     strategies: true,
     now: [
       { text: "Check in often, and name the feeling: \"That was hard.\"", src: "FC-04.1 §2.1" },
@@ -424,7 +439,7 @@ export const STEPS: Record<string, Step> = {
       ...IDD_CALM,
       STASS_CALM,
     ],
-    after: [{ text: "Tell your Case Manager about any new trigger or warning sign.", src: "FC-04.1 §1.2" }, STASS_WRITE],
+    after: [{ text: "Tell the Case Specialist about any new trigger or warning sign.", src: "FC-04.1 §1.2" }, STASS_WRITE],
     staff: [],
     next: [{ label: "It is getting bigger", to: "level", tone: "orange" }],
   },
@@ -432,7 +447,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Slow things down",
     tone: "yellow",
-    contacts: ["oncall"],
+    contacts: ["rh"],
     strategies: true,
     now: [
       { text: "Give space, and keep one calm person nearby.", src: "FC-04.1 §2.1" },
@@ -442,10 +457,10 @@ export const STEPS: Record<string, Step> = {
       ...IDD_CALM,
       SU_CHECK,
       STASS_CALM,
-      { text: "If it is not settling, call Refuge House On-Call. You do not have to wait for it to get worse.", src: "FC-04.1 §3.2" },
+      { text: "If it is not settling, call the Case Specialist. You do not have to wait for it to get worse.", src: "FC-04.1 §3.2" },
       ASK_THERAPIST,
     ],
-    after: [{ text: "Tell your Case Manager what set it off and what helped.", src: "FC-04.1 §7.1" }, STASS_WRITE],
+    after: [{ text: "Tell the Case Specialist what set it off and what helped.", src: "FC-04.1 §7.1" }, STASS_WRITE],
     staff: [],
     next: [
       { label: "It is settling", to: "afterCrisis", tone: "green" },
@@ -454,12 +469,12 @@ export const STEPS: Record<string, Step> = {
   },
   level4: {
     kind: "outcome",
-    title: "Call Refuge House On-Call",
+    title: "Call the Case Specialist",
     tone: "orange",
-    contacts: ["oncall", "911"],
+    contacts: ["rh", "911"],
     strategies: true,
     now: [
-      { text: "Call On-Call now. They can coach you by phone.", src: "FC-04.1 §3.2, §3.3" },
+      { text: "Call the Case Specialist now. They can coach you by phone.", src: "FC-04.1 §3.2, §3.3" },
       { text: "Move to a safe, quiet space, or move others away.", src: "FC-04.1 §2.1, §3.2" },
       { text: "Say very little. Stay calm and near.", src: "FC-04.1 §2.1" },
       { text: "Ask for nothing except safety.", src: "FC-04.1 §2.1" },
@@ -473,7 +488,7 @@ export const STEPS: Record<string, Step> = {
     ],
     after: [WRITE_IT_UP, STASS_WRITE],
     staff: [
-      { text: "On-Call answers within 15 minutes, coaches by phone, and goes to the home within 1 hour if a call is not enough.", src: "FC-04.1 §3.3" },
+      { text: "Whoever takes the call answers within 15 minutes, coaches by phone, and goes to the home within 1 hour if a call is not enough.", src: "FC-04.1 §3.3" },
       STAFF_MBH_COORD,
       ...FOLLOW_UP_STAFF,
     ],
@@ -484,12 +499,12 @@ export const STEPS: Record<string, Step> = {
   },
   level5: {
     kind: "outcome",
-    title: "Call Refuge House On-Call now. Call 911 if anyone is in danger.",
+    title: "Call the Case Specialist now. Call 911 if anyone is in danger.",
     tone: "red",
-    contacts: ["oncall", "911"],
+    contacts: ["rh", "911"],
     holds: true,
     now: [
-      { text: "Call On-Call now.", src: "FC-04.1 §2.1, §3.2" },
+      { text: "Call the Case Specialist now.", src: "FC-04.1 §2.1, §3.2" },
       { text: "Call 911 if anyone is hurt or about to be.", src: "FC-04.1 §3.3" },
       OTHERS_SAFE,
       { text: "Do not reason, correct or lecture. The child cannot take it in yet.", src: "FC-04.1 §2.1" },
@@ -503,7 +518,7 @@ export const STEPS: Record<string, Step> = {
     ],
     after: [WRITE_IT_UP, STASS_WRITE],
     staff: [
-      { text: "On-Call answers within 15 minutes and goes to the home within 1 hour if a call is not enough.", src: "FC-04.1 §3.3" },
+      { text: "Whoever takes the call answers within 15 minutes and goes to the home within 1 hour if a call is not enough.", src: "FC-04.1 §3.3" },
       STAFF_MBH_COORD,
       ...FOLLOW_UP_STAFF,
     ],
@@ -525,7 +540,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "After the crisis",
     tone: "green",
-    contacts: ["oncall"],
+    contacts: ["rh"],
     now: [
       { text: "Make sure the child is safe and comfortable. Reconnect first: \"We're okay. I still care about you.\"", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
       { text: "Offer water and a snack.", src: "Crisis Training Curriculum, Module 1" },
@@ -550,11 +565,11 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "After a restraint",
     tone: "orange",
-    contacts: ["oncall", "911"],
+    contacts: ["rh", "911"],
     now: [
       { text: "Check breathing, color and alertness. If anything is wrong, call 911.", src: "FC-16.06.1, During a Personal Restraint; FC-04.1 §3.4" },
       { text: "Watch the child for at least 15 minutes after letting go.", src: "FC-16.06.1, Immediately After the Restraint" },
-      { text: "Call your Case Manager or On-Call right away, and never later than 2 hours.", src: "FC-04.1 §3.4; FC-16.06.1, Documentation" },
+      { text: "Call the Case Specialist right away, and never later than 2 hours.", src: "FC-04.1 §3.4; FC-16.06.1, Documentation" },
       { text: "Say so if the hold ran long, if anyone was hurt, or if it was not a hold you were trained to use. Those must be reported within 24 hours.", src: "FC-16.06.1, Documentation; TAC §749.503(e)(9)" },
       { text: "Ask for the Registered Nurse if the child has a medical condition.", src: "Crisis Training Curriculum 2B-4; FC-IDD-01 §5.4", only: ["idd"] },
       ASK_THERAPIST,
@@ -594,7 +609,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall", "988"],
+    contacts: ["911", "rh", "988"],
     now: [
       { text: "Call 911.", src: "FC-04.1 §3.3, §6.3" },
       { text: "Do not leave the child alone.", src: "FC-04.1 §6.3, §11" },
@@ -621,12 +636,12 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Stay with the child and call now",
     tone: "red",
-    contacts: ["starCrisis", "988", "oncall", "911"],
+    contacts: ["rh", "starCrisis", "988", "911"],
     now: [
       { text: "Do not leave the child alone, not even briefly, until a mental health professional has assessed them.", src: "FC-04.1 §11; TAC §749.137(e)(1)(B)" },
       { text: "Say: \"I'm glad you told me. We'll keep you safe.\" Do not promise to keep it secret.", src: "Crisis Training Curriculum 2A-2" },
-      { text: "Call the crisis line with the child near you. 988 is there too, by call or text.", src: "Superior STAR Health crisis flyer; Crisis Training Curriculum" },
-      { text: "Call Refuge House On-Call right away. They arrange the assessment.", src: "FC-04.1 §11; FC-OC-01.1 step 16" },
+      { text: "Call the Case Specialist right away. Refuge House arranges the assessment.", src: "FC-04.1 §11; Refuge House call order, 12/26/2026" },
+      { text: "Then call the crisis line, or call or text 988. If no one at Refuge House answers quickly, do this first and keep trying.", src: "Superior STAR Health crisis flyer; Crisis Training Curriculum" },
       { text: "Remove or lock up anything the child could use to hurt themselves.", src: "FC-04.1 §11; TAC §749.137(e)(1)(C)" },
       { text: "Listen. Do not ask about or discuss methods.", src: "FC-04.1 §11" },
       { text: "Tell every adult caring for the child.", src: "FC-04.1 §11; TAC §749.137(e)(1)(D)" },
@@ -656,10 +671,10 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 if anyone may be in danger, or if you are not sure",
     tone: "red",
-    contacts: ["911", "oncall", "starCrisis"],
+    contacts: ["911", "rh", "starCrisis"],
     now: [
       { text: "Do not leave the child alone.", src: "FC-04.1 §6.3" },
-      { text: "Call 911 if there is any danger. If there is none, call On-Call and the crisis line now.", src: "FC-04.1 §6.3; Superior STAR Health crisis flyer" },
+      { text: "Call 911 if there is any danger. If there is none, call the Case Specialist, then the crisis line.", src: "FC-04.1 §6.3; Superior STAR Health crisis flyer" },
       { text: "Remove anything the child could use to hurt themselves or others.", src: "FC-04.1 §6.3" },
       { text: "Speak softly. Do not argue about what they see or hear.", src: "FC-04.1 §2.1 (minimal demands)" },
       TELL_911_IDD,
@@ -680,12 +695,12 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Help the child feel safe, and call for support",
     tone: "yellow",
-    contacts: ["starCrisis", "oncall"],
+    contacts: ["rh", "starCrisis"],
     strategies: true,
     now: [
       { text: "Stay with the child. Breathe slowly together.", src: "FC-04.1 §3.2 (relaxation techniques)" },
       { text: "Move somewhere quiet. Ask for nothing.", src: "FC-04.1 §2.1" },
-      { text: "Call the crisis line if it is not easing.", src: "Superior STAR Health crisis flyer" },
+      { text: "If it is not easing, call the Case Specialist, then the crisis line.", src: "Superior STAR Health crisis flyer" },
       { text: "Trouble breathing that does not ease, chest pain or fainting is medical. Call 911.", src: "FC-04.1 §3.3; Crisis Training Curriculum 2B-5" },
       { text: "If the child mentions suicide or self-harm, go back and choose that.", src: "FC-04.1 §11" },
       ...IDD_CALM,
@@ -693,7 +708,7 @@ export const STEPS: Record<string, Step> = {
       ASK_THERAPIST,
       STASS_CALM,
     ],
-    after: [{ text: "Tell your Case Manager what set it off and what helped.", src: "FC-04.1 §7.1" }, STASS_WRITE],
+    after: [{ text: "Tell the Case Specialist what set it off and what helped.", src: "FC-04.1 §7.1" }, STASS_WRITE],
     staff: [...FOLLOW_UP_STAFF],
     next: [
       { label: "It is settling", to: "afterCrisis", tone: "green" },
@@ -719,7 +734,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     now: [
       { text: "Call 911.", src: "FC-04.1 §4.2" },
       { text: "Give naloxone (Narcan) if you have it and are trained.", src: "FC-04.1 §4.2" },
@@ -732,7 +747,7 @@ export const STEPS: Record<string, Step> = {
     ],
     after: [WRITE_IT_UP, { text: "Stick to the facts, without blame.", src: "FC-04.1 §4.3" }],
     staff: [
-      { text: "On-Call goes to the home or hospital and tells the Treatment Director.", src: "FC-04.1 §4.2" },
+      { text: "Refuge House goes to the home or hospital and tells the Treatment Director.", src: "FC-04.1 §4.2" },
       { text: "Treatment Director consults within 4 hours and coordinates with treatment providers.", src: "FC-04.1 §4.2" },
       STAFF_SERIOUS_INCIDENT,
       STAFF_REVIEW,
@@ -742,7 +757,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     now: [
       { text: "Call 911. Severe withdrawal is a medical emergency.", src: "FC-04.1 §4.1; FC-SU-01 §5.6, §15.3" },
       { text: "Stay with the child and watch for seizures.", src: "FC-SU-01 §15.3; FC-04.1 §4.2" },
@@ -753,7 +768,7 @@ export const STEPS: Record<string, Step> = {
     ],
     after: [WRITE_IT_UP],
     staff: [
-      { text: "On-Call tells the Treatment Director and coordinates with medical providers.", src: "FC-04.1 §4.2" },
+      { text: "Refuge House tells the Treatment Director and coordinates with medical providers.", src: "FC-04.1 §4.2" },
       STAFF_SERIOUS_INCIDENT,
       STAFF_REVIEW,
     ],
@@ -762,12 +777,12 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Get medical advice now, and stay with the child",
     tone: "orange",
-    contacts: ["starNurse", "oncall", "911"],
+    contacts: ["rh", "starNurse", "911"],
     now: [
       { text: "Call 911 if the child cannot be woken, has trouble breathing, or gets worse.", src: "FC-04.1 §4.1, §4.2" },
-      { text: "Call the nurse line for a medical assessment.", src: "FC-04.1 §4.1; T3C Professional Staffing Plan, Part E" },
+      { text: "Call the Case Specialist.", src: "FC-04.1 §4.3; Refuge House call order, 12/26/2026" },
+      { text: "Then call the nurse line for a medical assessment. Do not wait for a call back.", src: "FC-04.1 §4.1; T3C Professional Staffing Plan, Part E" },
       { text: "Stay with the child and keep checking on them.", src: "FC-04.1 §4.1; FC-SU-01 §5.6" },
-      { text: "Call Refuge House On-Call.", src: "FC-04.1 §4.3" },
       { text: "Keep calm. No lecture, no punishment.", src: "FC-04.1 §4.3" },
       ASK_THERAPIST,
       ASK_LCDC,
@@ -781,14 +796,14 @@ export const STEPS: Record<string, Step> = {
   },
   withdrawalMild: {
     kind: "outcome",
-    title: "Call the nurse line, and watch closely",
+    title: "Call the Case Specialist and the nurse line, and watch closely",
     tone: "orange",
-    contacts: ["starNurse", "oncall", "911"],
+    contacts: ["rh", "starNurse", "911"],
     now: [
-      { text: "Call the nurse line and follow the nurse's advice.", src: "FC-04.1 §4.3 (determine if medical evaluation is needed)" },
+      { text: "Call the Case Specialist.", src: "FC-04.1 §4.3; Refuge House call order, 12/26/2026" },
+      { text: "Then call the nurse line and follow the nurse's advice. Do not wait for a call back.", src: "FC-04.1 §4.3 (determine if medical evaluation is needed)" },
       { text: "Withdrawal can turn severe. Call 911 for a seizure, severe shaking, hallucinations, extreme agitation or vomiting.", src: "FC-04.1 §4.1" },
       { text: "Stay with the child.", src: "FC-04.1 §4.2" },
-      { text: "Call Refuge House On-Call.", src: "FC-04.1 §4.3" },
       ASK_THERAPIST,
       ASK_LCDC,
     ],
@@ -801,13 +816,13 @@ export const STEPS: Record<string, Step> = {
   },
   relapse: {
     kind: "outcome",
-    title: "Call Refuge House On-Call",
+    title: "Call the Case Specialist",
     tone: "yellow",
-    contacts: ["oncall", "starNurse"],
+    contacts: ["rh", "starNurse"],
     now: [
       { text: "Check again that this is not a medical emergency. If you are unsure, call 911.", src: "FC-04.1 §4.3" },
       { text: "Stay calm and kind. Do not lecture, punish or show disappointment.", src: "FC-04.1 §4.3" },
-      { text: "Call your Case Manager or On-Call.", src: "FC-04.1 §4.3" },
+      { text: "Call the Case Specialist.", src: "FC-04.1 §4.3" },
       ASK_THERAPIST,
       ASK_LCDC,
     ],
@@ -824,14 +839,14 @@ export const STEPS: Record<string, Step> = {
   },
   craving: {
     kind: "outcome",
-    title: "Stay close, and call Refuge House",
+    title: "Stay close, and call the Case Specialist",
     tone: "yellow",
-    contacts: ["oncall"],
+    contacts: ["rh"],
     now: [
       { text: "Listen without judgment.", src: "FC-04.1 §4.3" },
       { text: "Supervise more closely for now.", src: "FC-04.1 §4.1" },
       { text: "Secure medicines and anything else that could be misused.", src: "FC-04.1 §4.4" },
-      { text: "Call your Case Manager or On-Call. Do not wait for a relapse.", src: "FC-04.1 §4.1, §4.4" },
+      { text: "Call the Case Specialist. Do not wait for a relapse.", src: "FC-04.1 §4.1, §4.4" },
       ASK_THERAPIST,
       ASK_LCDC,
     ],
@@ -865,10 +880,10 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 now",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     now: [
       { text: "Call 911 now. Do not finish searching first.", src: "FC-04.1 §12; TAC §749.503(a)(8), (10)" },
-      { text: "Call Refuge House On-Call right after.", src: "FC-04.1 §12" },
+      { text: "Call the Case Specialist right after.", src: "FC-04.1 §12" },
       { text: "Keep searching while you wait, and keep your phone free.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Give police a photo, what the child was wearing, and any medical needs.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Tell police how the child communicates and what draws or frightens them.", src: "FC-04.1 §2.2; FC-IDD-01 §5.5", only: ["idd"] },
@@ -885,10 +900,10 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Search now. Call 911 within 2 hours at the latest.",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["rh", "911"],
     now: [
       { text: "Search the home and nearby. Call friends and the places they go.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
-      { text: "Call Refuge House On-Call now, while you search.", src: "FC-04.1 §12" },
+      { text: "Call the Case Specialist now, while you search.", src: "FC-04.1 §12" },
       { text: "Call 911 as soon as you are worried, and no later than 2 hours after you found the child gone.", src: "FC-04.1 §12; TAC §749.503(a)(9)" },
       { text: "Call 911 now if the child cannot keep themselves safe outdoors or near water or traffic.", src: "FC-04.1 §3.3; FC-IDD-01 §5.5", only: ["idd"] },
       ASK_THERAPIST,
@@ -905,15 +920,15 @@ export const STEPS: Record<string, Step> = {
   },
   missing13: {
     kind: "outcome",
-    title: "Call Refuge House now. Call 911 within 6 hours at the latest.",
+    title: "Call the Case Specialist now. Call 911 within 6 hours at the latest.",
     tone: "orange",
-    contacts: ["oncall", "911"],
+    contacts: ["rh", "911"],
     now: [
-      { text: "Call Refuge House On-Call now. They help you decide when to call police.", src: "FC-04.1 §12" },
+      { text: "Call the Case Specialist now. They help you decide when to call police.", src: "FC-04.1 §12" },
       { text: "Try the child's phone, friends, and the places they go.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Call 911 as soon as you are worried, and no later than 6 hours after you found the child gone.", src: "FC-04.1 §12; TAC §749.503(a)(10)" },
       { text: "Call 911 now if you learn the child may have been taken, may be trafficked, or does not mean to come back.", src: "FC-04.1 §12; TAC §749.503(a)(10)" },
-      { text: "Tell On-Call if the child may have left to use substances.", src: "FC-04.1 §4.1", only: ["su"] },
+      { text: "Tell the Case Specialist if the child may have left to use substances.", src: "FC-04.1 §4.1", only: ["su"] },
       { text: "Call 911 now if the child cannot keep themselves safe outdoors or near water or traffic.", src: "FC-04.1 §3.3; FC-IDD-01 §5.5", only: ["idd"] },
       ASK_THERAPIST,
       ASSESSMENT_CHILD,
@@ -931,11 +946,11 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "The child is back",
     tone: "green",
-    contacts: ["oncall", "911"],
+    contacts: ["rh", "911"],
     now: [
       { text: "Welcome the child. Offer food, water and rest. Leave the questions for later.", src: "FC-04.1 §7.1" },
       { text: "Check for injury or illness. Call 911 if it is an emergency.", src: "FC-04.1 §3.3, §7.1" },
-      { text: "Tell On-Call right away, and tell police if you called them.", src: "FC-04.1 §12; FC-SIR-01.1" },
+      { text: "Tell the Case Specialist right away, and tell police if you called them.", src: "FC-04.1 §12; FC-SIR-01.1" },
       { text: "If the child says someone hurt or used them, listen. Then go to the abuse and trafficking path.", src: "FC-04.1 §12" },
       { text: "Check for signs of substance use.", src: "FC-04.1 §4.1", only: ["su"] },
       ASK_THERAPIST,
@@ -969,12 +984,12 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call the Abuse Hotline now",
     tone: "red",
-    contacts: ["hotline", "oncall", "911"],
+    contacts: ["hotline", "rh", "911"],
     now: [
       { text: "Make sure the child is safe. Call 911 if there is danger now.", src: "FC-SIR-01.1, Workflow; FC-04.1 §3.3" },
       { text: "Call the hotline yourself, immediately. Telling Refuge House does not replace your report.", src: "FC-SIR-01.1, Mandatory Direct Reporting; FC-04.1 §14" },
       { text: "Write down the reference number, the name or ID of the person you spoke to, and the time.", src: "FC-SIR-01.1, Mandatory Direct Reporting" },
-      { text: "Then call Refuge House On-Call.", src: "FC-SIR-01.1, Workflow" },
+      { text: "Then call the Case Specialist.", src: "FC-SIR-01.1, Workflow" },
       ASK_THERAPIST,
     ],
     after: [
@@ -990,12 +1005,12 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Call 911 and the Abuse Hotline now",
     tone: "red",
-    contacts: ["911", "hotline", "oncall"],
+    contacts: ["911", "hotline", "rh"],
     now: [
       { text: "Call 911 to reach police.", src: "FC-04.1 §14" },
       { text: "Call the hotline yourself. Both reports are due immediately, and no later than 8 hours.", src: "FC-04.1 §12, §14" },
       { text: "Write down the reference number, the name or ID of the person you spoke to, and the time.", src: "FC-SIR-01.1, Mandatory Direct Reporting" },
-      { text: "Call Refuge House On-Call.", src: "FC-SIR-01.1, Workflow; FC-OC-01.1 step 17" },
+      { text: "Call the Case Specialist.", src: "FC-SIR-01.1, Workflow; FC-OC-01.1 step 17" },
       { text: "Keep the child with you. Do not blame or question them.", src: "FC-04.1 §7.1" },
       ASK_THERAPIST,
     ],
@@ -1022,7 +1037,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Get everyone out or to safety, then call 911",
     tone: "red",
-    contacts: ["911", "oncall"],
+    contacts: ["911", "rh"],
     now: [
       { text: "Follow your home's emergency plan. Get everyone to safety and count the children.", src: "FC-04.1 §13 (home emergency plan)" },
       { text: "Call 911.", src: "FC-04.1 §3.3" },
@@ -1036,12 +1051,12 @@ export const STEPS: Record<string, Step> = {
   },
   homeProblem: {
     kind: "outcome",
-    title: "Call Refuge House",
+    title: "Call the Case Specialist",
     tone: "yellow",
-    contacts: ["oncall"],
+    contacts: ["rh"],
     now: [
       { text: "Keep the children away from the hazard.", src: "FC-04.1 §3.2" },
-      { text: "Call your Case Manager or On-Call and make a plan together.", src: "FC-OC-01.1 step 23" },
+      { text: "Call the Case Specialist and make a plan together.", src: "FC-OC-01.1 step 23" },
     ],
     after: [{ text: "Write down the problem and what was done.", src: "FC-SIR-01.1" }],
     staff: [
@@ -1073,17 +1088,17 @@ export const STEPS: Record<string, Step> = {
   },
   unsureCall: {
     kind: "outcome",
-    title: "Call Refuge House On-Call and talk it through",
+    title: "Call the Case Specialist and talk it through",
     tone: "orange",
-    contacts: ["oncall", "starCrisis", "911"],
+    contacts: ["rh", "starCrisis", "911"],
     strategies: true,
     now: [
-      { text: "Call On-Call and describe what you see. You do not need to know what it is.", src: "FC-04.1 §3.2, §3.3" },
+      { text: "Call the Case Specialist and describe what you see. You do not need to know what it is.", src: "FC-04.1 §3.2, §3.3" },
       { text: "Stay close and watch the child.", src: "FC-04.1 §5.1, §5.2" },
       { text: "Call 911 if anyone is in danger or the child gets worse.", src: "FC-04.1 §3.3" },
       STASS_CALM,
       ASSESSMENT_CHILD,
-      { text: "In the first 48 hours, supervise more closely and report what you see to the Case Manager every day.", src: "FC-04.1 §5.2", only: ["stass"] },
+      { text: "In the first 48 hours, supervise more closely and report what you see to the Case Specialist every day.", src: "FC-04.1 §5.2", only: ["stass"] },
       ...IDD_CALM,
       ASK_RN,
       SU_CHECK,
@@ -1126,7 +1141,7 @@ export const HOLDS: Item[] = [
   { text: "Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.", src: "FC-16.06.1, During a Personal Restraint" },
   { text: "Let go as soon as the danger ends, and never go past 15 minutes.", src: "Crisis Training Curriculum, Module 1 (policy maximum is 30; stricter figure shown)" },
   { text: "Never face-down or face-up. Never arms behind the back, pressure points, tying, locking a child in a room, or medicine to control behavior.", src: "FC-16.06, Prohibited Forms" },
-  { text: "Touch can make overload worse. Clear the space around the child instead when you can, and call On-Call sooner.", src: "Crisis Training Curriculum 2B-4", only: ["idd"] },
+  { text: "Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner.", src: "Crisis Training Curriculum 2B-4", only: ["idd"] },
 ]
 
 // ---------------------------------------------------------------------------

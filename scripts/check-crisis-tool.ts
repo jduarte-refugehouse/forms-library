@@ -5,7 +5,7 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, type Item } from "../app/forms/crisis-decision-tool/content"
+import { CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, type Item } from "../app/forms/crisis-decision-tool/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
@@ -27,7 +27,7 @@ while (queue.length) {
 for (const id of Object.keys(STEPS)) if (!seen.has(id)) fail(`Screen cannot be reached: ${id}`)
 
 // 2. Every instruction names its source. No screen repeats a line. Retired wording is gone.
-const RETIRED = [/ICMP/, /Individual Crisis Management/, /\bRadius\b/, /273-?TALK/i, /within 1 hour, call/, /SAMHSA/]
+const RETIRED = [/ICMP/, /Individual Crisis Management/, /\bRadius\b/, /273-?TALK/i, /within 1 hour, call/, /SAMHSA/, /Refuge House On-Call|\bcall On-Call|tell On-Call|or On-Call/i]
 const checkItems = (where: string, items: Item[]) => {
   const texts = new Set<string>()
   for (const i of items) {
@@ -58,6 +58,15 @@ for (const [id, s] of Object.entries(STEPS)) {
   if (s.kind !== "outcome" || NOT_A_CRISIS.has(id)) continue
   if (!has(s.now, "tffc", /Licensed Therapist/)) fail(`${id}: TFFC must bring in the On-Call Licensed Therapist`)
 }
+
+// Every first call goes to the Refuge House call order. Two exceptions:
+//   911 leads in a true emergency; the Abuse Hotline leads because the caregiver must report directly and immediately.
+for (const [id, s] of Object.entries(STEPS)) {
+  if (s.kind !== "outcome") continue
+  if (s.contacts[0] !== "rh" && s.contacts[0] !== "911" && id !== "abuse") fail(`${id}: first call must be the Case Specialist`)
+  if (!s.contacts.includes("rh")) fail(`${id}: Refuge House is missing`)
+}
+if (CALL_ORDER[0].role !== "The child's Case Specialist") fail("The call order must start with the Case Specialist")
 
 // 4. Count complete routes (no screen visited twice) to a result, per package.
 let routes = 0
@@ -92,7 +101,7 @@ const out: string[] = [
   "",
   "## Contacts",
   "",
-  ...Object.values(CONTACTS).map((c) => `- ${c.name}: ${c.display ?? "**NUMBER NEEDED**"}${c.dial ? ` (${c.dial})` : ""}  \n  _${c.src}_`),
+  ...Object.values(CONTACTS).map((c) => `- ${c.name}: ${c.display ?? (c.order ?? []).map((o, n) => `${n + 1}. ${o.role}${o.display ? ` ${o.display}` : ""}`).join("; ")}${c.dial ? ` (${c.dial})` : ""}  \n  _${c.src}_`),
 ]
 for (const [id, s] of Object.entries(STEPS)) {
   out.push("", `## \`${id}\`: ${s.title}`, "")
@@ -113,4 +122,5 @@ writeFileSync(join(__dirname, "../app/forms/crisis-decision-tool/PATHS.md"), out
 
 const outcomes = Object.values(STEPS).filter((s) => s.kind === "outcome").length
 console.log(`OK: ${Object.keys(STEPS).length} screens (${outcomes} results), ${routes} routes x ${PACKAGES.length} package choices = ${routes * PACKAGES.length} walks.`)
-for (const [k, c] of Object.entries(CONTACTS)) if (!c.tel) console.log(`Still needed: a number for ${c.name} (${k}).`)
+const missing = CALL_ORDER.filter((o) => !o.tel).map((o) => o.role)
+if (missing.length) console.log(`No phone number on screen for: ${missing.join(", ")}.`)
