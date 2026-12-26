@@ -38,7 +38,7 @@ export const PACKAGES: { id: PackageChoice; label: string; detail?: string; appl
 
 export type ContactId = "911" | "rh" | "starCrisis" | "starNurse" | "988" | "hotline"
 
-// WHO TO CALL AT REFUGE HOUSE (current practice, 12/26/2026)
+// WHO TO CALL AT REFUGE HOUSE (current practice, 12/26/2026; holds nights and weekends too)
 // Every first call starts with the Case Specialist, then falls back in this order.
 // The exception is a true emergency: 911 first, then this list.
 // This is the only place the order is set. Add display/tel to show a call button.
@@ -1140,7 +1140,7 @@ export const HOLDS: Item[] = [
   { text: "Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.", src: "TAC §749.1601(d); FC-16.06" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
   { text: "Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.", src: "FC-16.06.1, During a Personal Restraint" },
-  { text: "Let go as soon as the danger ends, and never go past 15 minutes.", src: "Crisis Training Curriculum, Module 1 (policy maximum is 30; stricter figure shown)" },
+  { text: "Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.", src: "FC-16.06, Maximum Length; TAC §749.1605(b)" },
   { text: "Never face-down or face-up. Never arms behind the back, pressure points, tying, locking a child in a room, or medicine to control behavior.", src: "FC-16.06, Prohibited Forms" },
   { text: "Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner.", src: "Crisis Training Curriculum 2B-4", only: ["idd"] },
 ]

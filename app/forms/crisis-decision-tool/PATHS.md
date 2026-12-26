@@ -1426,8 +1426,8 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1_
 - Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.  
   _FC-16.06.1, During a Personal Restraint_
-- Let go as soon as the danger ends, and never go past 15 minutes.  
-  _Crisis Training Curriculum, Module 1 (policy maximum is 30; stricter figure shown)_
+- Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.  
+  _FC-16.06, Maximum Length; TAC §749.1605(b)_
 - Never face-down or face-up. Never arms behind the back, pressure points, tying, locking a child in a room, or medicine to control behavior.  
   _FC-16.06, Prohibited Forms_
 - Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner. **[IDD/Autism]**  
