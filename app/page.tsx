@@ -327,12 +327,12 @@ export default function FormDirectory() {
     },
     {
       id: "crisis-decision-tool",
-      title: "Crisis Decision Tool (help.refugehouse.org)",
+      title: "Crisis Decision Tool (Preview)",
       description:
-        "Interactive 24/7 decision support tool for foster parents and treatment teams to navigate medical, behavioral, safety, and psychiatric emergencies with step-by-step guidance and emergency contacts",
+        "Crisis decision support for foster parents and staff: medical, behavioral, mental health, substance, missing-child and abuse paths, with package-specific steps. In testing, not yet in use.",
       icon: Shield,
       category: "Crisis Support",
-      status: "active",
+      status: "draft",
       packages: ["all"] as PackageKey[],
     },
     {
