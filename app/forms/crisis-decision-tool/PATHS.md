@@ -576,6 +576,11 @@ Call: Refuge House
 - Arrange added supports within 1 week: therapy, medication review, respite, training.  
   _FC-04.1 §7.2_
 
+**Then**
+
+- [ ] Someone is in danger → `danger`
+- [ ] It is starting again → `level`
+
 ## `restraint`: After a restraint
 
 Call: Refuge House, Emergency services
@@ -641,6 +646,7 @@ Call: Refuge House, Emergency services
 
 **Then**
 
+- [ ] The child is hurt or not breathing right → `medical911`
 - [ ] Go to general follow-up → `afterCrisis`
 
 ## `mental`: What are you seeing?
@@ -1445,6 +1451,10 @@ Call: Refuge House, Texas Abuse and Neglect Hotline, Emergency services
 - Not new: record the caseworker's confirmation. Tell the child's therapist.  
   _Refuge House practice, 12/28/2026; DFPS 24-Hour RCC Requirements (FY26) §1410_
 
+**Then**
+
+- [ ] The child is in danger now → `danger`
+
 ## `abuse`: Call the Abuse Hotline now
 
 Call: Texas Abuse and Neglect Hotline, Refuge House, Emergency services
@@ -1593,6 +1603,10 @@ Call: Refuge House, Texas Abuse and Neglect Hotline
   _DFPS 24-Hour RCC Requirements (FY26) §1411; FC-SIR-01.1, SSCC-Specific Notifications_
 - Saint Francis placements: send a safety plan to the Child Case Manager by noon the next business day.  
   _SFCS Placement Provider Manual (July 2020) §2.14_
+
+**Then**
+
+- [ ] Someone is in danger → `danger`
 
 ## `home`: Is anyone in danger?
 

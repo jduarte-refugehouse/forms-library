@@ -649,6 +649,10 @@ export const STEPS: Record<string, Step> = {
       { text: "Check the SSCC's own list of incidents to report. OCOK wants a report for every behavioral incident.", src: "OCOK Operations Manual (Rev. 7-1-2025) §4.10; FC-SIR-01.1" },
       { text: "Arrange added supports within 1 week: therapy, medication review, respite, training.", src: "FC-04.1 §7.2" },
     ],
+    next: [
+      { label: "Someone is in danger", to: "danger", tone: "red" },
+      { label: "It is starting again", to: "level", tone: "orange" },
+    ],
   },
   restraint: {
     kind: "outcome",
@@ -681,7 +685,10 @@ export const STEPS: Record<string, Step> = {
       { text: "If the caregiver is unsure whether it was a restraint, treat it as one. Only the Program Director may decide otherwise, in writing.", src: "Refuge House decision, 12/28/2026" },
       ...FOLLOW_UP_STAFF,
     ],
-    next: [{ label: "Go to general follow-up", to: "afterCrisis", tone: "plain" }],
+    next: [
+      { label: "The child is hurt or not breathing right", to: "medical911", tone: "red" },
+      { label: "Go to general follow-up", to: "afterCrisis", tone: "plain" },
+    ],
   },
 
   // ---- Suicide, self-harm, mental health -------------------------------------
@@ -1150,6 +1157,9 @@ export const STEPS: Record<string, Step> = {
       { text: "New, or no answer by the end of the day: the report is made. Write the incident report with the hotline information and send it to the caseworker.", src: "Refuge House practice, 12/28/2026; Texas Family Code §261.101" },
       { text: "Not new: record the caseworker's confirmation. Tell the child's therapist.", src: "Refuge House practice, 12/28/2026; DFPS 24-Hour RCC Requirements (FY26) §1410" },
     ],
+    next: [
+      { label: "The child is in danger now", to: "danger", tone: "red" },
+    ],
   },
   abuse: {
     kind: "outcome",
@@ -1253,6 +1263,9 @@ export const STEPS: Record<string, Step> = {
       { text: "Adult arrested, or a search warrant: report to Child Care Regulation as soon as aware.", src: "TAC §749.503(e)(7), (8)" },
       STAFF_SERIOUS_INCIDENT,
       STAFF_SFCS,
+    ],
+    next: [
+      { label: "Someone is in danger", to: "danger", tone: "red" },
     ],
   },
 
