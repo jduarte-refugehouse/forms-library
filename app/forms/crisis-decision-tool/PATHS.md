@@ -1422,8 +1422,10 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)_
 - Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.  
   _Refuge House practice; FC-04.1 §3.2_
-- A hold is the last resort. Use one only if someone will be seriously hurt before help arrives, never to punish or to get a child to comply.  
+- A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.  
   _Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use_
+- Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.  
+  _Refuge House practice; TAC §749.1601(b)_
 - Any caregiver may hold a child for up to 1 minute to stop urgent danger, such as running into the street.  
   _TAC §749.1601(f); FC-16.06.1_
 - Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.  
