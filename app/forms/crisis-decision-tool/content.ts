@@ -1520,6 +1520,7 @@ function missingStaff(): Item[] {
 
 export const HOLDS: Item[] = [
   { text: "Safety comes first. If someone is in danger, call 911 now.", src: "FC-04.1 §3.3; FC-16.06, Authorized Use" },
+  { text: "A hold here means holding a child because of their behavior or aggression. Keeping a child safe from a hazard, and the help a child needs in daily life, are not holds.", src: "FC-16.06, Refuge House Practice; FC-16.06, What Counts as a Restraint" },
   { text: "Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.", src: "FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)" },
   { text: "Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.", src: "Refuge House practice; FC-04.1 §3.2" },
   { text: "If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
@@ -1527,12 +1528,12 @@ export const HOLDS: Item[] = [
   { text: "Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.", src: "Refuge House practice; TAC §749.1601(b)" },
   { text: "Keeping a child away from a hazard, like a street or a stove, is not a hold. Do it, and let go when the danger is over.", src: "Refuge House practice; TAC §749.955(b)(3)" },
   { text: "If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.", src: "TAC §749.1601(b), (f); §749.1605(c)" },
-  { text: "Anything longer: only if your emergency behavior intervention training taught you a hold and your training is current, and only that hold. If your training did not teach you a hold, do not hold longer than 1 minute. Call for help.", src: "TAC §749.1601(d); FC-16.06, Training" },
+  { text: "Never hold longer than 1 minute. Refuge House training teaches you to protect yourself and others, not to restrain a child. Call for help.", src: "FC-16.06, Refuge House Practice; FC-16.06.1, Physical Techniques; TAC §749.1601(d), (f)" },
   TRAINING_REF,
   { text: "Use the least force that works.", src: "TAC §749.1603(b)(1)" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
   { text: "Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.", src: "FC-16.06.1, During a Personal Restraint" },
-  { text: "Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.", src: "FC-16.06, Maximum Length; TAC §749.1605(b)" },
+  { text: "Let go as soon as the danger ends, and always within 1 minute.", src: "FC-16.06, Refuge House Practice; TAC §749.1601(f)" },
   { text: "Never face-down or face-up. Never take a child to the ground. Never twist a limb or put arms behind the back. Never pressure points, tying, locking a child in a room, or medicine to control behavior.", src: "FC-16.06, Prohibited Forms; TAC §749.1605(a)(2); Refuge House decision, 12/28/2026 (ground holds)" },
   { text: "Never hold a young adult, 18 or older.", src: "Refuge House decision, 12/28/2026; FC-16.06 revision pending" },
   { text: "Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner.", src: "Crisis Training Curriculum 2B-4", only: ["idd"] },

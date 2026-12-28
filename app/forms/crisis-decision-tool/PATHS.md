@@ -1869,6 +1869,8 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
 
 - Safety comes first. If someone is in danger, call 911 now.  
   _FC-04.1 §3.3; FC-16.06, Authorized Use_
+- A hold here means holding a child because of their behavior or aggression. Keeping a child safe from a hazard, and the help a child needs in daily life, are not holds.  
+  _FC-16.06, Refuge House Practice; FC-16.06, What Counts as a Restraint_
 - Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.  
   _FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)_
 - Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.  
@@ -1883,8 +1885,8 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House practice; TAC §749.955(b)(3)_
 - If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.  
   _TAC §749.1601(b), (f); §749.1605(c)_
-- Anything longer: only if your emergency behavior intervention training taught you a hold and your training is current, and only that hold. If your training did not teach you a hold, do not hold longer than 1 minute. Call for help.  
-  _TAC §749.1601(d); FC-16.06, Training_
+- Never hold longer than 1 minute. Refuge House training teaches you to protect yourself and others, not to restrain a child. Call for help.  
+  _FC-16.06, Refuge House Practice; FC-16.06.1, Physical Techniques; TAC §749.1601(d), (f)_
 - Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
   _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the least force that works.  
@@ -1893,8 +1895,8 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1_
 - Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.  
   _FC-16.06.1, During a Personal Restraint_
-- Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.  
-  _FC-16.06, Maximum Length; TAC §749.1605(b)_
+- Let go as soon as the danger ends, and always within 1 minute.  
+  _FC-16.06, Refuge House Practice; TAC §749.1601(f)_
 - Never face-down or face-up. Never take a child to the ground. Never twist a limb or put arms behind the back. Never pressure points, tying, locking a child in a room, or medicine to control behavior.  
   _FC-16.06, Prohibited Forms; TAC §749.1605(a)(2); Refuge House decision, 12/28/2026 (ground holds)_
 - Never hold a young adult, 18 or older.  
