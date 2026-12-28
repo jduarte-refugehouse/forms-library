@@ -397,16 +397,16 @@ Call (shown after the steps): Refuge House
 
 **Do this now**
 
-- Check in often, and name the feeling: "That was hard."  
-  _FC-04.1 §2.1_
+- Check in often. Connect before you ask for anything.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
 - Meet the need early: food, water, rest, movement, quiet.  
   _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
-- Take the child seriously, and go one step at a time.  
-  _FC-16.06, Training; Refuge House practice, 12/28/2026_
-- Start where the child is. Say what you see and ask what they are feeling. Ask what it is about, not why. Say it back to check you understood.  
-  _FC-16.06, Training; Refuge House practice, 12/28/2026_
-- Only then talk about a plan: what they want, what they have tried, and what they are willing to try next.  
-  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Say what you see and ask what they are feeling: "You got quiet. Are you worried?" Ask what it is about, not why. Say it back to check you understood.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Take what the child says seriously, even when the reason looks small to you. Follow their lead before you try to lead.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- If something needs to change, work it out together: two choices, a compromise or a re-do. Ask what they want, what they have tried, and what they are willing to try.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
 - Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
   _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
@@ -446,18 +446,20 @@ Call: Refuge House
 
 **Do this now**
 
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
 - Give space, and keep one calm person nearby.  
   _FC-04.1 §2.1_
 - Drop demands. Offer two simple choices.  
   _FC-04.1 §2.1, §3.2_
 - Offer sensory tools: something to hold, music, movement, a drink.  
   _FC-04.1 §2.1_
-- Take the child seriously, and go one step at a time.  
-  _FC-16.06, Training; Refuge House practice, 12/28/2026_
-- Start where the child is. Say what you see and ask what they are feeling. Ask what it is about, not why. Say it back to check you understood.  
-  _FC-16.06, Training; Refuge House practice, 12/28/2026_
-- Only then talk about a plan: what they want, what they have tried, and what they are willing to try next.  
-  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Say what you see and ask what they are feeling: "You got quiet. Are you worried?" Ask what it is about, not why. Say it back to check you understood.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Take what the child says seriously, even when the reason looks small to you. Follow their lead before you try to lead.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Go one step at a time. Ask what they want right now, and find one small next step you can both live with.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
 - Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
   _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
@@ -499,10 +501,16 @@ Call: Refuge House, Emergency services
   _FC-04.1 §3.2, §3.3_
 - Move to a safe, quiet space, or move others away.  
   _FC-04.1 §2.1, §3.2_
-- Say very little. Stay calm and near.  
-  _FC-04.1 §2.1_
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
+- Say very little. Stay near but out of reach, and give more room if the child wants it.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+- You can name the feeling once: "You are really upset. I am here." Do not ask questions or explain.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
 - Ask for nothing except safety.  
   _FC-04.1 §2.1_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
   _FC-04.1 §2.3; FC-IDD-01 §5.5; Crisis Training Curriculum 2B-2_
 - Use one to three words at a time. Offer pictures or the child's communication device. Do not require speech or eye contact. **[IDD/Autism]**  
@@ -565,6 +573,10 @@ Call: Refuge House, Emergency services
   _FC-04.1 §3.3_
 - Move the other children to a safe place.  
   _FC-04.1 §3.2_
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
+- Stay out of reach and keep the child in sight.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
 - Do not reason, correct or lecture. The child cannot take it in yet.  
   _FC-04.1 §2.1_
 - Move away anything that could hurt someone.  
@@ -645,7 +657,13 @@ Call: Refuge House
 
 - Write down what happened, with times, while it is fresh. Refuge House needs your written account within 24 hours.  
   _FC-04.1 §7.1; FC-SIR-01.1_
-- When everyone is calm, talk it through with the child: what happened, what was hard, what to try next time.  
+- Wait until you are both calm. Then talk it through in the child's words: what happened and what was hard. Listen without judging.  
+  _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
+- Keep the child and the behavior apart: the behavior was not okay, and the child is still wanted here.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Make a plan together: what the child wanted, what they tried, and what they will try next time. Practice it once, as a re-do.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Go back to the normal routine with something you enjoy together.  
   _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
 - Ask for support for yourself. A Refuge House debrief with you is due within 24 hours.  
   _FC-04.1 §7.1_
