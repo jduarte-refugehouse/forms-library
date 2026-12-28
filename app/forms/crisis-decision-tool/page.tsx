@@ -519,7 +519,7 @@ export default function CrisisDecisionTool() {
 
       <footer className="mx-auto mt-6 max-w-3xl space-y-2 px-4 text-center text-sm text-gray-700">
         <p>
-          Follows {FOLLOWS.procedure}, effective {FOLLOWS.effective}, last approved {FOLLOWS.approved}.
+          Follows {FOLLOWS.procedure}, last updated {FOLLOWS.updated}, effective {FOLLOWS.effective}.
         </p>
         <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 print:hidden">
           <input type="checkbox" className={`h-5 w-5 accent-[#5E3989] ${FOCUS}`} checked={showSources} onChange={(e) => setShowSources(e.target.checked)} />
