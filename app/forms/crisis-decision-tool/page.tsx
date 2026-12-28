@@ -12,6 +12,7 @@ import {
   STEPS,
   STRATEGIES,
   STRATEGY_RESULTS,
+  TALK,
   TIPS,
   TRIGGERS,
   type ContactId,
@@ -249,6 +250,22 @@ export default function CrisisDecisionTool() {
   const summaryClass = `cursor-pointer rounded text-lg font-semibold text-[#5E3989] ${FOCUS}`
   const smallButton = `inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-gray-400 bg-white px-4 py-2 font-semibold text-gray-900 hover:bg-gray-100 ${FOCUS}`
 
+  // Keyed by screen so it starts closed on each one.
+  const talkPanel = () => (
+    <details key={`talk-${depth}`} className="rounded-lg border-2 border-[#5E3989] bg-purple-50 p-4 print:hidden">
+      <summary className={summaryClass}>
+        {TALK.title}
+        <span className="mt-0.5 block text-base font-normal text-gray-900">{TALK.short}</span>
+      </summary>
+      <div className="mt-3 space-y-3 text-base text-gray-900">
+        <p>{TALK.caregiver}</p>
+        <ul>{contactCard("rh", false)}</ul>
+        <p>{TALK.staff}</p>
+        {source(TALK.src)}
+      </div>
+    </details>
+  )
+
   const renderQuestion = (q: Question) => (
     <>
       <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold text-gray-900 outline-none">
@@ -263,18 +280,20 @@ export default function CrisisDecisionTool() {
         </div>
       )}
       <div className="space-y-3">{q.options.map(optionButton)}</div>
+      {talkPanel()}
     </>
   )
 
   const renderOutcome = (o: Outcome) => {
     const staff = forChild(o.staff)
+    const contacts = <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
     return (
       <>
         <div className={`rounded-lg border-2 p-4 ${TONES[o.tone].panel}`}>
           <h2 ref={heading} tabIndex={-1} className={`text-2xl font-bold outline-none ${TONES[o.tone].heading}`}>
             {o.title}
           </h2>
-          <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
+          {!o.stepsFirst && contacts}
         </div>
 
         <section>
@@ -286,6 +305,13 @@ export default function CrisisDecisionTool() {
           <section className="space-y-3 print:hidden">
             <h3 className="text-xl font-semibold text-gray-900">What is happening now?</h3>
             {o.next.map(optionButton)}
+          </section>
+        )}
+
+        {o.stepsFirst && (
+          <section>
+            <h3 className="text-xl font-semibold text-gray-900">{TALK.title}</h3>
+            {contacts}
           </section>
         )}
 
@@ -358,6 +384,8 @@ export default function CrisisDecisionTool() {
                 Someone is in danger right now
                 <ChevronRight aria-hidden="true" />
               </button>
+
+              {talkPanel()}
 
               <div>
                 <label htmlFor="package" className="block text-xl font-semibold text-gray-900">

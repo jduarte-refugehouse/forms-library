@@ -70,7 +70,7 @@ export const CONTACTS: Record<ContactId, Contact> = {
     display: null,
     tel: null,
     order: CALL_ORDER,
-    note: "Use the numbers Refuge House gave you. If one does not answer, go straight to the next. Do not wait for a call back.",
+    note: "Use the numbers Refuge House gave you. If one does not answer, go straight to the next. Do not wait for a call back. If one of them is already on the phone with you, this step is done.",
     src: "Refuge House call order, 12/26/2026",
   },
   starCrisis: {
@@ -102,6 +102,17 @@ export const CONTACTS: Record<ContactId, Contact> = {
     tel: "+18002525400",
     src: "FC-SIR-01.1, Mandatory Direct Reporting",
   },
+}
+
+// Shown on the start screen and every question screen, so a person is always one tap away.
+// Nobody has to use the tool before calling. The tool never asks who is using it, so staff
+// who go through it with a caregiver by phone reach the same steps.
+export const TALK = {
+  title: "Talk to a person at any time",
+  short: "You do not have to use this tool first.",
+  caregiver: "Call whenever you want to. The person who answers can go through these same questions with you.",
+  staff: "Refuge House staff: if you are helping a caregiver by phone, read each question aloud and choose the caregiver's answer. The steps are the same no matter who is using the tool.",
+  src: "Refuge House practice, 12/28/2026",
 }
 
 // ---------------------------------------------------------------------------
@@ -145,6 +156,8 @@ export interface Outcome {
   holds?: boolean
   /** Show the list of TBRI strategies. */
   strategies?: boolean
+  /** Nothing is wrong yet: show the steps before the call list. */
+  stepsFirst?: boolean
   next?: Option[]
 }
 
@@ -432,6 +445,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Stay close and check in",
     tone: "green",
+    stepsFirst: true,
     contacts: ["rh"],
     strategies: true,
     now: [

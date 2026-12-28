@@ -5,7 +5,7 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, type Item } from "../app/forms/crisis-decision-tool/content"
+import { CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
@@ -99,6 +99,12 @@ const out: string[] = [
   "- Someone is in danger right now → `danger`",
   ...START_OPTIONS.map((o) => `- ${o.label} → \`${o.to}\``),
   "",
+  "## On the start screen and every question screen",
+  "",
+  `**${TALK.title}.** ${TALK.short} ${TALK.caregiver}`,
+  "",
+  `${TALK.staff}  \n  _${TALK.src}_`,
+  "",
   "## Contacts",
   "",
   ...Object.values(CONTACTS).map((c) => `- ${c.name}: ${c.display ?? (c.order ?? []).map((o, n) => `${n + 1}. ${o.role}${o.display ? ` ${o.display}` : ""}`).join("; ")}${c.dial ? ` (${c.dial})` : ""}  \n  _${c.src}_`),
@@ -111,7 +117,7 @@ for (const [id, s] of Object.entries(STEPS)) {
     if (s.signs) out.push(`${s.signs.heading}:`, "", ...lines(s.signs.items), "")
     out.push(...s.options.map((o) => `- [ ] ${o.label}${o.detail ? ` (${o.detail})` : ""} → \`${o.to}\``))
   } else {
-    out.push(`Call: ${s.contacts.map((c) => CONTACTS[c].name).join(", ")}`, "", "**Do this now**", "", ...lines(s.now))
+    out.push(`Call${s.stepsFirst ? " (shown after the steps)" : ""}: ${s.contacts.map((c) => CONTACTS[c].name).join(", ")}`, "", "**Do this now**", "", ...lines(s.now))
     out.push("", "**When everyone is safe**", "", ...lines(s.after))
     if (s.staff.length) out.push("", "**What Refuge House staff do next**", "", ...lines(s.staff))
     if (s.next) out.push("", "**Then**", "", ...s.next.map((o) => `- [ ] ${o.label} → \`${o.to}\``))

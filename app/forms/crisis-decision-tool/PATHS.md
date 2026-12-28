@@ -19,6 +19,13 @@ A name in brackets means the line shows only for that package.
 - Not sure what this is → `unsure`
 - A restraint was used → `restraint`
 
+## On the start screen and every question screen
+
+**Talk to a person at any time.** You do not have to use this tool first. Call whenever you want to. The person who answers can go through these same questions with you.
+
+Refuge House staff: if you are helping a caregiver by phone, read each question aloud and choose the caregiver's answer. The steps are the same no matter who is using the tool.  
+  _Refuge House practice, 12/28/2026_
+
 ## Contacts
 
 - Emergency services: 911  
@@ -274,7 +281,7 @@ These are the five levels on the Feelings Thermometer. If you are between two, p
 
 ## `level12`: Stay close and check in
 
-Call: Refuge House
+Call (shown after the steps): Refuge House
 
 **Do this now**
 
