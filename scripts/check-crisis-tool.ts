@@ -5,7 +5,7 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
+import { BABY, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
@@ -84,7 +84,7 @@ if (errors.length) {
 }
 
 // 5. Reading copy.
-const tag = (i: Item) => (i.only ? ` **[${i.only.map((p) => PACKAGES.find((x) => x.id === p)?.label).join("; ")}]**` : "")
+const tag = (i: Item) => (i.only ? ` **[${i.only.map((p) => (p === BABY.id ? BABY.tag : PACKAGES.find((x) => x.id === p)?.label)).join("; ")}]**` : "")
 const lines = (items: Item[]) => items.map((i) => `- ${i.text}${tag(i)}  \n  _${i.src}_`)
 const out: string[] = [
   "# Crisis Prevention and Decision Tool: every screen",

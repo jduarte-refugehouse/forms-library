@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowLeft, ChevronRight, ClipboardCopy, MessageSquare, Phone, Printer, RotateCcw, Shield } from "lucide-react"
 import {
+  BABY,
   CONTACTS,
   FOLLOWS,
   HOLDS,
@@ -47,6 +48,7 @@ const clock = (d: Date) => d.toLocaleString("en-US", { dateStyle: "medium", time
 
 export default function CrisisDecisionTool() {
   const [pkg, setPkg] = useState<PackageChoice | null>(null)
+  const [baby, setBaby] = useState(false)
   const [trail, setTrail] = useState<{ step: string; label: string; at: string }[]>([])
   const [notes, setNotes] = useState<Notes>(EMPTY_NOTES)
   const [showSources, setShowSources] = useState(false)
@@ -55,7 +57,7 @@ export default function CrisisDecisionTool() {
 
   const stepId = trail.length ? trail[trail.length - 1].step : null
   const step = stepId ? STEPS[stepId] : null
-  const applies: PackageId[] = PACKAGES.find((p) => p.id === pkg)?.applies ?? []
+  const applies: PackageId[] = [...(PACKAGES.find((p) => p.id === pkg)?.applies ?? []), ...(baby ? [BABY.id] : [])]
   const forChild = (items: Item[]) => items.filter((i) => !i.only || i.only.some((p) => applies.includes(p)))
   const hasNotes = Boolean(notes.text || notes.triggers.length || notes.signs.length || Object.keys(notes.tried).length)
 
@@ -90,6 +92,7 @@ export default function CrisisDecisionTool() {
   const startOver = () => {
     if (hasNotes && !window.confirm("Start over? Your notes will be erased.")) return
     setPkg(null)
+    setBaby(false)
     setTrail([])
     setNotes(EMPTY_NOTES)
     setStatus("")
@@ -98,6 +101,7 @@ export default function CrisisDecisionTool() {
   const summary = () => {
     const lines = ["CRISIS SUMMARY (preview tool, not a filed report)", `Prepared: ${clock(new Date())}`]
     if (pkg) lines.push(`Service package: ${PACKAGES.find((p) => p.id === pkg)?.label}`)
+    if (baby) lines.push(BABY.label)
     if (trail.length) lines.push("", "What was selected:", ...trail.map((t) => `- ${t.at}: ${t.label}`))
     if (step?.kind === "outcome") lines.push("", `Last screen: ${step.title}`)
     if (notes.triggers.length) lines.push("", `Possible triggers: ${notes.triggers.join(", ")}`)
@@ -409,6 +413,18 @@ export default function CrisisDecisionTool() {
                     </option>
                   ))}
                 </select>
+                <label className="mt-3 flex min-h-12 items-start gap-3 text-lg text-gray-900">
+                  <input
+                    type="checkbox"
+                    className={`mt-1 h-6 w-6 shrink-0 ${FOCUS}`}
+                    checked={baby}
+                    onChange={(e) => setBaby(e.target.checked)}
+                  />
+                  <span>
+                    {BABY.label}
+                    <span className="block text-base text-gray-700">{BABY.help}</span>
+                  </span>
+                </label>
               </div>
 
               <section>
@@ -439,6 +455,7 @@ export default function CrisisDecisionTool() {
           {step && pkg && pkg !== "unsure" && (
             <p className="text-sm font-semibold text-[#5E3989]">Package: {PACKAGES.find((p) => p.id === pkg)?.label}</p>
           )}
+          {step && baby && <p className="text-sm font-semibold text-[#5E3989]">{BABY.tag}</p>}
           {step?.kind === "question" && renderQuestion(step)}
           {step?.kind === "outcome" && renderOutcome(step)}
 
