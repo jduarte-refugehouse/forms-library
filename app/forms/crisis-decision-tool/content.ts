@@ -9,8 +9,8 @@
 
 export const FOLLOWS = {
   procedure: "FC-04.1 Crisis Management Procedure",
-  effective: "5/22/2026",
-  approved: "12/5/2026",
+  effective: "12/31/2026",
+  updated: "12/28/2026",
   revised: "December 2026",
 }
 
