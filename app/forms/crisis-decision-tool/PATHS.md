@@ -1426,8 +1426,10 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use_
 - Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.  
   _Refuge House practice; TAC §749.1601(b)_
-- Any caregiver may hold a child for up to 1 minute to stop urgent danger, such as running into the street.  
-  _TAC §749.1601(f); FC-16.06.1_
+- Keeping a child away from a hazard, like a street or a stove, is not a hold. Do it, and let go when the danger is over.  
+  _Refuge House practice; TAC §749.955(b)(3)_
+- If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.  
+  _TAC §749.1601(b), (f); §749.1605(c)_
 - Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.  
   _TAC §749.1601(d); FC-16.06_
 - Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.  
