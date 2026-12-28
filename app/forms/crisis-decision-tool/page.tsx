@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowLeft, ChevronRight, ClipboardCopy, MessageSquare, Phone, Printer, RotateCcw, Shield } from "lucide-react"
 import {
   BABY,
+  MORE,
+  RESOURCES,
   CONTACTS,
   FOLLOWS,
   HOLDS,
@@ -270,6 +272,28 @@ export default function CrisisDecisionTool() {
     </details>
   )
 
+  // Outside pages cited by anything on this screen. Closed by default; every link opens a new window.
+  const morePanel = (items: Item[]) => {
+    const found = RESOURCES.filter((r) => items.some((i) => i.src.includes(r.match)))
+    if (!found.length) return null
+    return (
+      <details className="rounded-lg border border-gray-300 p-4 print:hidden">
+        <summary className={summaryClass}>{MORE.title}</summary>
+        <p className="mt-2 text-base text-gray-700">{MORE.note}</p>
+        <ul className="mt-2 ml-5 list-disc space-y-2 text-base">
+          {found.map((r) => (
+            <li key={r.href}>
+              <a href={r.href} target="_blank" rel="noopener noreferrer" className={`font-semibold text-[#5E3989] underline ${FOCUS}`}>
+                {r.label}
+                <span className="sr-only"> (opens in a new window)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
+
   const renderQuestion = (q: Question) => (
     <>
       <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold text-gray-900 outline-none">
@@ -285,6 +309,7 @@ export default function CrisisDecisionTool() {
       )}
       <div className="space-y-3">{q.options.map(optionButton)}</div>
       {talkPanel()}
+      {morePanel([...(q.signs?.items ?? []), ...(q.notes ?? [])])}
     </>
   )
 
@@ -343,6 +368,7 @@ export default function CrisisDecisionTool() {
             <div className="mt-3">{list(staff)}</div>
           </details>
         )}
+        {morePanel([...forChild(o.now), ...forChild(o.after), ...staff, ...(o.holds ? HOLDS : [])])}
       </>
     )
   }

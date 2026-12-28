@@ -110,6 +110,25 @@ export const CONTACTS: Record<ContactId, Contact> = {
 // Shown on the start screen and every question screen, so a person is always one tap away.
 // Nobody has to use the tool before calling. The tool never asks who is using it, so staff
 // who go through it with a caregiver by phone reach the same steps.
+// ---------------------------------------------------------------------------
+// More information: outside pages behind the instructions. Shown closed, at
+// the bottom of a screen, and always opened in a new window so the tool stays
+// open. `match` is tested against each instruction's `src`. Only pages that
+// were opened and read go here; `checked` is the date.
+// ---------------------------------------------------------------------------
+
+export const RESOURCES: { match: string; label: string; href: string; checked: string }[] = [
+  { match: "CDC, First Aid for Seizures", label: "First aid for seizures (CDC)", href: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html", checked: "12/28/2026" },
+  { match: "TAC §749", label: "State minimum standards for child-placing agencies (Texas HHSC)", href: "https://www.hhs.texas.gov/providers/child-care-regulation/minimum-standards", checked: "12/28/2026" },
+  { match: "DFPS 24-Hour RCC Requirements", label: "DFPS 24-Hour Residential Child Care Requirements (PDF)", href: "https://www.dfps.texas.gov/Doing_Business/Purchased_Client_Services/Residential_Child_Care_Contracts/documents/24_Hour_RCC_Requirements.pdf", checked: "12/28/2026" },
+  { match: "Texas Family Code §261.101", label: "Texas Family Code, Chapter 261: who must report abuse or neglect", href: "https://statutes.capitol.texas.gov/Docs/FA/htm/FA.261.htm#261.101", checked: "12/28/2026" },
+]
+
+export const MORE = {
+  title: "More information",
+  note: "Each link opens in a new window. This tool stays open.",
+}
+
 export const TALK = {
   title: "Talk to a person at any time",
   short: "You do not have to use this tool first.",
