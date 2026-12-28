@@ -27,6 +27,7 @@ import {
   type Question,
   type Tone,
 } from "./content"
+import { record } from "./events"
 
 // Full class names, never built from strings: Tailwind drops classes it cannot see.
 const TONES: Record<Tone, { option: string; panel: string; heading: string }> = {
@@ -96,19 +97,48 @@ export default function CrisisDecisionTool() {
     return () => window.removeEventListener("popstate", onPop)
   }, [])
 
+  // Usage events (events.ts). `record` does nothing today.
+  const here = () => trail[trail.length - 1]?.step ?? "start"
+  const hereRef = useRef("start")
+  hereRef.current = here()
+  useEffect(() => {
+    record({ type: "open" })
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a")
+      if (!a) return
+      const href = a.getAttribute("href") ?? ""
+      if (href.startsWith("tel:")) record({ type: "call", screen: hereRef.current, number: href.slice(4) })
+      else if (a.getAttribute("target") === "_blank") record({ type: "link", screen: hereRef.current, href })
+    }
+    const onToggle = (e: Event) => {
+      const d = e.target as HTMLDetailsElement | null
+      const panel = d?.dataset?.panel
+      if (panel) record({ type: "panel", screen: hereRef.current, panel, open: d.open })
+    }
+    document.addEventListener("click", onClick, true)
+    document.addEventListener("toggle", onToggle, true)
+    return () => {
+      document.removeEventListener("click", onClick, true)
+      document.removeEventListener("toggle", onToggle, true)
+    }
+  }, [])
+
   const go = (o: Option) => {
+    record({ type: "answer", from: here(), to: o.to })
     setStatus("")
     const next = [...trail, { step: o.to, label: o.label, at: clock(new Date()) }]
     window.history.pushState({ n: next.length }, "")
     setTrail(next)
   }
   const back = () => {
+    record({ type: "back", from: here() })
     setStatus("")
     if (window.history.state?.n === trail.length && trail.length > 0) window.history.back()
     else setTrail(trail.slice(0, -1))
   }
   const startOver = () => {
     if (hasNotes && !window.confirm("Start over? Your notes will be erased.")) return
+    record({ type: "startOver", from: here(), depth: trail.length })
     setPkg(null)
     setBaby(false)
     if (window.history.state?.n === trail.length && trail.length > 0) window.history.go(-trail.length)
@@ -360,7 +390,10 @@ export default function CrisisDecisionTool() {
                   aria-describedby="package-help"
                   className={`min-h-12 w-full rounded-lg border-2 border-gray-500 bg-white px-3 text-lg text-gray-900 ${FOCUS}`}
                   value={pkg ?? ""}
-                  onChange={(e) => setPkg((e.target.value || null) as PackageChoice | null)}
+                  onChange={(e) => {
+                    record({ type: "package", screen: here(), pkg: e.target.value || null })
+                    setPkg((e.target.value || null) as PackageChoice | null)
+                  }}
                 >
                   <option value="">Choose a package</option>
                   {PACKAGES.map((p) => (
@@ -375,7 +408,10 @@ export default function CrisisDecisionTool() {
                     type="checkbox"
                     className={`mt-1 h-6 w-6 shrink-0 ${FOCUS}`}
                     checked={baby}
-                    onChange={(e) => setBaby(e.target.checked)}
+                    onChange={(e) => {
+                      record({ type: "baby", screen: here(), on: e.target.checked })
+                      setBaby(e.target.checked)
+                    }}
                   />
                   <span>
                     {BABY.label}
