@@ -8,7 +8,12 @@ A name in brackets means the line shows only for that package.
 ## Start
 
 - Someone is in danger right now → `danger`
-- Nothing is wrong yet, but I see it building → `level12`
+- Strategies and reminders: Build connection every day → `tbriConnect`
+- Strategies and reminders: A hard moment is coming → `tbriPrepare`
+- Strategies and reminders: I see it building → `level12`
+- Strategies and reminders: The child will not do what I ask → `tbriCorrect`
+- Strategies and reminders: After a hard moment → `tbriRepair`
+- Strategies and reminders: I am worn down myself → `tbriCaregiver`
 - Medical → `medical`
 - Behavior → `behavior`
 - Suicide, self-harm or mental health → `mental`
@@ -394,6 +399,158 @@ These are the five levels on the Feelings Thermometer. If you are between two, p
 - [ ] Level 4: Very Upset (Very tense, crying or yelling, cannot focus or reason) → `level4`
 - [ ] Level 3: Getting Big (Tense, thinking is scattered, can still use coping skills with help) → `level3`
 - [ ] Level 1 or 2: Calm, or A Little Unsure (Thinking is clear or mostly clear) → `level12`
+
+## `tbriConnect`: Build connection every day
+
+Call (shown after the steps): Refuge House
+
+**Do this now**
+
+- Connect before you ask for anything: a greeting, eye level, a warm voice.  
+  _TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1_
+- Check in through the day, not only when something is wrong.  
+  _Crisis Training Curriculum, Module 1_
+- Spend a few minutes on something the child chooses. Play counts.  
+  _TBRI Training Curriculum, Connecting Principles_
+- Read the child's mood before you give a direction.  
+  _Crisis Training Curriculum, Module 1_
+- Notice your own mood first. A calm adult is what calms a child.  
+  _TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1_
+- Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
+  _FC-04.1 §1.2, §5.1_
+
+**When everyone is safe**
+
+
+**Then**
+
+- [ ] A hard moment is coming → `tbriPrepare`
+- [ ] I see it building → `level12`
+
+## `tbriPrepare`: Get ahead of a hard moment
+
+Call (shown after the steps): Refuge House
+
+**Do this now**
+
+- Food, water and rest first. Offer a snack and a drink before the hard part.  
+  _TBRI Training Curriculum, Empowering Principles_
+- Say what is coming, and when: "In ten minutes we leave for the visit." Then give a second warning.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- Keep the routine. If today is different, say how.  
+  _TBRI Training Curriculum, Empowering Principles_
+- Offer two choices you can live with, so the child has a say.  
+  _TBRI Training Curriculum, Correcting Principles; Crisis Training Curriculum, Module 1_
+- Have something ready that helps this child settle: something to hold, music, movement, a quiet spot.  
+  _TBRI Training Curriculum, Empowering Principles_
+- Practice the calming skill now, while things are calm. It is not learned in the middle of a hard moment.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- If a known trigger is coming, such as a visit, court or an anniversary, tell the Case Specialist ahead of time.  
+  _FC-04.1 §1.2_
+- Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
+  _FC-04.1 §1.2, §5.1_
+- Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
+  _FC-04.1 §2.3; FC-IDD-01 §5.5; Crisis Training Curriculum 2B-2_
+- Use one to three words at a time. Offer pictures or the child's communication device. Do not require speech or eye contact. **[IDD/Autism]**  
+  _Crisis Training Curriculum 2B-3_
+- Check for pain or illness: sudden start with no trigger, fever, vomiting, staring, a recent fall, or a medicine change in the last 72 hours. If you see any, go to the medical path. **[IDD/Autism]**  
+  _Crisis Training Curriculum 2B-5_
+
+**When everyone is safe**
+
+
+**Then**
+
+- [ ] I see it building → `level12`
+- [ ] It is getting bigger → `level`
+
+## `tbriCorrect`: Correct without losing the connection
+
+Call (shown after the steps): Refuge House
+
+**Do this now**
+
+- Check the need first: hungry, tired, scared, overwhelmed? Behavior is often a need the child cannot say.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- Get close and calm. Use few words and a warm, firm voice.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Share power: offer two choices, or ask for a compromise.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Offer a re-do: "Try that again with respect." Practice the right way once, then let it go.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Start with the lightest response that works. Playful first. Add structure only if you need it.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Correct the behavior, not the child. Keep it short, and about what to do next.  
+  _TBRI Training Curriculum, Correcting Principles_
+- When it is done, it is done. Come back to connection.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Take what the child says seriously, even when the reason looks small to you. Follow their lead before you try to lead.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
+  _FC-04.1 §1.2, §5.1_
+- Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
+  _FC-04.1 §2.3; FC-IDD-01 §5.5; Crisis Training Curriculum 2B-2_
+- Use one to three words at a time. Offer pictures or the child's communication device. Do not require speech or eye contact. **[IDD/Autism]**  
+  _Crisis Training Curriculum 2B-3_
+- Check for pain or illness: sudden start with no trigger, fever, vomiting, staring, a recent fall, or a medicine change in the last 72 hours. If you see any, go to the medical path. **[IDD/Autism]**  
+  _Crisis Training Curriculum 2B-5_
+
+**When everyone is safe**
+
+
+**Then**
+
+- [ ] I see it building → `level12`
+- [ ] It is getting bigger → `level`
+
+## `tbriRepair`: Repair, and plan for next time
+
+Call (shown after the steps): Refuge House
+
+**Do this now**
+
+- Reconnect first: "We're okay. I still care about you." Offer water and a snack.  
+  _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
+- Wait until you are both calm. Then talk it through in the child's words: what happened and what was hard. Listen without judging.  
+  _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
+- Keep the child and the behavior apart: the behavior was not okay, and the child is still wanted here.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Make a plan together: what the child wanted, what they tried, and what they will try next time. Practice it once, as a re-do.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Go back to the normal routine with something you enjoy together.  
+  _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
+- Tell the Case Specialist what set it off and what helped, so it goes into the child's plan.  
+  _FC-04.1 §7.1, §1.2_
+
+**When everyone is safe**
+
+
+**Then**
+
+- [ ] It was a crisis. Show me the follow-up steps → `afterCrisis`
+- [ ] A restraint was used → `restraint`
+
+## `tbriCaregiver`: Take care of yourself too
+
+Call (shown after the steps): Refuge House
+
+**Do this now**
+
+- Notice your own signs: a short temper, dread, trouble sleeping. They are common in this work, and they are a signal, not a failing.  
+  _TBRI Training Curriculum, Caring for the caregiver_
+- Step away for a few minutes when another adult can cover.  
+  _TBRI Training Curriculum, Caring for the caregiver_
+- Keep one or two daily practices that work for you: a walk, quiet time, a call to a friend, sleep.  
+  _TBRI Training Curriculum, Caring for the caregiver_
+- Ask for support early. You do not need a crisis to call the Case Specialist.  
+  _FC-04.1 §7.1; Refuge House practice, 12/28/2026_
+
+**When everyone is safe**
+
+
+**Then**
+
+- [ ] I need to talk it through with someone now → `unsureCall`
 
 ## `level12`: Stay close and check in
 
