@@ -397,10 +397,18 @@ Call (shown after the steps): Refuge House
 
 **Do this now**
 
-- Check in often, and name the feeling: "That was hard."  
-  _FC-04.1 §2.1_
+- Check in often. Connect before you ask for anything.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
 - Meet the need early: food, water, rest, movement, quiet.  
   _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+- Say what you see and ask what they are feeling: "You got quiet. Are you worried?" Ask what it is about, not why. Say it back to check you understood.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Take what the child says seriously, even when the reason looks small to you. Follow their lead before you try to lead.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- If something needs to change, work it out together: two choices, a compromise or a re-do. Ask what they want, what they have tried, and what they are willing to try.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
   _FC-04.1 §1.2, §5.1_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
@@ -438,12 +446,22 @@ Call: Refuge House
 
 **Do this now**
 
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
 - Give space, and keep one calm person nearby.  
   _FC-04.1 §2.1_
 - Drop demands. Offer two simple choices.  
   _FC-04.1 §2.1, §3.2_
 - Offer sensory tools: something to hold, music, movement, a drink.  
   _FC-04.1 §2.1_
+- Say what you see and ask what they are feeling: "You got quiet. Are you worried?" Ask what it is about, not why. Say it back to check you understood.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Take what the child says seriously, even when the reason looks small to you. Follow their lead before you try to lead.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Go one step at a time. Ask what they want right now, and find one small next step you can both live with.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
   _FC-04.1 §1.2, §5.1_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
@@ -483,10 +501,16 @@ Call: Refuge House, Emergency services
   _FC-04.1 §3.2, §3.3_
 - Move to a safe, quiet space, or move others away.  
   _FC-04.1 §2.1, §3.2_
-- Say very little. Stay calm and near.  
-  _FC-04.1 §2.1_
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
+- Say very little. Stay near but out of reach, and give more room if the child wants it.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+- You can name the feeling once: "You are really upset. I am here." Do not ask questions or explain.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
 - Ask for nothing except safety.  
   _FC-04.1 §2.1_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
   _FC-04.1 §2.3; FC-IDD-01 §5.5; Crisis Training Curriculum 2B-2_
 - Use one to three words at a time. Offer pictures or the child's communication device. Do not require speech or eye contact. **[IDD/Autism]**  
@@ -549,6 +573,10 @@ Call: Refuge House, Emergency services
   _FC-04.1 §3.3_
 - Move the other children to a safe place.  
   _FC-04.1 §3.2_
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
+- Stay out of reach and keep the child in sight.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
 - Do not reason, correct or lecture. The child cannot take it in yet.  
   _FC-04.1 §2.1_
 - Move away anything that could hurt someone.  
@@ -629,7 +657,13 @@ Call: Refuge House
 
 - Write down what happened, with times, while it is fresh. Refuge House needs your written account within 24 hours.  
   _FC-04.1 §7.1; FC-SIR-01.1_
-- When everyone is calm, talk it through with the child: what happened, what was hard, what to try next time.  
+- Wait until you are both calm. Then talk it through in the child's words: what happened and what was hard. Listen without judging.  
+  _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
+- Keep the child and the behavior apart: the behavior was not okay, and the child is still wanted here.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Make a plan together: what the child wanted, what they tried, and what they will try next time. Practice it once, as a re-do.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+- Go back to the normal routine with something you enjoy together.  
   _FC-04.1 §7.1; Crisis Training Curriculum, Module 1_
 - Ask for support for yourself. A Refuge House debrief with you is due within 24 hours.  
   _FC-04.1 §7.1_
@@ -1835,10 +1869,14 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
 
 - Safety comes first. If someone is in danger, call 911 now.  
   _FC-04.1 §3.3; FC-16.06, Authorized Use_
+- A hold here means holding a child because of their behavior or aggression. Keeping a child safe from a hazard, and the help a child needs in daily life, are not holds.  
+  _FC-16.06, Refuge House Practice; FC-16.06, What Counts as a Restraint_
 - Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.  
   _FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)_
 - Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.  
   _Refuge House practice; FC-04.1 §3.2_
+- If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.  
   _Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use_
 - Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.  
@@ -1847,16 +1885,18 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House practice; TAC §749.955(b)(3)_
 - If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.  
   _TAC §749.1601(b), (f); §749.1605(c)_
-- Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.  
-  _TAC §749.1601(d); FC-16.06_
+- Never hold longer than 1 minute. Refuge House training teaches you to protect yourself and others, not to restrain a child. Call for help.  
+  _FC-16.06, Refuge House Practice; FC-16.06.1, Physical Techniques; TAC §749.1601(d), (f)_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the least force that works.  
   _TAC §749.1603(b)(1)_
 - Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.  
   _TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1_
 - Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.  
   _FC-16.06.1, During a Personal Restraint_
-- Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.  
-  _FC-16.06, Maximum Length; TAC §749.1605(b)_
+- Let go as soon as the danger ends, and always within 1 minute.  
+  _FC-16.06, Refuge House Practice; TAC §749.1601(f)_
 - Never face-down or face-up. Never take a child to the ground. Never twist a limb or put arms behind the back. Never pressure points, tying, locking a child in a room, or medicine to control behavior.  
   _FC-16.06, Prohibited Forms; TAC §749.1605(a)(2); Refuge House decision, 12/28/2026 (ground holds)_
 - Never hold a young adult, 18 or older.  

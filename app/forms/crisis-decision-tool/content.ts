@@ -352,6 +352,31 @@ const STASS_CALM: Item = {
   src: "FC-04.1 §5.1",
   only: ["stass"],
 }
+// Talking a child down, and the pointer back to training. Written in Refuge
+// House's own words (Jeannie, 12/28/2026): the logic of the training is used,
+// the training material itself is not quoted, and the reader is sent back to
+// what they practiced.
+const TRAINING_REF: Item = {
+  text: "Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.",
+  src: "FC-16.06, Training; Refuge House practice, 12/28/2026",
+}
+// TBRI and the emergency behavior intervention training say the same things in
+// different words. These lines put them together by level: connect and talk it
+// through while the child can think, say less and give room as it climbs, and
+// come back to connection and a plan afterward.
+const STEADY: Item = {
+  text: "Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.",
+  src: "Crisis Training Curriculum, Module 1; FC-04.1 §2.1",
+}
+const SEE_ASK: Item = {
+  text: "Say what you see and ask what they are feeling: \"You got quiet. Are you worried?\" Ask what it is about, not why. Say it back to check you understood.",
+  src: "Crisis Training Curriculum, Module 1; FC-16.06, Training",
+}
+const SERIOUS: Item = {
+  text: "Take what the child says seriously, even when the reason looks small to you. Follow their lead before you try to lead.",
+  src: "Crisis Training Curriculum, Module 1; FC-16.06, Training",
+}
+
 const USE_PLAN: Item = {
   text: "Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.",
   src: "FC-04.1 §1.2, §5.1",
@@ -608,8 +633,12 @@ export const STEPS: Record<string, Step> = {
     contacts: ["rh"],
     strategies: true,
     now: [
-      { text: "Check in often, and name the feeling: \"That was hard.\"", src: "FC-04.1 §2.1" },
+      { text: "Check in often. Connect before you ask for anything.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
       { text: "Meet the need early: food, water, rest, movement, quiet.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+      SEE_ASK,
+      SERIOUS,
+      { text: "If something needs to change, work it out together: two choices, a compromise or a re-do. Ask what they want, what they have tried, and what they are willing to try.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
+      TRAINING_REF,
       USE_PLAN,
       ...IDD_CALM,
       STASS_CALM,
@@ -632,9 +661,14 @@ export const STEPS: Record<string, Step> = {
     contacts: ["rh"],
     strategies: true,
     now: [
+      STEADY,
       { text: "Give space, and keep one calm person nearby.", src: "FC-04.1 §2.1" },
       { text: "Drop demands. Offer two simple choices.", src: "FC-04.1 §2.1, §3.2" },
       { text: "Offer sensory tools: something to hold, music, movement, a drink.", src: "FC-04.1 §2.1" },
+      SEE_ASK,
+      SERIOUS,
+      { text: "Go one step at a time. Ask what they want right now, and find one small next step you can both live with.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
+      TRAINING_REF,
       USE_PLAN,
       ...IDD_CALM,
       SU_CHECK,
@@ -658,8 +692,11 @@ export const STEPS: Record<string, Step> = {
     now: [
       { text: "Call the Case Specialist now. They can coach you by phone.", src: "FC-04.1 §3.2, §3.3" },
       { text: "Move to a safe, quiet space, or move others away.", src: "FC-04.1 §2.1, §3.2" },
-      { text: "Say very little. Stay calm and near.", src: "FC-04.1 §2.1" },
+      STEADY,
+      { text: "Say very little. Stay near but out of reach, and give more room if the child wants it.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+      { text: "You can name the feeling once: \"You are really upset. I am here.\" Do not ask questions or explain.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
       { text: "Ask for nothing except safety.", src: "FC-04.1 §2.1" },
+      TRAINING_REF,
       ...IDD_CALM,
       ASK_RN,
       ASK_THERAPIST,
@@ -689,6 +726,8 @@ export const STEPS: Record<string, Step> = {
       { text: "Call the Case Specialist now.", src: "FC-04.1 §2.1, §3.2" },
       { text: "Call 911 if anyone is hurt or about to be.", src: "FC-04.1 §3.3" },
       OTHERS_SAFE,
+      STEADY,
+      { text: "Stay out of reach and keep the child in sight.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
       { text: "Do not reason, correct or lecture. The child cannot take it in yet.", src: "FC-04.1 §2.1" },
       { text: "Move away anything that could hurt someone.", src: "FC-04.1 §2.1; Crisis Training Curriculum 2B-4" },
       ...IDD_CALM,
@@ -732,7 +771,10 @@ export const STEPS: Record<string, Step> = {
     ],
     after: [
       WRITE_IT_UP,
-      { text: "When everyone is calm, talk it through with the child: what happened, what was hard, what to try next time.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
+      { text: "Wait until you are both calm. Then talk it through in the child's words: what happened and what was hard. Listen without judging.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
+      { text: "Keep the child and the behavior apart: the behavior was not okay, and the child is still wanted here.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
+      { text: "Make a plan together: what the child wanted, what they tried, and what they will try next time. Practice it once, as a re-do.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
+      { text: "Go back to the normal routine with something you enjoy together.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
       { text: "Ask for support for yourself. A Refuge House debrief with you is due within 24 hours.", src: "FC-04.1 §7.1" },
       { text: "If alcohol or drugs played a part, say so plainly and without blame.", src: "FC-04.1 §4.3", only: ["su"] },
       STASS_WRITE,
@@ -1478,17 +1520,20 @@ function missingStaff(): Item[] {
 
 export const HOLDS: Item[] = [
   { text: "Safety comes first. If someone is in danger, call 911 now.", src: "FC-04.1 §3.3; FC-16.06, Authorized Use" },
+  { text: "A hold here means holding a child because of their behavior or aggression. Keeping a child safe from a hazard, and the help a child needs in daily life, are not holds.", src: "FC-16.06, Refuge House Practice; FC-16.06, What Counts as a Restraint" },
   { text: "Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.", src: "FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)" },
   { text: "Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.", src: "Refuge House practice; FC-04.1 §3.2" },
+  { text: "If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
   { text: "A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.", src: "Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use" },
   { text: "Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.", src: "Refuge House practice; TAC §749.1601(b)" },
   { text: "Keeping a child away from a hazard, like a street or a stove, is not a hold. Do it, and let go when the danger is over.", src: "Refuge House practice; TAC §749.955(b)(3)" },
   { text: "If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.", src: "TAC §749.1601(b), (f); §749.1605(c)" },
-  { text: "Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.", src: "TAC §749.1601(d); FC-16.06" },
+  { text: "Never hold longer than 1 minute. Refuge House training teaches you to protect yourself and others, not to restrain a child. Call for help.", src: "FC-16.06, Refuge House Practice; FC-16.06.1, Physical Techniques; TAC §749.1601(d), (f)" },
+  TRAINING_REF,
   { text: "Use the least force that works.", src: "TAC §749.1603(b)(1)" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
   { text: "Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.", src: "FC-16.06.1, During a Personal Restraint" },
-  { text: "Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.", src: "FC-16.06, Maximum Length; TAC §749.1605(b)" },
+  { text: "Let go as soon as the danger ends, and always within 1 minute.", src: "FC-16.06, Refuge House Practice; TAC §749.1601(f)" },
   { text: "Never face-down or face-up. Never take a child to the ground. Never twist a limb or put arms behind the back. Never pressure points, tying, locking a child in a room, or medicine to control behavior.", src: "FC-16.06, Prohibited Forms; TAC §749.1605(a)(2); Refuge House decision, 12/28/2026 (ground holds)" },
   { text: "Never hold a young adult, 18 or older.", src: "Refuge House decision, 12/28/2026; FC-16.06 revision pending" },
   { text: "Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner.", src: "Crisis Training Curriculum 2B-4", only: ["idd"] },
@@ -1501,7 +1546,7 @@ export const HOLDS: Item[] = [
 export const STRATEGIES: { group: string; items: string[] }[] = [
   {
     group: "Connecting",
-    items: ["Got on the child's eye level", "Used a warm, soft voice", "Named the feeling (\"You seem really frustrated\")", "Matched their energy, then brought it down", "Offered healthy touch, if welcome"],
+    items: ["Got on the child's eye level", "Used a warm, soft voice", "Said what I saw and asked about the feeling", "Listened and said it back", "Matched their energy, then brought it down", "Offered healthy touch, if welcome"],
   },
   {
     group: "Empowering",
@@ -1509,7 +1554,7 @@ export const STRATEGIES: { group: string; items: string[] }[] = [
   },
   {
     group: "Correcting",
-    items: ["Offered a compromise", "Offered a re-do", "Stayed with the child (time-in)"],
+    items: ["Offered a compromise", "Offered a re-do", "Stayed with the child (time-in)", "Made a plan together for next time"],
   },
 ]
 export const STRATEGY_RESULTS = ["Helped", "No change", "Made it worse"] as const
@@ -1518,6 +1563,7 @@ export const TRIGGERS = ["Sensory overload", "Transition or change", "Hunger, ti
 export const SIGNS = ["Breathing changed", "Face changed", "Body tense", "Voice changed", "Pulled away", "More stimming", "Avoided eye contact"]
 
 export const TIPS: { title: string; items: string[] }[] = [
+  { title: "When the child is angry", items: ["Look for the fear or the loss of control underneath", "Take it seriously. Do not argue the facts", "Follow their lead before you try to lead"] },
   { title: "When the child is afraid", items: ["Make what happens next predictable", "Use a calm, reassuring voice", "Do not corner them"] },
   { title: "When the child needs control", items: ["Offer two choices you can live with", "Listen before you direct", "Look for a compromise"] },
   { title: "When it is too much", items: ["Lower the noise and light", "Offer something to hold or wear", "Say less"] },
