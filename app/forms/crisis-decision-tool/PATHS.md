@@ -42,6 +42,8 @@ Refuge House staff: if you are helping a caregiver by phone, read each question 
   _Superior HealthPlan STAR Health crisis flyer, 10/2024; T3C Professional Staffing Plan, Part E_
 - Texas Abuse and Neglect Hotline: 1-800-252-5400  
   _FC-SIR-01.1, Mandatory Direct Reporting_
+- Poison Help: 1-800-222-1222  
+  _National Capital Poison Center, Get Help for a Poisoning_
 
 ## `danger`: Call 911 now
 
@@ -108,22 +110,103 @@ Call: Emergency services, Refuge House
 
 ## `medical`: How serious is it?
 
+- When you are not sure, step up. Calling 911 is never the wrong choice.  
+  _Refuge House decision, 12/28/2026_
+- Severe pain, signs of dehydration, or a heat or cold injury: if a doctor has already seen the child for it, follow the doctor's guidance. If it is new, how bad it is decides the next step: the nurse line, urgent care, an emergency room, or 911.  
+  _Refuge House decision, 12/28/2026; AAP, When to Call 911_
+
 Any one of these is a 911 call:
 
-- Trouble breathing, or blue lips or fingertips  
-  _FC-04.1 §4.1; Crisis Training Curriculum 2B-5_
-- Unconscious, or cannot be woken  
-  _FC-04.1 §4.1_
-- Bleeding that will not stop  
-  _Crisis Training Curriculum 2B-5_
-- A seizure that lasts more than 5 minutes, is the child's first, happens in water, repeats, or leaves them hurt or hard to wake  
+- Not breathing, trouble breathing or speaking, or blue, gray or purple lips or skin  
+  _AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies_
+- Choking  
+  _MedlinePlus, Recognizing medical emergencies_
+- Unconscious, cannot be woken, or far less alert or responsive than usual  
+  _AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies_
+- A seizure in a child with no known seizure disorder  
+  _CDC, First Aid for Seizures; Refuge House decision, 12/28/2026_
+- For a child with a known seizure disorder, follow the seizure plan. Call 911 if the seizure lasts more than 5 minutes, repeats, happens in water, or leaves the child hurt, struggling to breathe or hard to wake  
+  _CDC, First Aid for Seizures; Refuge House decision, 12/28/2026_
+- Any seizure in a child who has diabetes and passes out, or who is pregnant  
   _CDC, First Aid for Seizures_
-- Suspected overdose or poisoning  
-  _FC-04.1 §4.1; Crisis Training Curriculum 2B-5_
+- Bleeding that will not stop, or a deep or large cut  
+  _AAP, When to Call 911_
+- A severe allergic reaction: swelling of the lips, tongue or face, a tight throat, trouble breathing or swallowing, or hives with vomiting, dizziness or fainting. If the child has prescribed epinephrine, give it first, then call 911  
+  _AAP, Anaphylaxis in Infants & Children; MedlinePlus, Recognizing medical emergencies_
+- After a blow to the head: passing out, growing drowsiness, repeated vomiting, confusion, a headache that keeps getting worse, a seizure, slurred speech, weakness, or one pupil larger than the other. For a baby or toddler, also crying that cannot be soothed or refusing to eat  
+  _CDC HEADS UP, Signs and Symptoms of Concussion; AAP, When to Call 911_
+- Suspected overdose  
+  _FC-04.1 §4.2_
+- Suspected poisoning, or a medicine mistake, when the child has any symptoms  
+  _Refuge House decision, 12/28/2026; National Capital Poison Center, Get Help for a Poisoning_
 
-- [ ] Life-threatening, or I am not sure (Any sign above) → `medical911`
+More 911 signs (shown closed):
+
+- A deep or large burn, or breathing in smoke  
+  _AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies_
+- A serious injury from a car crash or a fall, a head or spine injury, or nearly drowning  
+  _MedlinePlus, Recognizing medical emergencies_
+- Vomiting blood or coughing up blood  
+  _AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies_
+- Fever with a stiff neck, confusion or unusual sleepiness, or with trouble breathing or poor color  
+  _AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies_
+- A purple or red rash that appears fast or spreads quickly  
+  _AAP, When to Call 911_
+
+Signs that need the nurse line or the doctor now (shown closed):
+
+- Fever in a child who looks more than mildly ill  
+  _AAP, When to Call 911_
+- Fever of 100.5°F or higher in a baby under 2 months old  
+  _AAP, When to Call 911_
+- A child of any age who seems very ill  
+  _AAP, When to Call 911_
+- Severe vomiting or diarrhea  
+  _AAP, When to Call 911_
+- A cut that probably needs stitches  
+  _AAP, When to Call 911_
+- An animal bite that breaks the skin  
+  _AAP, When to Call 911_
+- A bite or sting with spreading redness and swelling, or signs of illness  
+  _AAP, When to Call 911_
+- A condition named in the child's care plan as needing a call  
+  _AAP, When to Call 911_
+- A blow to the head with none of the 911 signs. Signs can appear hours or days later, so keep watching  
+  _CDC HEADS UP, Signs and Symptoms of Concussion_
+
+- [ ] Life-threatening, or I am not sure (Any 911 sign) → `medical911`
+- [ ] Swallowed something harmful, or a medicine mistake (The wrong medicine, too much medicine, or a product. No symptoms) → `poisonHelp`
 - [ ] Needs advice soon (Not life-threatening, but it cannot wait for office hours) → `medicalSoon`
 - [ ] Can wait for office hours → `medicalRoutine`
+
+## `poisonHelp`: Call Poison Help now
+
+Call: Poison Help, Emergency services, Refuge House
+
+**Do this now**
+
+- If the child has any symptoms, call 911 now.  
+  _Refuge House decision, 12/28/2026; National Capital Poison Center, Get Help for a Poisoning_
+- With no symptoms, call Poison Help right away. Do not wait for symptoms to start.  
+  _National Capital Poison Center, Get Help for a Poisoning_
+- Then call the Case Specialist.  
+  _Refuge House call order, 12/26/2026_
+- Ask Refuge House to bring in the On-Call Licensed Therapist. The therapist is contacted for every crisis in this package. **[Treatment Foster Family Care]**  
+  _T3C Blueprint p.140; FC-04.1 §6.2; FC-TFFC-01 §5.3_
+
+**When everyone is safe**
+
+- Write down what the child took, how much, when, and what Poison Help told you.  
+  _FC-04.1 §7.1_
+
+**What Refuge House staff do next**
+
+- Case Specialist decides with the caregiver whether this meets the serious incident standard.  
+  _FC-SIR-01.1; TAC §749.503(b)_
+
+**Then**
+
+- [ ] The child has symptoms → `medical911`
 
 ## `medical911`: Call 911 now
 

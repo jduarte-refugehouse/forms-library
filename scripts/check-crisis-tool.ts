@@ -39,7 +39,7 @@ const checkItems = (where: string, items: Item[]) => {
 }
 for (const [id, s] of Object.entries(STEPS)) {
   if (s.kind === "question") {
-    checkItems(id, [...(s.notes ?? []), ...(s.signs?.items ?? [])])
+    checkItems(id, [...(s.notes ?? []), ...(s.signs?.items ?? []), ...(s.moreSigns?.items ?? []), ...(s.soonSigns?.items ?? [])])
   } else {
     checkItems(`${id}/now`, s.now)
     checkItems(`${id}/after`, s.after)
@@ -59,11 +59,12 @@ for (const [id, s] of Object.entries(STEPS)) {
   if (!has(s.now, "tffc", /Licensed Therapist/)) fail(`${id}: TFFC must bring in the On-Call Licensed Therapist`)
 }
 
-// Every first call goes to the Refuge House call order. Two exceptions:
+// Every first call goes to the Refuge House call order. Three exceptions (the third: Poison Help leads when a child
+// swallowed something and has no symptoms; Jeannie, 12/28/2026):
 //   911 leads in a true emergency; the Abuse Hotline leads because the caregiver must report directly and immediately.
 for (const [id, s] of Object.entries(STEPS)) {
   if (s.kind !== "outcome") continue
-  if (s.contacts[0] !== "rh" && s.contacts[0] !== "911" && id !== "abuse") fail(`${id}: first call must be the Case Specialist`)
+  if (s.contacts[0] !== "rh" && s.contacts[0] !== "911" && id !== "abuse" && id !== "poisonHelp") fail(`${id}: first call must be the Case Specialist`)
   if (!s.contacts.includes("rh")) fail(`${id}: Refuge House is missing`)
 }
 if (CALL_ORDER[0].role !== "The child's Case Specialist") fail("The call order must start with the Case Specialist")
@@ -115,6 +116,8 @@ for (const [id, s] of Object.entries(STEPS)) {
     if (s.intro) out.push(s.intro, "")
     if (s.notes) out.push(...lines(s.notes), "")
     if (s.signs) out.push(`${s.signs.heading}:`, "", ...lines(s.signs.items), "")
+    if (s.moreSigns) out.push(`${s.moreSigns.heading} (shown closed):`, "", ...lines(s.moreSigns.items), "")
+    if (s.soonSigns) out.push(`${s.soonSigns.heading} (shown closed):`, "", ...lines(s.soonSigns.items), "")
     out.push(...s.options.map((o) => `- [ ] ${o.label}${o.detail ? ` (${o.detail})` : ""} → \`${o.to}\``))
   } else {
     out.push(`Call${s.stepsFirst ? " (shown after the steps)" : ""}: ${s.contacts.map((c) => CONTACTS[c].name).join(", ")}`, "", "**Do this now**", "", ...lines(s.now))
@@ -129,7 +132,7 @@ writeFileSync(join(__dirname, "../app/forms/crisis-decision-tool/PATHS.md"), out
 const outcomes = Object.values(STEPS).filter((s) => s.kind === "outcome").length
 const allSrc: string[] = []
 for (const st of Object.values(STEPS) as any[]) for (const k of ["now", "after", "staff", "notes"]) for (const i of (st[k] ?? []) as Item[]) allSrc.push(i.src)
-for (const st of Object.values(STEPS) as any[]) for (const i of (st.signs?.items ?? []) as Item[]) allSrc.push(i.src)
+for (const st of Object.values(STEPS) as any[]) for (const k of ["signs", "moreSigns", "soonSigns"]) for (const i of (st[k]?.items ?? []) as Item[]) allSrc.push(i.src)
 for (const i of HOLDS) allSrc.push(i.src)
 for (const r of RESOURCES) {
   if (!r.href.startsWith("https://")) fail(`More information: not an https link: ${r.href}`)
