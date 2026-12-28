@@ -401,6 +401,14 @@ Call (shown after the steps): Refuge House
   _FC-04.1 §2.1_
 - Meet the need early: food, water, rest, movement, quiet.  
   _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+- Take the child seriously, and go one step at a time.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Start where the child is. Say what you see and ask what they are feeling. Ask what it is about, not why. Say it back to check you understood.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Only then talk about a plan: what they want, what they have tried, and what they are willing to try next.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
   _FC-04.1 §1.2, §5.1_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
@@ -444,6 +452,14 @@ Call: Refuge House
   _FC-04.1 §2.1, §3.2_
 - Offer sensory tools: something to hold, music, movement, a drink.  
   _FC-04.1 §2.1_
+- Take the child seriously, and go one step at a time.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Start where the child is. Say what you see and ask what they are feeling. Ask what it is about, not why. Say it back to check you understood.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Only then talk about a plan: what they want, what they have tried, and what they are willing to try next.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.  
   _FC-04.1 §1.2, §5.1_
 - Cut noise, light and crowding first. This may be sensory overload, not refusal. **[IDD/Autism]**  
@@ -1839,6 +1855,8 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)_
 - Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.  
   _Refuge House practice; FC-04.1 §3.2_
+- If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.  
   _Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use_
 - Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.  
@@ -1847,8 +1865,10 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House practice; TAC §749.955(b)(3)_
 - If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.  
   _TAC §749.1601(b), (f); §749.1605(c)_
-- Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.  
-  _TAC §749.1601(d); FC-16.06_
+- Anything longer: only if your emergency behavior intervention training taught you a hold and your training is current, and only that hold. If your training did not teach you a hold, do not hold longer than 1 minute. Call for help.  
+  _TAC §749.1601(d); FC-16.06, Training_
+- Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
+  _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the least force that works.  
   _TAC §749.1603(b)(1)_
 - Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.  

@@ -352,6 +352,20 @@ const STASS_CALM: Item = {
   src: "FC-04.1 §5.1",
   only: ["stass"],
 }
+// Talking a child down, and the pointer back to training. Written in Refuge
+// House's own words (Jeannie, 12/28/2026): the logic of the training is used,
+// the training material itself is not quoted, and the reader is sent back to
+// what they practiced.
+const TRAINING_REF: Item = {
+  text: "Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.",
+  src: "FC-16.06, Training; Refuge House practice, 12/28/2026",
+}
+const TALK_DOWN: Item[] = [
+  { text: "Take the child seriously, and go one step at a time.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
+  { text: "Start where the child is. Say what you see and ask what they are feeling. Ask what it is about, not why. Say it back to check you understood.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
+  { text: "Only then talk about a plan: what they want, what they have tried, and what they are willing to try next.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
+]
+
 const USE_PLAN: Item = {
   text: "Use the child's Personal Safety Plan if there is one: known triggers, what helps, what to avoid.",
   src: "FC-04.1 §1.2, §5.1",
@@ -610,6 +624,8 @@ export const STEPS: Record<string, Step> = {
     now: [
       { text: "Check in often, and name the feeling: \"That was hard.\"", src: "FC-04.1 §2.1" },
       { text: "Meet the need early: food, water, rest, movement, quiet.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+      ...TALK_DOWN,
+      TRAINING_REF,
       USE_PLAN,
       ...IDD_CALM,
       STASS_CALM,
@@ -635,6 +651,8 @@ export const STEPS: Record<string, Step> = {
       { text: "Give space, and keep one calm person nearby.", src: "FC-04.1 §2.1" },
       { text: "Drop demands. Offer two simple choices.", src: "FC-04.1 §2.1, §3.2" },
       { text: "Offer sensory tools: something to hold, music, movement, a drink.", src: "FC-04.1 §2.1" },
+      ...TALK_DOWN,
+      TRAINING_REF,
       USE_PLAN,
       ...IDD_CALM,
       SU_CHECK,
@@ -1480,11 +1498,13 @@ export const HOLDS: Item[] = [
   { text: "Safety comes first. If someone is in danger, call 911 now.", src: "FC-04.1 §3.3; FC-16.06, Authorized Use" },
   { text: "Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.", src: "FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)" },
   { text: "Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.", src: "Refuge House practice; FC-04.1 §3.2" },
+  { text: "If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
   { text: "A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.", src: "Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use" },
   { text: "Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.", src: "Refuge House practice; TAC §749.1601(b)" },
   { text: "Keeping a child away from a hazard, like a street or a stove, is not a hold. Do it, and let go when the danger is over.", src: "Refuge House practice; TAC §749.955(b)(3)" },
   { text: "If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.", src: "TAC §749.1601(b), (f); §749.1605(c)" },
-  { text: "Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.", src: "TAC §749.1601(d); FC-16.06" },
+  { text: "Anything longer: only if your emergency behavior intervention training taught you a hold and your training is current, and only that hold. If your training did not teach you a hold, do not hold longer than 1 minute. Call for help.", src: "TAC §749.1601(d); FC-16.06, Training" },
+  TRAINING_REF,
   { text: "Use the least force that works.", src: "TAC §749.1603(b)(1)" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
   { text: "Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.", src: "FC-16.06.1, During a Personal Restraint" },
