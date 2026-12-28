@@ -5,7 +5,7 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { BABY, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
+import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
@@ -127,6 +127,14 @@ out.push("", "## Rules for a physical hold", "", ...lines(HOLDS), "")
 writeFileSync(join(__dirname, "../app/forms/crisis-decision-tool/PATHS.md"), out.join("\n"))
 
 const outcomes = Object.values(STEPS).filter((s) => s.kind === "outcome").length
+const allSrc: string[] = []
+for (const st of Object.values(STEPS) as any[]) for (const k of ["now", "after", "staff", "notes"]) for (const i of (st[k] ?? []) as Item[]) allSrc.push(i.src)
+for (const st of Object.values(STEPS) as any[]) for (const i of (st.signs?.items ?? []) as Item[]) allSrc.push(i.src)
+for (const i of HOLDS) allSrc.push(i.src)
+for (const r of RESOURCES) {
+  if (!r.href.startsWith("https://")) fail(`More information: not an https link: ${r.href}`)
+  if (!allSrc.some((x) => x.includes(r.match))) fail(`More information: nothing cites "${r.match}"`)
+}
 console.log(`OK: ${Object.keys(STEPS).length} screens (${outcomes} results), ${routes} routes x ${PACKAGES.length} package choices = ${routes * PACKAGES.length} walks.`)
 const missing = CALL_ORDER.filter((o) => !o.tel).map((o) => o.role)
 if (missing.length) console.log(`No phone number on screen for: ${missing.join(", ")}.`)
