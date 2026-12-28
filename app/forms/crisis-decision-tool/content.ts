@@ -1135,7 +1135,10 @@ function missingStaff(): Item[] {
 // ---------------------------------------------------------------------------
 
 export const HOLDS: Item[] = [
-  { text: "A hold is the last resort. Use one only to stop someone from being hurt, never to punish or to get a child to comply.", src: "TAC §749.1601(b); FC-16.06, Authorized Use" },
+  { text: "Safety comes first. If someone is in danger, call 911 now.", src: "FC-04.1 §3.3; FC-16.06, Authorized Use" },
+  { text: "Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.", src: "FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)" },
+  { text: "Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.", src: "Refuge House practice; FC-04.1 §3.2" },
+  { text: "A hold is the last resort. Use one only if someone will be seriously hurt before help arrives, never to punish or to get a child to comply.", src: "Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use" },
   { text: "Any caregiver may hold a child for up to 1 minute to stop urgent danger, such as running into the street.", src: "TAC §749.1601(f); FC-16.06.1" },
   { text: "Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.", src: "TAC §749.1601(d); FC-16.06" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
