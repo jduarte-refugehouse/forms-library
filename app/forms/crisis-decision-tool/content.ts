@@ -1,4 +1,4 @@
-// Crisis Decision Tool: every word, number, time limit and path lives in this file.
+// Crisis Prevention and Decision Tool: every word, number, time limit and path lives in this file.
 // page.tsx only draws what is here. To change an instruction, change it here.
 //
 // RULES FOR EDITING
@@ -18,7 +18,10 @@ export const FOLLOWS = {
 // Service packages
 // ---------------------------------------------------------------------------
 
-export type PackageId = "basic" | "mbh" | "idd" | "su" | "stass" | "tffc"
+export type PackageId = "basic" | "mbh" | "idd" | "su" | "stass" | "tffc" | "pp"
+
+// Not a service package: an add-on the caregiver ticks on the first screen.
+export const BABY = { id: "pp" as PackageId, label: "There is a baby in the home", help: "For a young parent in care. Adds steps for the baby.", tag: "Baby in the home" }
 export type PackageChoice = PackageId | "both" | "unsure"
 
 export const PACKAGES: { id: PackageChoice; label: string; detail?: string; applies: PackageId[] }[] = [
@@ -70,7 +73,7 @@ export const CONTACTS: Record<ContactId, Contact> = {
     display: null,
     tel: null,
     order: CALL_ORDER,
-    note: "Use the numbers Refuge House gave you. If one does not answer, go straight to the next. Do not wait for a call back.",
+    note: "Use the numbers Refuge House gave you. If one does not answer, go straight to the next. Do not wait for a call back. If one of them is already on the phone with you, this step is done.",
     src: "Refuge House call order, 12/26/2026",
   },
   starCrisis: {
@@ -102,6 +105,17 @@ export const CONTACTS: Record<ContactId, Contact> = {
     tel: "+18002525400",
     src: "FC-SIR-01.1, Mandatory Direct Reporting",
   },
+}
+
+// Shown on the start screen and every question screen, so a person is always one tap away.
+// Nobody has to use the tool before calling. The tool never asks who is using it, so staff
+// who go through it with a caregiver by phone reach the same steps.
+export const TALK = {
+  title: "Talk to a person at any time",
+  short: "You do not have to use this tool first.",
+  caregiver: "Call whenever you want to. The person who answers can go through these same questions with you.",
+  staff: "Refuge House staff: if you are helping a caregiver by phone, read each question aloud and choose the caregiver's answer. The steps are the same no matter who is using the tool.",
+  src: "Refuge House practice, 12/28/2026",
 }
 
 // ---------------------------------------------------------------------------
@@ -145,6 +159,8 @@ export interface Outcome {
   holds?: boolean
   /** Show the list of TBRI strategies. */
   strategies?: boolean
+  /** Nothing is wrong yet: show the steps before the call list. */
+  stepsFirst?: boolean
   next?: Option[]
 }
 
@@ -194,8 +210,8 @@ const STASS_WRITE: Item = {
   only: ["stass"],
 }
 const STAFF_SERIOUS_INCIDENT: Item = {
-  text: "Report the serious incident: verbal report to the SSCC within 12 hours; written report through the Texas Provider Gateway within 24 hours.",
-  src: "FC-04.1 §14; FC-SIR-01.1",
+  text: "Report the serious incident in writing through the Texas Provider Gateway within 24 hours, and tell the caseworker and chain of command. Check the SSCC's own rules in FC-SIR-01.1.",
+  src: "DFPS 24-Hour RCC Requirements (FY26) §1411; FC-SIR-01.1, SSCC-Specific Notifications",
 }
 const STAFF_REVIEW: Item = {
   text: "Review the crisis and update the Personal Safety Plan within 3 business days.",
@@ -221,7 +237,58 @@ const STAFF_MBH_COORD: Item = {
   src: "FC-04.1 §3.3; FC-MH-01 §5.3",
   only: ["mbh"],
 }
-const FOLLOW_UP_STAFF: Item[] = [STAFF_REVIEW, STAFF_TD_MBH_IDD, STAFF_TFFC, STAFF_STASS]
+const HOTLINE_TOGETHER: Item = {
+  text: "A serious incident is also reported to the Abuse Hotline. Refuge House makes that call with you on the line. If you cannot reach Refuge House, call 1-800-252-5400 yourself and write down the reference number.",
+  src: "TAC §749.509(b); FC-SIR-01.1, Mandatory Direct Reporting; Refuge House practice, 12/28/2026",
+}
+const HOTLINE_MISSING: Item = {
+  text: "Once police are called, the absence is reported to the Abuse Hotline. Refuge House makes that call with you on the line. If you cannot reach Refuge House, call 1-800-252-5400 yourself.",
+  src: "TAC §749.503(a)(8)–(10), §749.509(b); Refuge House practice, 12/28/2026",
+}
+const NO_CONSENT_PSYCH: Item = {
+  text: "You cannot consent to admitting the child to a psychiatric hospital. The caseworker must. Call the Case Specialist, who reaches the caseworker.",
+  src: "DFPS 24-Hour RCC Requirements (FY26) §8230",
+}
+const AFTER_HOSPITAL: Item = {
+  text: "After a hospital stay, keep harmful things locked away for at least 30 days. Refuge House tells you when that can change.",
+  src: "TAC §749.137(f)(2)(C)",
+}
+const BABY_CARE: Item = {
+  text: "Make sure another adult is caring for the baby while you help the young parent.",
+  src: "Pregnant & Parenting Youth Add-On §8.3; FC-04.1 §3.2",
+  only: ["pp"],
+}
+const BABY_CALL: Item = {
+  text: "Tell the Case Specialist there is a baby in the home. Refuge House responds to a parenting crisis within 30 minutes.",
+  src: "Pregnant & Parenting Youth Add-On §8.3 (Refuge House target)",
+  only: ["pp"],
+}
+const STAFF_BABY: Item = {
+  text: "Respond to the parenting crisis within 30 minutes. The Parenting Support Specialist follows up within 24 hours.",
+  src: "Pregnant & Parenting Youth Add-On §8.3 (Refuge House target)",
+  only: ["pp"],
+}
+const STAFF_DEATH: Item = {
+  text: "If a child dies: law enforcement within 1 hour; Child Care Regulation and the parent within 2 hours.",
+  src: "TAC §749.503(a)(1); FC-SIR-01.1",
+}
+const STAFF_PSYCH_ADMIT: Item = {
+  text: "Psychiatric admission: tell the caseworker and the SSCC immediately. Email the SSCC within 12 hours of admission where it requires that (2INgage, EMPOWER, OCOK, Saint Francis). Written report within 24 hours.",
+  src: "DFPS 24-Hour RCC Requirements (FY26) §8230; FC-SIR-01.1, SSCC-Specific Notifications",
+}
+const STAFF_AFTER_HOSPITAL: Item = {
+  text: "After a hospital stay: weekly suicide risk screenings for at least 30 days, and harmful objects kept away for at least 30 days.",
+  src: "TAC §749.137(f)(2)",
+}
+const STAFF_SFCS: Item = {
+  text: "Saint Francis placements: send a safety plan to the Child Case Manager by noon the next business day.",
+  src: "SFCS Placement Provider Manual (July 2020) §2.14",
+}
+const STAFF_RPP_COPY: Item = {
+  text: "Send the Runaway Prevention Plan to the caseworker and supervisor within 24 hours of starting it.",
+  src: "DFPS 24-Hour RCC Requirements (FY26) §4900",
+}
+const FOLLOW_UP_STAFF: Item[] = [STAFF_REVIEW, STAFF_SFCS, STAFF_TD_MBH_IDD, STAFF_TFFC, STAFF_STASS, STAFF_BABY]
 
 // Ways to calm, by package
 const IDD_CALM: Item[] = [
@@ -261,12 +328,15 @@ const USE_PLAN: Item = {
 // ---------------------------------------------------------------------------
 
 export const START_OPTIONS: Option[] = [
+  { label: "Nothing is wrong yet, but I see it building", detail: "Early signs, a known trigger, or a hard day ahead", to: "level12", tone: "green" },
   { label: "Medical", detail: "Injury, illness, seizure, medicine question", to: "medical", tone: "plain" },
   { label: "Behavior", detail: "Child is upset, escalating, or aggressive", to: "behavior", tone: "plain" },
   { label: "Suicide, self-harm or mental health", detail: "Wanting to die, self-harm, seeing or hearing things, panic", to: "mental", tone: "plain" },
   { label: "Alcohol or drugs", detail: "Overdose, withdrawal, intoxication, relapse", to: "substance", tone: "plain" },
+  { label: "The child is leaving, or says they will run", detail: "Heading for the door, packing, or threatening to go", to: "leaving", tone: "plain" },
   { label: "Missing or ran away", detail: "Child is not where they should be", to: "missing", tone: "plain" },
   { label: "Abuse, neglect or trafficking", detail: "Something you saw, heard, or were told", to: "harm", tone: "plain" },
+  { label: "Police, an arrest or a ticket", detail: "Police came to the home, or a child was arrested, charged or ticketed", to: "police", tone: "plain" },
   { label: "The home is not safe", detail: "Fire, flood, storm damage, other hazard", to: "home", tone: "plain" },
   { label: "Not sure what this is", detail: "Something is wrong and you cannot tell what", to: "unsure", tone: "plain" },
   { label: "A restraint was used", detail: "What must happen next", to: "restraint", tone: "plain" },
@@ -283,7 +353,10 @@ export const STEPS: Record<string, Step> = {
       { text: "Call 911.", src: "FC-04.1 §3.3" },
       OTHERS_SAFE,
       { text: "Stay with the child if you can do so safely.", src: "FC-04.1 §6.3" },
+      BABY_CARE,
+      BABY_CALL,
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       TELL_911_IDD,
       ASK_RN,
       ASK_THERAPIST,
@@ -291,7 +364,7 @@ export const STEPS: Record<string, Step> = {
       ASSESSMENT_CHILD,
     ],
     after: [WRITE_IT_UP, STASS_WRITE],
-    staff: [STAFF_SERIOUS_INCIDENT, STAFF_MBH_COORD, ...FOLLOW_UP_STAFF],
+    staff: [STAFF_SERIOUS_INCIDENT, STAFF_DEATH, STAFF_MBH_COORD, ...FOLLOW_UP_STAFF],
     next: [
       { label: "The danger has passed", to: "afterDanger", tone: "green" },
     ],
@@ -329,6 +402,7 @@ export const STEPS: Record<string, Step> = {
       { text: "Call 911 and follow what they tell you.", src: "FC-04.1 §3.3, §4.2" },
       { text: "Stay with the child until help arrives.", src: "FC-04.1 §4.2" },
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       TELL_911_IDD,
       { text: "Follow the child's medical care protocol while you wait.", src: "FC-IDD-01 §5.4", only: ["idd"] },
       ASK_RN,
@@ -339,6 +413,8 @@ export const STEPS: Record<string, Step> = {
     staff: [
       { text: "Tell the child's parent or managing conservator as soon as the child is safe.", src: "TAC §749.503(a)(2); FC-SIR-01.1" },
       { text: "Report a substantial injury or critical illness to Child Care Regulation within 24 hours.", src: "TAC §749.503(a)(2); FC-SIR-01.1" },
+      { text: "Tell the caseworker, supervisor and regional placement unit within 24 hours when a child is hospitalized.", src: "DFPS 24-Hour RCC Requirements (FY26) §1410" },
+      STAFF_DEATH,
       STAFF_SERIOUS_INCIDENT,
       STAFF_REVIEW,
     ],
@@ -370,11 +446,11 @@ export const STEPS: Record<string, Step> = {
   },
   medicalRoutine: {
     kind: "outcome",
-    title: "Call the Case Specialist, then the doctor's office",
+    title: "Tell the Case Specialist, then call the doctor's office",
     tone: "green",
     contacts: ["rh", "starNurse"],
     now: [
-      { text: "Call the Case Specialist first.", src: "Refuge House call order, 12/26/2026" },
+      { text: "Tell the Case Specialist when the office opens.", src: "Refuge House call order, 12/26/2026" },
       { text: "Watch the child. If anything worsens, call the nurse line or 911.", src: "FC-04.1 §3.3; Superior STAR Health crisis flyer" },
       { text: "Make an appointment with the child's doctor.", src: "Superior STAR Health crisis flyer" },
     ],
@@ -388,10 +464,12 @@ export const STEPS: Record<string, Step> = {
   // ---- Behavior -------------------------------------------------------------
   behavior: {
     kind: "question",
-    title: "Is anyone hurt, or about to be?",
+    title: "Is anyone at risk of real physical harm?",
+    intro: "Think about how big and strong the child is, who could be hurt, and whether they can move away.",
     options: [
-      { label: "Yes, or it could happen any moment", detail: "The child or someone else", to: "behavior911", tone: "red" },
-      { label: "No, but the child is upset or escalating", to: "level", tone: "orange" },
+      { label: "Yes, and I cannot stop it by moving people apart", detail: "The child or someone else", to: "behavior911", tone: "red" },
+      { label: "There is some risk, but I can keep everyone safe for now", to: "level5", tone: "orange" },
+      { label: "No, but the child is upset or escalating", to: "level", tone: "yellow" },
       { label: "It has passed", to: "afterDanger", tone: "green" },
     ],
   },
@@ -406,6 +484,7 @@ export const STEPS: Record<string, Step> = {
       OTHERS_SAFE,
       { text: "Give the child space. Keep them in sight. Keep your voice low.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       TELL_911_IDD,
       ASK_RN,
       ASK_THERAPIST,
@@ -431,6 +510,7 @@ export const STEPS: Record<string, Step> = {
     kind: "outcome",
     title: "Stay close and check in",
     tone: "green",
+    stepsFirst: true,
     contacts: ["rh"],
     strategies: true,
     now: [
@@ -440,8 +520,15 @@ export const STEPS: Record<string, Step> = {
       ...IDD_CALM,
       STASS_CALM,
     ],
-    after: [{ text: "Tell the Case Specialist about any new trigger or warning sign.", src: "FC-04.1 §1.2" }, STASS_WRITE],
-    staff: [],
+    after: [
+      { text: "Tell the Case Specialist about any new trigger or warning sign.", src: "FC-04.1 §1.2" },
+      { text: "If the early sign is talk of dying, running away or using, go back and choose that path.", src: "FC-04.1 §4.4, §11, §12A" },
+      { text: "You can ask Refuge House for a suicide risk screening at any time.", src: "TAC §749.137(d)(4)(D)" },
+      STASS_WRITE,
+    ],
+    staff: [
+      { text: "Belong placements: tell the Case Care Specialist early when behavior is building.", src: "Belong Stage I & II Provider Manual (Aug 2025) p.29" },
+    ],
     next: [{ label: "It is getting bigger", to: "level", tone: "orange" }],
   },
   level3: {
@@ -530,8 +617,8 @@ export const STEPS: Record<string, Step> = {
   },
   afterDanger: {
     kind: "question",
-    title: "Was the child physically held at any point?",
-    intro: "This includes a hold of less than a minute.",
+    title: "Was the child physically held because of their behavior?",
+    intro: "This includes a hold of less than a minute. Keeping a child away from a hazard, or the everyday help a child needs, is not a hold.",
     options: [
       { label: "Yes", to: "restraint", tone: "orange" },
       { label: "No", to: "afterCrisis", tone: "green" },
@@ -559,6 +646,7 @@ export const STEPS: Record<string, Step> = {
     staff: [
       { text: "Debrief with the child and with the foster parents within 24 hours.", src: "FC-04.1 §7.1" },
       ...FOLLOW_UP_STAFF,
+      { text: "Check the SSCC's own list of incidents to report. OCOK wants a report for every behavioral incident.", src: "OCOK Operations Manual (Rev. 7-1-2025) §4.10; FC-SIR-01.1" },
       { text: "Arrange added supports within 1 week: therapy, medication review, respite, training.", src: "FC-04.1 §7.2" },
     ],
   },
@@ -576,19 +664,21 @@ export const STEPS: Record<string, Step> = {
       ASK_THERAPIST,
     ],
     after: [
-      { text: "Give the child a private chance to talk about it as soon as possible, and within 24 hours.", src: "FC-16.06.1, Immediately After the Restraint" },
+      { text: "Give the child a private chance to talk about it as soon as possible, and within 24 hours: what led to it, what you tried first, and what would help next time.", src: "FC-16.06.1, Immediately After the Restraint; TAC §749.1621(a)(1)" },
       { text: "Talk with any child who saw it.", src: "FC-16.06.1; TAC §749.1621(a)(3)" },
       { text: "Help the child return to normal activities.", src: "TAC §749.1621(a)(2)" },
-      { text: "Turn in the Personal Restraint Incident Report (FC 16-A) within 24 hours. A hold under one minute needs a form (FC 16-B) if someone was substantially injured.", src: "FC-16.06.1, Documentation" },
-      { text: "Include what you tried first, start and end times, who was there, and any injury.", src: "FC-16.06.1; TAC §749.1623(a)" },
+      { text: "Turn in a restraint report within 24 hours for every hold used because of behavior, even one under a minute (FC 16-A, or FC 16-B for a hold under one minute).", src: "Refuge House decision, 12/28/2026; FC-16.06.1, Documentation; OCOK Operations Manual §4.10" },
+      { text: "Include what you tried first, start and end times, who was there and who saw it, what you told the child they needed to do to be let go, how the child reacted, and any injury.", src: "TAC §749.1623(a)" },
       STASS_WRITE,
     ],
     staff: [
       { text: "Check for injury and arrange medical care if needed.", src: "FC-16.06.1, Documentation" },
       STAFF_SERIOUS_INCIDENT,
       { text: "Talk with each caregiver who took part, and review the written record, within 72 hours.", src: "TAC §749.1621(b), §749.1623(b); FC-16.06.1" },
-      { text: "Send written notice to the parent or managing conservator within 72 hours. This does not apply to a hold under one minute.", src: "TAC §749.1625; FC-16.06.1" },
-      { text: "Check the count. Four restraints in 7 days, or 13 in 30 days, requires a service planning team review within 30 days.", src: "TAC §749.1631(a); FC-16.06.1, Triggered Review" },
+      { text: "Send written notice to the parent or managing conservator within 72 hours, for every hold.", src: "TAC §749.1625; Refuge House decision, 12/28/2026, for a hold under one minute" },
+      { text: "Send the restraint record to the caseworker and contract manager within 48 hours.", src: "DFPS 24-Hour RCC Requirements (FY26) §4721" },
+      { text: "Check the count. Four restraints in 7 days, or 13 in 30 days, requires a service planning team review within 30 days. Four such reviews in 90 days requires an exam by a mental health professional.", src: "TAC §749.1631(a), (c); FC-16.06.1, Triggered Review" },
+      { text: "If the caregiver is unsure whether it was a restraint, treat it as one. Only the Program Director may decide otherwise, in writing.", src: "Refuge House decision, 12/28/2026" },
       ...FOLLOW_UP_STAFF,
     ],
     next: [{ label: "Go to general follow-up", to: "afterCrisis", tone: "plain" }],
@@ -613,9 +703,14 @@ export const STEPS: Record<string, Step> = {
     contacts: ["911", "rh", "988"],
     now: [
       { text: "Call 911.", src: "FC-04.1 §3.3, §6.3" },
+      { text: "Give first aid if you know how, until help arrives.", src: "TAC §749.137(g)(2)(A)" },
       { text: "Do not leave the child alone.", src: "FC-04.1 §6.3, §11" },
+      { text: "Move the other children out of the area.", src: "TAC §749.137(g)(2)(C)" },
       { text: "Move anything harmful out of reach if you can do it safely.", src: "FC-04.1 §6.3, §11" },
+      NO_CONSENT_PSYCH,
+      BABY_CARE,
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       TELL_911_IDD,
       ASK_THERAPIST,
       ASSESSMENT_CHILD,
@@ -623,11 +718,15 @@ export const STEPS: Record<string, Step> = {
     after: [
       WRITE_IT_UP,
       { text: "Watch the other children closely. They may need support too.", src: "FC-04.1 §7.1, §11" },
+      AFTER_HOSPITAL,
     ],
     staff: [
       { text: "Report a suicide attempt to Child Care Regulation and the SSCC as soon as aware, and to the parent as soon as the child is safe.", src: "TAC §749.503(a)(12); FC-04.1 §14" },
       STAFF_SERIOUS_INCIDENT,
+      STAFF_PSYCH_ADMIT,
       { text: "Meet with the child in the home within 24 hours of any return from the hospital.", src: "TAC §749.137(f)(1); FC-04.1 §11" },
+      STAFF_AFTER_HOSPITAL,
+      STAFF_DEATH,
       { text: "Offer debriefing and referrals to the caregivers, children and staff affected.", src: "FC-04.1 §11" },
       STAFF_MBH_COORD,
       ...FOLLOW_UP_STAFF,
@@ -643,6 +742,8 @@ export const STEPS: Record<string, Step> = {
       { text: "Say: \"I'm glad you told me. We'll keep you safe.\" Do not promise to keep it secret.", src: "Crisis Training Curriculum 2A-2" },
       { text: "Call the Case Specialist right away. Refuge House arranges the assessment.", src: "FC-04.1 §11; Refuge House call order, 12/26/2026" },
       { text: "Then call the crisis line, or call or text 988. If no one at Refuge House answers quickly, do this first and keep trying.", src: "Superior STAR Health crisis flyer; Crisis Training Curriculum" },
+      NO_CONSENT_PSYCH,
+      BABY_CARE,
       { text: "Remove or lock up anything the child could use to hurt themselves.", src: "FC-04.1 §11; TAC §749.137(e)(1)(C)" },
       { text: "Listen. Do not ask about or discuss methods.", src: "FC-04.1 §11" },
       { text: "Tell every adult caring for the child.", src: "FC-04.1 §11; TAC §749.137(e)(1)(D)" },
@@ -655,11 +756,15 @@ export const STEPS: Record<string, Step> = {
     after: [
       WRITE_IT_UP,
       { text: "Follow every recommendation from the mental health professional.", src: "FC-04.1 §11; TAC §749.137(e)(1)(E)" },
+      AFTER_HOSPITAL,
     ],
     staff: [
       { text: "Screen for suicide risk immediately, at any age.", src: "TAC §749.137(d)(4)(D)" },
       { text: "High risk: refer to a mental health professional immediately. Potential risk: refer within 24 hours.", src: "FC-04.1 §11; TAC §749.137(e)" },
       { text: "Update the Personal Safety Plan and tell every caregiver.", src: "FC-04.1 §11" },
+      STAFF_PSYCH_ADMIT,
+      STAFF_AFTER_HOSPITAL,
+      STAFF_SFCS,
       { text: "Decide with the caregiver whether this is a reportable incident. Suicidal thoughts and attempts both go through the Texas Provider Gateway within 24 hours.", src: "FC-16.06.1, Documentation; FC-SIR-01.1" },
       STAFF_MBH_COORD,
       STAFF_TD_MBH_IDD,
@@ -678,6 +783,7 @@ export const STEPS: Record<string, Step> = {
       { text: "Call 911 if there is any danger. If there is none, call the Case Specialist, then the crisis line.", src: "FC-04.1 §6.3; Superior STAR Health crisis flyer" },
       { text: "Remove anything the child could use to hurt themselves or others.", src: "FC-04.1 §6.3" },
       { text: "Speak softly. Do not argue about what they see or hear.", src: "FC-04.1 §2.1 (minimal demands)" },
+      NO_CONSENT_PSYCH,
       TELL_911_IDD,
       { text: "Staring, repeated movements or sudden confusion can be a seizure. Treat it as medical and ask for the Registered Nurse.", src: "Crisis Training Curriculum 2B-5; FC-04.1 §2.2", only: ["idd"] },
       { text: "Hallucinations can be severe withdrawal. That is a 911 call.", src: "FC-04.1 §4.1", only: ["su"] },
@@ -687,7 +793,7 @@ export const STEPS: Record<string, Step> = {
     after: [WRITE_IT_UP, STASS_WRITE],
     staff: [
       { text: "Consult on whether hospital care is needed, and support the family through it.", src: "FC-04.1 §3.3, §6.3" },
-      { text: "Psychiatric admission: notify all parties immediately; written report within 24 hours. Some SSCCs also require notice within 12 hours of admission.", src: "FC-04.1 §14; FC-SIR-01.1, SSCC-Specific Notifications" },
+      STAFF_PSYCH_ADMIT,
       STAFF_MBH_COORD,
       ...FOLLOW_UP_STAFF,
     ],
@@ -742,6 +848,7 @@ export const STEPS: Record<string, Step> = {
       { text: "If the child is unconscious but breathing, roll them onto their side.", src: "FC-04.1 §4.2 (recovery position)" },
       { text: "Do not leave the child alone. Stay until help arrives.", src: "FC-04.1 §4.2" },
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       { text: "Tell responders what was taken, how much and when, if you know.", src: "FC-04.1 §4.2 (follow responder instructions)" },
       ASK_THERAPIST,
       ASK_LCDC,
@@ -749,6 +856,7 @@ export const STEPS: Record<string, Step> = {
     after: [WRITE_IT_UP, { text: "Stick to the facts, without blame.", src: "FC-04.1 §4.3" }],
     staff: [
       { text: "Refuge House goes to the home or hospital and tells the Treatment Director.", src: "FC-04.1 §4.2" },
+      STAFF_DEATH,
       { text: "Treatment Director consults within 4 hours and coordinates with treatment providers.", src: "FC-04.1 §4.2" },
       STAFF_SERIOUS_INCIDENT,
       STAFF_REVIEW,
@@ -763,6 +871,7 @@ export const STEPS: Record<string, Step> = {
       { text: "Call 911. Severe withdrawal is a medical emergency.", src: "FC-04.1 §4.1; FC-SU-01 §5.6, §15.3" },
       { text: "Stay with the child and watch for seizures.", src: "FC-SU-01 §15.3; FC-04.1 §4.2" },
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       { text: "Tell responders what was used and when it was last used, if you know.", src: "FC-04.1 §4.2 (follow responder instructions)" },
       ASK_THERAPIST,
       ASK_LCDC,
@@ -855,6 +964,7 @@ export const STEPS: Record<string, Step> = {
     staff: [
       { text: "Arrange clinical support and coordinate with the treatment provider.", src: "FC-04.1 §4.1, §4.4" },
       { text: "If the child may leave to use, complete a Runaway Prevention Plan within 48 hours.", src: "FC-04.1 §12A" },
+      STAFF_RPP_COPY,
     ],
     next: [{ label: "The child has left", to: "missing", tone: "red" }],
   },
@@ -885,6 +995,7 @@ export const STEPS: Record<string, Step> = {
     now: [
       { text: "Call 911 now. Do not finish searching first.", src: "FC-04.1 §12; TAC §749.503(a)(8), (10)" },
       { text: "Call the Case Specialist right after.", src: "FC-04.1 §12" },
+      HOTLINE_MISSING,
       { text: "Keep searching while you wait, and keep your phone free.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Give police a photo, what the child was wearing, and any medical needs.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Tell police how the child communicates and what draws or frightens them.", src: "FC-04.1 §2.2; FC-IDD-01 §5.5", only: ["idd"] },
@@ -892,7 +1003,7 @@ export const STEPS: Record<string, Step> = {
       ASSESSMENT_CHILD,
     ],
     after: [
-      { text: "Write down when you noticed, where you looked, who you called and at what time.", src: "FC-SIR-01.1; TAC §749.513" },
+      { text: "Write down when you noticed, where you looked, who you called and at what time, the police report number and the hotline reference number.", src: "FC-SIR-01.1; TAC §749.513, §749.591(a)" },
     ],
     staff: missingStaff(),
     next: [{ label: "The child is back", to: "returned", tone: "green" }],
@@ -906,12 +1017,13 @@ export const STEPS: Record<string, Step> = {
       { text: "Search the home and nearby. Call friends and the places they go.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Call the Case Specialist now, while you search.", src: "FC-04.1 §12" },
       { text: "Call 911 as soon as you are worried, and no later than 2 hours after you found the child gone.", src: "FC-04.1 §12; TAC §749.503(a)(9)" },
+      HOTLINE_MISSING,
       { text: "Call 911 now if the child cannot keep themselves safe outdoors or near water or traffic.", src: "FC-04.1 §3.3; FC-IDD-01 §5.5", only: ["idd"] },
       ASK_THERAPIST,
       ASSESSMENT_CHILD,
     ],
     after: [
-      { text: "Write down when you noticed, where you looked, who you called and at what time.", src: "FC-SIR-01.1; TAC §749.513" },
+      { text: "Write down when you noticed, where you looked, who you called and at what time, the police report number and the hotline reference number.", src: "FC-SIR-01.1; TAC §749.513, §749.591(a)" },
     ],
     staff: missingStaff(),
     next: [
@@ -928,6 +1040,8 @@ export const STEPS: Record<string, Step> = {
       { text: "Call the Case Specialist now. They help you decide when to call police.", src: "FC-04.1 §12" },
       { text: "Try the child's phone, friends, and the places they go.", src: "FC-SIR-01.1; TAC §749.513 (efforts to locate)" },
       { text: "Call 911 as soon as you are worried, and no later than 6 hours after you found the child gone.", src: "FC-04.1 §12; TAC §749.503(a)(10)" },
+      HOTLINE_MISSING,
+      { text: "If a young parent left without the baby, care for the baby and say so when you call.", src: "Pregnant & Parenting Youth Add-On §8.3", only: ["pp"] },
       { text: "Call 911 now if you learn the child may have been taken, may be trafficked, or does not mean to come back.", src: "FC-04.1 §12; TAC §749.503(a)(10)" },
       { text: "Tell the Case Specialist if the child may have left to use substances.", src: "FC-04.1 §4.1", only: ["su"] },
       { text: "Call 911 now if the child cannot keep themselves safe outdoors or near water or traffic.", src: "FC-04.1 §3.3; FC-IDD-01 §5.5", only: ["idd"] },
@@ -935,7 +1049,7 @@ export const STEPS: Record<string, Step> = {
       ASSESSMENT_CHILD,
     ],
     after: [
-      { text: "Write down when you noticed, where you looked, who you called and at what time.", src: "FC-SIR-01.1; TAC §749.513" },
+      { text: "Write down when you noticed, where you looked, who you called and at what time, the police report number and the hotline reference number.", src: "FC-SIR-01.1; TAC §749.513, §749.591(a)" },
     ],
     staff: missingStaff(),
     next: [
@@ -952,17 +1066,22 @@ export const STEPS: Record<string, Step> = {
       { text: "Welcome the child. Offer food, water and rest. Leave the questions for later.", src: "FC-04.1 §7.1" },
       { text: "Check for injury or illness. Call 911 if it is an emergency.", src: "FC-04.1 §3.3, §7.1" },
       { text: "Tell the Case Specialist right away, and tell police if you called them.", src: "FC-04.1 §12; FC-SIR-01.1" },
-      { text: "If the child says someone hurt or used them, listen. Then go to the abuse and trafficking path.", src: "FC-04.1 §12" },
+      { text: "If the child says someone hurt or used them, listen and do not ask more about it. Then go to the abuse and trafficking path.", src: "FC-04.1 §12; TAC §749.592, technical assistance" },
       { text: "Check for signs of substance use.", src: "FC-04.1 §4.1", only: ["su"] },
       ASK_THERAPIST,
     ],
     after: [
-      { text: "Write down when the child came back and what they told you, in their words.", src: "FC-SIR-01.1; TAC §749.513" },
+      { text: "Within 24 hours, talk with the child: what led to leaving, where they went and who they were with, how they are, and what would help next time. The child may say no, or ask for someone else.", src: "TAC §749.592(a) and technical assistance" },
+      { text: "Let the child go back to normal activities, unless something that happened makes one unsafe.", src: "TAC §749.592(b)" },
+      { text: "Write down when the child came back and what they told you, in their words.", src: "FC-SIR-01.1; TAC §749.513, §749.592(c)" },
     ],
     staff: [
       { text: "Talk with the child about why they left, and screen for trafficking and other crimes.", src: "FC-04.1 §12" },
       { text: "If trafficking or abuse is suspected, notify police and DFPS immediately, no later than 8 hours.", src: "FC-04.1 §12" },
+      { text: "Make sure the child is debriefed within 24 hours of return, and that it is documented.", src: "TAC §749.590, §749.592" },
       { text: "Update the Personal Safety Plan and the Runaway Prevention Plan. A new prevention plan is due within 48 hours.", src: "FC-04.1 §12, §12A" },
+      STAFF_RPP_COPY,
+      STAFF_SFCS,
       { text: "If the child was gone more than 24 hours, add the return to the incident report. If the child came back before the reporting deadline, document it within 24 hours.", src: "FC-SIR-01.1; TAC §749.503(c), §749.513" },
       STAFF_TFFC,
       STAFF_STASS,
@@ -974,11 +1093,62 @@ export const STEPS: Record<string, Step> = {
   harm: {
     kind: "question",
     title: "What do you suspect?",
-    intro: "You do not need proof, and you do not need permission. You report it yourself.",
+    intro: "You do not need proof, and you do not need permission. You may always call the Abuse Hotline yourself: 1-800-252-5400.",
     options: [
       { label: "The child is in danger right now", to: "danger", tone: "red" },
-      { label: "Abuse, neglect or exploitation", detail: "By anyone, including another child", to: "abuse", tone: "red" },
+      { label: "Someone in the home or at Refuge House may have hurt the child", detail: "Another caregiver, another child in the home, or staff", to: "abuseOurs", tone: "red" },
+      { label: "Sexual behavior between children", detail: "Even if both seem willing", to: "abuseOurs", tone: "red" },
+      { label: "The child told me about something from before they came to us", detail: "A birth, kinship or earlier foster home", to: "outcryPrior", tone: "orange" },
+      { label: "Someone outside may have hurt the child", detail: "At a visit, at school, or anywhere else", to: "abuse", tone: "red" },
       { label: "Trafficking", detail: "Someone is using the child for sex, labor or money", to: "trafficking", tone: "red" },
+    ],
+  },
+  abuseOurs: {
+    kind: "outcome",
+    title: "Call the Case Specialist now. You report it together.",
+    tone: "red",
+    contacts: ["rh", "hotline", "911"],
+    now: [
+      { text: "Make sure the child is safe. Call 911 if there is danger now.", src: "FC-SIR-01.1, Workflow; FC-04.1 §3.3" },
+      { text: "Keep the children involved apart and in sight.", src: "FC-04.1 §3.2; TAC §749.955(b)(2)" },
+      { text: "Call the Case Specialist now. Refuge House calls the Abuse Hotline with you on the line, so everything is reported accurately.", src: "Refuge House practice, 12/28/2026; TAC §749.509(b)" },
+      { text: "If you cannot reach Refuge House right away, call the hotline yourself. Do not wait.", src: "Refuge House practice, 12/28/2026; Texas Family Code §261.101" },
+      { text: "Sexual behavior between children is reported even if both seem willing, when one is more than two years older or much less mature.", src: "TAC §749.503(a)(5)" },
+      { text: "Listen. Do not question the child or anyone else about what happened.", src: "FC-SIR-01.1, Workflow" },
+      ASK_THERAPIST,
+    ],
+    after: [
+      { text: "Write down what you saw and heard, using the child's own words.", src: "FC-SIR-01.1, Required Written Report Content" },
+      { text: "Write down the hotline reference number, the name or ID of the person on the call, and the time.", src: "FC-SIR-01.1, Mandatory Direct Reporting" },
+    ],
+    staff: [
+      { text: "Call the hotline with the foster parent on the line. The incident report names everyone who was on the call.", src: "Refuge House practice, 12/28/2026; TAC §749.509" },
+      { text: "Report to Child Care Regulation as soon as aware, including whether the child will be moved. Tell the parent or managing conservator as soon as the child is safe.", src: "TAC §749.503(a)(3)–(5); FC-SIR-01.1" },
+      { text: "Tell the SSCC immediately.", src: "OCOK Operations Manual §4.10; Belong Provider Manual p.49" },
+      { text: "For abuse between children, record the difference in size, age and development.", src: "OCOK Operations Manual §4.10, p.87" },
+      STAFF_SERIOUS_INCIDENT,
+    ],
+  },
+  outcryPrior: {
+    kind: "outcome",
+    title: "Call the Case Specialist now. Refuge House checks whether it is new.",
+    tone: "orange",
+    contacts: ["rh", "hotline", "911"],
+    now: [
+      { text: "Listen and stay calm. Say: \"I'm glad you told me.\" Do not ask for details.", src: "Crisis Training Curriculum 2A-2; FC-SIR-01.1, Workflow" },
+      { text: "Call the Case Specialist now. Refuge House asks the caseworker whether this is new.", src: "Refuge House practice, 12/28/2026" },
+      { text: "If it is new, call the Abuse Hotline yourself, then give Refuge House the reference number.", src: "Refuge House practice, 12/28/2026; Texas Family Code §261.101" },
+      { text: "If you have no answer by the end of the day, call the hotline yourself.", src: "Refuge House practice, 12/28/2026; Texas Family Code §261.101" },
+      { text: "If the child is in danger now, or the person can still reach the child, call 911 or the hotline now.", src: "FC-04.1 §3.3; Texas Family Code §261.101" },
+      ASK_THERAPIST,
+    ],
+    after: [
+      { text: "Write down what the child said, in the child's own words, and when.", src: "FC-SIR-01.1, Required Written Report Content" },
+    ],
+    staff: [
+      { text: "Ask the caseworker the same day whether the outcry is new. Record who answered, and when.", src: "Refuge House practice, 12/28/2026" },
+      { text: "New, or no answer by the end of the day: the report is made. Write the incident report with the hotline information and send it to the caseworker.", src: "Refuge House practice, 12/28/2026; Texas Family Code §261.101" },
+      { text: "Not new: record the caseworker's confirmation. Tell the child's therapist.", src: "Refuge House practice, 12/28/2026; DFPS 24-Hour RCC Requirements (FY26) §1410" },
     ],
   },
   abuse: {
@@ -999,7 +1169,7 @@ export const STEPS: Record<string, Step> = {
     staff: [
       { text: "Report to Child Care Regulation as soon as aware, including whether the child will be moved. Tell the parent or managing conservator as soon as the child is safe.", src: "TAC §749.503(a)(3); FC-SIR-01.1" },
       STAFF_SERIOUS_INCIDENT,
-      { text: "Tell the caseworker, supervisor and chain of command.", src: "FC-04.1 §14" },
+      { text: "Tell the SSCC immediately.", src: "OCOK Operations Manual §4.10; Belong Provider Manual p.49" },
     ],
   },
   trafficking: {
@@ -1020,8 +1190,69 @@ export const STEPS: Record<string, Step> = {
     ],
     staff: [
       { text: "Notify NCMEC (1-800-843-5678) and DFPS Special Investigations immediately, no later than 8 hours.", src: "FC-OC-01.1 step 17" },
+      { text: "Tell the SSCC at once.", src: "OCOK Operations Manual §4.10; Belong Provider Manual p.49" },
       STAFF_SERIOUS_INCIDENT,
       { text: "Complete a Runaway Prevention Plan within 48 hours.", src: "FC-04.1 §12A" },
+    ],
+  },
+
+
+  // ---- The child is leaving ----------------------------------------------------
+  leaving: {
+    kind: "outcome",
+    title: "Stay calm, stay near, and call the Case Specialist",
+    tone: "orange",
+    contacts: ["rh", "911"],
+    holds: true,
+    now: [
+      { text: "Do not block the door or hold the child, unless someone is about to suffer real physical harm.", src: "Refuge House practice, 12/28/2026; TAC §749.1601(b), §749.43(69)" },
+      { text: "Go with the child, or keep them in sight, if you safely can.", src: "TAC §749.955(b)(2)" },
+      { text: "Listen. Ask what they need right now. Offer a break, a walk together, or a call to someone they trust.", src: "DFPS 24-Hour RCC Requirements (FY26) §4900" },
+      { text: "Call the Case Specialist now.", src: "FC-04.1 §3.2, §12A" },
+      { text: "A child who does not understand danger, or is under 6 by age or development, must be kept safe. Keeping that child from a street or other hazard is not a hold.", src: "Refuge House practice, 12/28/2026; TAC §749.955(b)(3), (4)" },
+      { text: "Call 911 if the child is in danger, or leaves and cannot keep themselves safe.", src: "FC-04.1 §3.3, §12" },
+      BABY_CARE,
+      ASK_THERAPIST,
+      ASSESSMENT_CHILD,
+    ],
+    after: [
+      { text: "Write down what the child said about leaving and what helped.", src: "DFPS 24-Hour RCC Requirements (FY26) §4900" },
+      STASS_WRITE,
+    ],
+    staff: [
+      { text: "Complete a Runaway Prevention Plan within 48 hours, with the child's input.", src: "DFPS 24-Hour RCC Requirements (FY26) §4900; FC-04.1 §12A" },
+      STAFF_RPP_COPY,
+      STAFF_SFCS,
+    ],
+    next: [
+      { label: "The child has left", to: "missing", tone: "red" },
+      { label: "It is settling", to: "afterCrisis", tone: "green" },
+    ],
+  },
+
+  // ---- Police, an arrest or a ticket -------------------------------------------
+  police: {
+    kind: "outcome",
+    title: "Call the Case Specialist now",
+    tone: "orange",
+    contacts: ["rh", "hotline"],
+    now: [
+      { text: "Call the Case Specialist as soon as police come to the home, a child is arrested or charged, or a child gets a ticket at school.", src: "TAC §749.503(a)(6), (7); FC-SIR-01.1" },
+      { text: "Tell Refuge House too if an adult in the home is arrested, or police serve a search warrant.", src: "TAC §749.503(e)(7), (8)" },
+      HOTLINE_TOGETHER,
+      ASK_THERAPIST,
+    ],
+    after: [
+      WRITE_IT_UP,
+      { text: "Write down the officers' names, their agency and any report number.", src: "TAC §749.511(4), (8)" },
+    ],
+    staff: [
+      { text: "Child arrested or charged, or police responded: report to Child Care Regulation within 24 hours, and tell the parent as soon as aware.", src: "TAC §749.503(a)(6)" },
+      { text: "Child detained: within 24 hours, tell the caseworker and supervisor in writing where the child is and whether the child may come back.", src: "DFPS 24-Hour RCC Requirements (FY26) §8231" },
+      { text: "Ticket at school with no detention: tell the parent within 24 hours.", src: "TAC §749.503(a)(7)" },
+      { text: "Adult arrested, or a search warrant: report to Child Care Regulation as soon as aware.", src: "TAC §749.503(e)(7), (8)" },
+      STAFF_SERIOUS_INCIDENT,
+      STAFF_SFCS,
     ],
   },
 
@@ -1043,7 +1274,9 @@ export const STEPS: Record<string, Step> = {
       { text: "Follow your home's emergency plan. Get everyone to safety and count the children.", src: "FC-04.1 §13 (home emergency plan)" },
       { text: "Call 911.", src: "FC-04.1 §3.3" },
       CALL_ONCALL_AFTER_911,
+      HOTLINE_TOGETHER,
       { text: "Bring medicines, medical equipment and communication devices if you can do it safely.", src: "FC-04.1 §13 (medical and sensory needs)", only: ["idd"] },
+      { text: "When you get where you are going, tell Refuge House where everyone is and how each child is.", src: "DFPS 24-Hour RCC Requirements (FY26) §1640; TAC §749.503(e)(3)" },
     ],
     after: [WRITE_IT_UP],
     staff: [
@@ -1127,6 +1360,8 @@ function missingStaff(): Item[] {
     { text: "Within 8 hours, notify DFPS Special Investigations, the Regional Missing Children Coordinator, SSCC on-call, the CPS caseworker and the chain of command.", src: "FC-04.1 §12" },
     { text: "Notify Child Care Regulation and the parents on the timeline for the child's age.", src: "FC-04.1 §12; TAC §749.503(a)(8)–(10)" },
     { text: "Submit the written report within 24 hours.", src: "FC-04.1 §14; FC-SIR-01.1" },
+    { text: "Tell the caseworker and supervisor in writing whether the child may come back.", src: "DFPS 24-Hour RCC Requirements (FY26) §8232" },
+    STAFF_SFCS,
   ]
 }
 
@@ -1143,10 +1378,12 @@ export const HOLDS: Item[] = [
   { text: "Keeping a child away from a hazard, like a street or a stove, is not a hold. Do it, and let go when the danger is over.", src: "Refuge House practice; TAC §749.955(b)(3)" },
   { text: "If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.", src: "TAC §749.1601(b), (f); §749.1605(c)" },
   { text: "Anything longer: only if you are trained in SAMA and current, and only the holds you were taught.", src: "TAC §749.1601(d); FC-16.06" },
+  { text: "Use the least force that works.", src: "TAC §749.1603(b)(1)" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
   { text: "Let go at once if the child has trouble breathing, changes color, vomits or seems confused. Call 911.", src: "FC-16.06.1, During a Personal Restraint" },
   { text: "Let go as soon as the danger ends. 30 minutes is the most allowed at any age, not a goal.", src: "FC-16.06, Maximum Length; TAC §749.1605(b)" },
-  { text: "Never face-down or face-up. Never arms behind the back, pressure points, tying, locking a child in a room, or medicine to control behavior.", src: "FC-16.06, Prohibited Forms" },
+  { text: "Never face-down or face-up. Never take a child to the ground. Never twist a limb or put arms behind the back. Never pressure points, tying, locking a child in a room, or medicine to control behavior.", src: "FC-16.06, Prohibited Forms; TAC §749.1605(a)(2); Refuge House decision, 12/28/2026 (ground holds)" },
+  { text: "Never hold a young adult, 18 or older.", src: "Refuge House decision, 12/28/2026; FC-16.06 revision pending" },
   { text: "Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner.", src: "Crisis Training Curriculum 2B-4", only: ["idd"] },
 ]
 

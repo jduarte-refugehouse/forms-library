@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowLeft, ChevronRight, ClipboardCopy, MessageSquare, Phone, Printer, RotateCcw, Shield } from "lucide-react"
 import {
+  BABY,
   CONTACTS,
   FOLLOWS,
   HOLDS,
@@ -12,6 +13,7 @@ import {
   STEPS,
   STRATEGIES,
   STRATEGY_RESULTS,
+  TALK,
   TIPS,
   TRIGGERS,
   type ContactId,
@@ -46,6 +48,7 @@ const clock = (d: Date) => d.toLocaleString("en-US", { dateStyle: "medium", time
 
 export default function CrisisDecisionTool() {
   const [pkg, setPkg] = useState<PackageChoice | null>(null)
+  const [baby, setBaby] = useState(false)
   const [trail, setTrail] = useState<{ step: string; label: string; at: string }[]>([])
   const [notes, setNotes] = useState<Notes>(EMPTY_NOTES)
   const [showSources, setShowSources] = useState(false)
@@ -54,7 +57,7 @@ export default function CrisisDecisionTool() {
 
   const stepId = trail.length ? trail[trail.length - 1].step : null
   const step = stepId ? STEPS[stepId] : null
-  const applies: PackageId[] = PACKAGES.find((p) => p.id === pkg)?.applies ?? []
+  const applies: PackageId[] = [...(PACKAGES.find((p) => p.id === pkg)?.applies ?? []), ...(baby ? [BABY.id] : [])]
   const forChild = (items: Item[]) => items.filter((i) => !i.only || i.only.some((p) => applies.includes(p)))
   const hasNotes = Boolean(notes.text || notes.triggers.length || notes.signs.length || Object.keys(notes.tried).length)
 
@@ -89,6 +92,7 @@ export default function CrisisDecisionTool() {
   const startOver = () => {
     if (hasNotes && !window.confirm("Start over? Your notes will be erased.")) return
     setPkg(null)
+    setBaby(false)
     setTrail([])
     setNotes(EMPTY_NOTES)
     setStatus("")
@@ -97,6 +101,7 @@ export default function CrisisDecisionTool() {
   const summary = () => {
     const lines = ["CRISIS SUMMARY (preview tool, not a filed report)", `Prepared: ${clock(new Date())}`]
     if (pkg) lines.push(`Service package: ${PACKAGES.find((p) => p.id === pkg)?.label}`)
+    if (baby) lines.push(BABY.label)
     if (trail.length) lines.push("", "What was selected:", ...trail.map((t) => `- ${t.at}: ${t.label}`))
     if (step?.kind === "outcome") lines.push("", `Last screen: ${step.title}`)
     if (notes.triggers.length) lines.push("", `Possible triggers: ${notes.triggers.join(", ")}`)
@@ -249,6 +254,22 @@ export default function CrisisDecisionTool() {
   const summaryClass = `cursor-pointer rounded text-lg font-semibold text-[#5E3989] ${FOCUS}`
   const smallButton = `inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-gray-400 bg-white px-4 py-2 font-semibold text-gray-900 hover:bg-gray-100 ${FOCUS}`
 
+  // Keyed by screen so it starts closed on each one.
+  const talkPanel = () => (
+    <details key={`talk-${depth}`} className="rounded-lg border-2 border-[#5E3989] bg-purple-50 p-4 print:hidden">
+      <summary className={summaryClass}>
+        {TALK.title}
+        <span className="mt-0.5 block text-base font-normal text-gray-900">{TALK.short}</span>
+      </summary>
+      <div className="mt-3 space-y-3 text-base text-gray-900">
+        <p>{TALK.caregiver}</p>
+        <ul>{contactCard("rh", false)}</ul>
+        <p>{TALK.staff}</p>
+        {source(TALK.src)}
+      </div>
+    </details>
+  )
+
   const renderQuestion = (q: Question) => (
     <>
       <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold text-gray-900 outline-none">
@@ -263,18 +284,20 @@ export default function CrisisDecisionTool() {
         </div>
       )}
       <div className="space-y-3">{q.options.map(optionButton)}</div>
+      {talkPanel()}
     </>
   )
 
   const renderOutcome = (o: Outcome) => {
     const staff = forChild(o.staff)
+    const contacts = <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
     return (
       <>
         <div className={`rounded-lg border-2 p-4 ${TONES[o.tone].panel}`}>
           <h2 ref={heading} tabIndex={-1} className={`text-2xl font-bold outline-none ${TONES[o.tone].heading}`}>
             {o.title}
           </h2>
-          <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
+          {!o.stepsFirst && contacts}
         </div>
 
         <section>
@@ -286,6 +309,13 @@ export default function CrisisDecisionTool() {
           <section className="space-y-3 print:hidden">
             <h3 className="text-xl font-semibold text-gray-900">What is happening now?</h3>
             {o.next.map(optionButton)}
+          </section>
+        )}
+
+        {o.stepsFirst && (
+          <section>
+            <h3 className="text-xl font-semibold text-gray-900">{TALK.title}</h3>
+            {contacts}
           </section>
         )}
 
@@ -327,9 +357,9 @@ export default function CrisisDecisionTool() {
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="flex items-center gap-2 text-2xl font-bold">
-              <Shield aria-hidden="true" /> Crisis Decision Tool
+              <Shield aria-hidden="true" /> Crisis Prevention and Decision Tool
             </h1>
-            <p className="mt-1 text-base">Crisis decision support for Refuge House foster parents and staff</p>
+            <p className="mt-1 text-base">Crisis prevention and decision support for Refuge House foster parents and staff</p>
           </div>
           {trail.length > 0 && (
             <button type="button" onClick={startOver} className="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">
@@ -359,6 +389,8 @@ export default function CrisisDecisionTool() {
                 <ChevronRight aria-hidden="true" />
               </button>
 
+              {talkPanel()}
+
               <div>
                 <label htmlFor="package" className="block text-xl font-semibold text-gray-900">
                   Service package
@@ -381,6 +413,18 @@ export default function CrisisDecisionTool() {
                     </option>
                   ))}
                 </select>
+                <label className="mt-3 flex min-h-12 items-start gap-3 text-lg text-gray-900">
+                  <input
+                    type="checkbox"
+                    className={`mt-1 h-6 w-6 shrink-0 ${FOCUS}`}
+                    checked={baby}
+                    onChange={(e) => setBaby(e.target.checked)}
+                  />
+                  <span>
+                    {BABY.label}
+                    <span className="block text-base text-gray-700">{BABY.help}</span>
+                  </span>
+                </label>
               </div>
 
               <section>
@@ -411,6 +455,7 @@ export default function CrisisDecisionTool() {
           {step && pkg && pkg !== "unsure" && (
             <p className="text-sm font-semibold text-[#5E3989]">Package: {PACKAGES.find((p) => p.id === pkg)?.label}</p>
           )}
+          {step && baby && <p className="text-sm font-semibold text-[#5E3989]">{BABY.tag}</p>}
           {step?.kind === "question" && renderQuestion(step)}
           {step?.kind === "outcome" && renderOutcome(step)}
 
