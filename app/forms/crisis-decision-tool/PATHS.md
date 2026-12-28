@@ -55,6 +55,8 @@ Call: Emergency services, Refuge House
   _FC-04.1 §3.3_
 - Move the other children to a safe place.  
   _FC-04.1 §3.2_
+- You may protect yourself and anyone else from being hurt. Step between, block a blow, or move the other person away. That is not a hold.  
+  _FC-16.06, Protection of Self and Others_
 - Stay with the child if you can do so safely.  
   _FC-04.1 §6.3_
 - Make sure another adult is caring for the baby while you help the young parent. **[Baby in the home]**  
@@ -335,6 +337,8 @@ Call: Emergency services, Refuge House
   _FC-04.1 §3.3; FC-16.06, Authorized Use_
 - Move the other children to a safe place.  
   _FC-04.1 §3.2_
+- You may protect yourself and anyone else from being hurt. Step between, block a blow, or move the other person away. That is not a hold.  
+  _FC-16.06, Protection of Self and Others_
 - Give the child space. Keep them in sight. Keep your voice low.  
   _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
 - As soon as you have called 911, call the Case Specialist.  
@@ -573,6 +577,8 @@ Call: Refuge House, Emergency services
   _FC-04.1 §3.3_
 - Move the other children to a safe place.  
   _FC-04.1 §3.2_
+- You may protect yourself and anyone else from being hurt. Step between, block a blow, or move the other person away. That is not a hold.  
+  _FC-16.06, Protection of Self and Others_
 - Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
   _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
 - Stay out of reach and keep the child in sight.  
@@ -1877,6 +1883,10 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House practice; FC-04.1 §3.2_
 - If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.  
   _FC-16.06, Training; Refuge House practice, 12/28/2026_
+- You may protect yourself and anyone else from being hurt. Step between, block a blow, move the other person away, or free someone who is grabbed the way your training taught you. An action that only breaks contact and lets the child go is not a hold.  
+  _FC-16.06, Protection of Self and Others_
+- Use the least force that stops the harm, only while the danger lasts. Never hit, kick or use force meant to cause pain.  
+  _FC-16.06, Protection of Self and Others_
 - A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.  
   _Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use_
 - Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.  
@@ -1887,6 +1897,8 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _TAC §749.1601(b), (f); §749.1605(c)_
 - Never hold longer than 1 minute. Refuge House training teaches you to protect yourself and others, not to restrain a child. Call for help.  
   _FC-16.06, Refuge House Practice; FC-16.06.1, Physical Techniques; TAC §749.1601(d), (f)_
+- If someone's life is in danger and nothing less will stop it, call 911 and do what is needed to stop the harm. Use the least force that will, and stop when the danger ends. Then tell the Case Specialist everything you did.  
+  _FC-16.06, Protection of Self and Others_
 - Use what you practiced in your emergency behavior intervention training. This tool is a reminder. It does not replace your training.  
   _FC-16.06, Training; Refuge House practice, 12/28/2026_
 - Use the least force that works.  

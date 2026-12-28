@@ -209,6 +209,12 @@ const CALL_ONCALL_AFTER_911: Item = {
   src: "FC-04.1 §4.2, §6.3",
 }
 const OTHERS_SAFE: Item = { text: "Move the other children to a safe place.", src: "FC-04.1 §3.2" }
+// Jeannie, 12/28/2026: "Even foster parents have a right to protect themselves
+// and others from physical harm. That seems self evident but it is not spoken of."
+const PROTECT: Item = {
+  text: "You may protect yourself and anyone else from being hurt. Step between, block a blow, or move the other person away. That is not a hold.",
+  src: "FC-16.06, Protection of Self and Others",
+}
 const TELL_911_IDD: Item = {
   text: "Tell 911 how the child communicates, what sounds or touch upset them, and about any medical conditions. Send their communication device with them.",
   src: "FC-04.1 §2.2; Crisis Training Curriculum 2B-3",
@@ -411,6 +417,7 @@ export const STEPS: Record<string, Step> = {
     now: [
       { text: "Call 911.", src: "FC-04.1 §3.3" },
       OTHERS_SAFE,
+      PROTECT,
       { text: "Stay with the child if you can do so safely.", src: "FC-04.1 §6.3" },
       BABY_CARE,
       BABY_CALL,
@@ -601,6 +608,7 @@ export const STEPS: Record<string, Step> = {
     now: [
       { text: "Call 911 when you cannot keep everyone safe.", src: "FC-04.1 §3.3; FC-16.06, Authorized Use" },
       OTHERS_SAFE,
+      PROTECT,
       { text: "Give the child space. Keep them in sight. Keep your voice low.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
       CALL_ONCALL_AFTER_911,
       HOTLINE_TOGETHER,
@@ -726,6 +734,7 @@ export const STEPS: Record<string, Step> = {
       { text: "Call the Case Specialist now.", src: "FC-04.1 §2.1, §3.2" },
       { text: "Call 911 if anyone is hurt or about to be.", src: "FC-04.1 §3.3" },
       OTHERS_SAFE,
+      PROTECT,
       STEADY,
       { text: "Stay out of reach and keep the child in sight.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
       { text: "Do not reason, correct or lecture. The child cannot take it in yet.", src: "FC-04.1 §2.1" },
@@ -1524,11 +1533,14 @@ export const HOLDS: Item[] = [
   { text: "Use your TBRI skills before you think about a hold: a low, soft voice, space, food or water, two simple choices. The aim is never to need a hold.", src: "FC-16.06, Policy; FC-04.1 §3.2; TAC §749.1601(b)" },
   { text: "Call the Case Specialist early, while the child is still escalating, so help comes before a hold is needed.", src: "Refuge House practice; FC-04.1 §3.2" },
   { text: "If the child hits, kicks, grabs, bites or pulls hair, get out of reach first. Step back, get free the way your training taught you, and move to a safe distance. Getting away comes before any hold.", src: "FC-16.06, Training; Refuge House practice, 12/28/2026" },
+  { text: "You may protect yourself and anyone else from being hurt. Step between, block a blow, move the other person away, or free someone who is grabbed the way your training taught you. An action that only breaks contact and lets the child go is not a hold.", src: "FC-16.06, Protection of Self and Others" },
+  { text: "Use the least force that stops the harm, only while the danger lasts. Never hit, kick or use force meant to cause pain.", src: "FC-16.06, Protection of Self and Others" },
   { text: "A hold is the last resort. Use one only if someone is about to suffer real physical harm and help cannot get there in time. Never use one to punish or to get a child to comply.", src: "Refuge House practice; TAC §749.1601(b); FC-16.06, Authorized Use" },
   { text: "Think about the harm, not the behavior: how big and strong the child is, who could be hurt, and whether they can move away. If moving people apart will work, do that.", src: "Refuge House practice; TAC §749.1601(b)" },
   { text: "Keeping a child away from a hazard, like a street or a stove, is not a hold. Do it, and let go when the danger is over.", src: "Refuge House practice; TAC §749.955(b)(3)" },
   { text: "If a child's behavior is about to cause real physical harm, any caregiver may hold the child for up to 1 minute.", src: "TAC §749.1601(b), (f); §749.1605(c)" },
   { text: "Never hold longer than 1 minute. Refuge House training teaches you to protect yourself and others, not to restrain a child. Call for help.", src: "FC-16.06, Refuge House Practice; FC-16.06.1, Physical Techniques; TAC §749.1601(d), (f)" },
+  { text: "If someone's life is in danger and nothing less will stop it, call 911 and do what is needed to stop the harm. Use the least force that will, and stop when the danger ends. Then tell the Case Specialist everything you did.", src: "FC-16.06, Protection of Self and Others" },
   TRAINING_REF,
   { text: "Use the least force that works.", src: "TAC §749.1603(b)(1)" },
   { text: "Watch the child's face and breathing the whole time. Tell them what they need to do for you to let go.", src: "TAC §749.1603(b)(3), §749.1605(a); FC-16.06.1" },
