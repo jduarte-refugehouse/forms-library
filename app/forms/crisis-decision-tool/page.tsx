@@ -83,18 +83,35 @@ export default function CrisisDecisionTool() {
     return () => window.removeEventListener("beforeunload", warn)
   }, [hasNotes])
 
+  // The browser's own Back button (or a swipe back) goes one screen back and never leaves the tool mid-path.
+  // Each screen is one history entry; `n` is how deep it is.
+  useEffect(() => {
+    window.history.replaceState({ ...(window.history.state ?? {}), n: 0 }, "")
+    const onPop = (e: PopStateEvent) => {
+      const n = typeof e.state?.n === "number" ? e.state.n : 0
+      setStatus("")
+      setTrail((t) => t.slice(0, n))
+    }
+    window.addEventListener("popstate", onPop)
+    return () => window.removeEventListener("popstate", onPop)
+  }, [])
+
   const go = (o: Option) => {
     setStatus("")
-    setTrail([...trail, { step: o.to, label: o.label, at: clock(new Date()) }])
+    const next = [...trail, { step: o.to, label: o.label, at: clock(new Date()) }]
+    window.history.pushState({ n: next.length }, "")
+    setTrail(next)
   }
   const back = () => {
     setStatus("")
-    setTrail(trail.slice(0, -1))
+    if (window.history.state?.n === trail.length && trail.length > 0) window.history.back()
+    else setTrail(trail.slice(0, -1))
   }
   const startOver = () => {
     if (hasNotes && !window.confirm("Start over? Your notes will be erased.")) return
     setPkg(null)
     setBaby(false)
+    if (window.history.state?.n === trail.length && trail.length > 0) window.history.go(-trail.length)
     setTrail([])
     setNotes(EMPTY_NOTES)
     setStatus("")
@@ -140,13 +157,25 @@ export default function CrisisDecisionTool() {
     </button>
   )
 
-  const list = (items: Item[], numbered = false) => {
+  // In a sign list, the words before the first colon are set bold so the list can be scanned.
+  const withLead = (text: string) => {
+    const i = text.indexOf(": ")
+    if (i < 0 || i > 40) return text
+    return (
+      <>
+        <strong>{text.slice(0, i + 1)}</strong>
+        {text.slice(i + 1)}
+      </>
+    )
+  }
+
+  const list = (items: Item[], numbered = false, lead = false) => {
     const Tag = numbered ? "ol" : "ul"
     return (
       <Tag className={`ml-6 space-y-2 text-base text-gray-900 ${numbered ? "list-decimal" : "list-disc"}`}>
         {forChild(items).map((i) => (
           <li key={i.text}>
-            {i.text}
+            {lead ? withLead(i.text) : i.text}
             {source(i.src)}
           </li>
         ))}
@@ -176,11 +205,11 @@ export default function CrisisDecisionTool() {
             )}
           </div>
         ) : (
-          <ol className="mt-2 space-y-2">
+          <ol className="mt-2 space-y-0.5 sm:space-y-2">
             {c.order?.map((p, i) => (
-              <li key={p.role} className="flex flex-wrap items-center justify-between gap-2 py-1 text-lg font-semibold text-gray-900">
+              <li key={p.role} className="flex flex-wrap items-center justify-between gap-2 py-0.5 text-lg font-semibold text-gray-900 sm:py-1">
                 <span className="flex items-center gap-3">
-                  <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#5E3989] text-base text-white">
+                  <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5E3989] text-base text-white sm:h-8 sm:w-8">
                     {i + 1}
                   </span>
                   {p.role}
@@ -193,6 +222,9 @@ export default function CrisisDecisionTool() {
               </li>
             ))}
           </ol>
+        )}
+        {c.tel && c.display && (
+          <p className="mt-2 hidden text-sm text-gray-700 md:block print:hidden">On a computer? Dial {c.display} from your phone.</p>
         )}
         {c.dial && <p className="mt-2 text-base font-semibold text-gray-900">{c.dial}</p>}
         {c.note && <p className="mt-2 text-sm text-gray-700">{c.note}</p>}
@@ -253,12 +285,14 @@ export default function CrisisDecisionTool() {
     </div>
   )
 
-  const summaryClass = `cursor-pointer rounded text-lg font-semibold text-[#5E3989] ${FOCUS}`
+  // The summary fills its whole box, so the box is the tap target (at least 44 px), not just the line of words.
+  const summaryBox = "-m-4 min-h-11 cursor-pointer rounded-lg p-4 group-open:mb-0"
+  const summaryClass = `${summaryBox} text-lg font-semibold text-[#5E3989] ${FOCUS}`
   const smallButton = `inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-gray-400 bg-white px-4 py-2 font-semibold text-gray-900 hover:bg-gray-100 ${FOCUS}`
 
   // Keyed by screen so it starts closed on each one.
   const talkPanel = () => (
-    <details key={`talk-${depth}`} className="rounded-lg border-2 border-[#5E3989] bg-purple-50 p-4 print:hidden">
+    <details key={`talk-${depth}`} className="group rounded-lg border-2 border-[#5E3989] bg-purple-50 p-4 print:hidden">
       <summary className={summaryClass}>
         {TALK.title}
         <span className="mt-0.5 block text-base font-normal text-gray-900">{TALK.short}</span>
@@ -273,168 +307,53 @@ export default function CrisisDecisionTool() {
   )
 
   // Outside pages cited by anything on this screen. Closed by default; every link opens a new window.
-  const morePanel = (items: Item[]) => {
+  const resourceLinks = (items: Item[]) => {
     const found = RESOURCES.filter((r) => items.some((i) => i.src.includes(r.match)))
     if (!found.length) return null
     return (
-      <details className="rounded-lg border border-gray-300 p-4 print:hidden">
-        <summary className={summaryClass}>{MORE.title}</summary>
-        <p className="mt-2 text-base text-gray-700">{MORE.note}</p>
-        <ul className="mt-2 ml-5 list-disc space-y-2 text-base">
+      <>
+        <p className="mt-3 text-base text-gray-700">{MORE.note}</p>
+        <ul className="mt-2 space-y-1 text-base">
           {found.map((r) => (
             <li key={r.href}>
-              <a href={r.href} target="_blank" rel="noopener noreferrer" className={`font-semibold text-[#5E3989] underline ${FOCUS}`}>
+              <a href={r.href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center font-semibold text-[#5E3989] underline ${FOCUS}`}>
                 {r.label}
                 <span className="sr-only"> (opens in a new window)</span>
               </a>
             </li>
           ))}
         </ul>
+      </>
+    )
+  }
+  const morePanel = (items: Item[]) => {
+    const links = resourceLinks(items)
+    if (!links) return null
+    return (
+      <details className="group rounded-lg border border-gray-300 p-4 print:hidden">
+        <summary className={summaryClass}>{MORE.title}</summary>
+        {links}
       </details>
     )
   }
 
-  const renderQuestion = (q: Question) => (
-    <>
-      <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold text-gray-900 outline-none">
-        {q.title}
-      </h2>
-      {q.intro && <p className="text-base text-gray-800">{q.intro}</p>}
-      {q.notes && <div className="rounded-lg border-l-4 border-[#5E3989] bg-purple-50 p-4">{list(q.notes)}</div>}
-      {q.signs && (
-        <div className="rounded-lg border-l-4 border-red-700 bg-red-50 p-4">
-          <h3 className="mb-2 font-semibold text-red-900">{q.signs.heading}</h3>
-          {list(q.signs.items)}
-        </div>
-      )}
-      {q.moreSigns && (
-        <details className="rounded-lg border-l-4 border-red-700 bg-red-50 p-4">
-          <summary className={`cursor-pointer rounded text-lg font-semibold text-red-900 ${FOCUS}`}>{q.moreSigns.heading}</summary>
-          <div className="mt-3">{list(q.moreSigns.items)}</div>
-        </details>
-      )}
-      {q.soonSigns && (
-        <details className="rounded-lg border border-gray-300 p-4">
-          <summary className={summaryClass}>{q.soonSigns.heading}</summary>
-          <div className="mt-3">{list(q.soonSigns.items)}</div>
-        </details>
-      )}
-      <div className="space-y-3">{q.options.map(optionButton)}</div>
-      {talkPanel()}
-      {morePanel([...(q.signs?.items ?? []), ...(q.moreSigns?.items ?? []), ...(q.soonSigns?.items ?? []), ...(q.notes ?? [])])}
-    </>
-  )
-
-  const renderOutcome = (o: Outcome) => {
-    const staff = forChild(o.staff)
-    const contacts = <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
-    return (
-      <>
-        <div className={`rounded-lg border-2 p-4 ${TONES[o.tone].panel}`}>
-          <h2 ref={heading} tabIndex={-1} className={`text-2xl font-bold outline-none ${TONES[o.tone].heading}`}>
-            {o.title}
-          </h2>
-          {!o.stepsFirst && contacts}
-        </div>
-
-        <section>
-          <h3 className="mb-3 text-xl font-semibold text-gray-900">Do this now</h3>
-          {list(o.now, true)}
-        </section>
-
-        {o.next && (
-          <section className="space-y-3 print:hidden">
-            <h3 className="text-xl font-semibold text-gray-900">What is happening now?</h3>
-            {o.next.map(optionButton)}
-          </section>
-        )}
-
-        {o.stepsFirst && (
-          <section>
-            <h3 className="text-xl font-semibold text-gray-900">{TALK.title}</h3>
-            {contacts}
-          </section>
-        )}
-
-        {o.holds && (
-          <details className="rounded-lg border border-gray-300 p-4">
-            <summary className={summaryClass}>Rules for a physical hold</summary>
-            <div className="mt-3">{list(HOLDS)}</div>
-          </details>
-        )}
-        {o.strategies && (
-          <details className="rounded-lg border border-gray-300 p-4">
-            <summary className={summaryClass}>TBRI® strategies to try, and what helped</summary>
-            <div className="mt-3">{strategyPicker()}</div>
-          </details>
-        )}
-
-        <section>
-          <h3 className="mb-3 text-xl font-semibold text-gray-900">When everyone is safe</h3>
-          {list(o.after)}
-        </section>
-
-        {staff.length > 0 && (
-          <details className="rounded-lg border border-gray-300 p-4">
-            <summary className={summaryClass}>What Refuge House staff do next</summary>
-            <div className="mt-3">{list(staff)}</div>
-          </details>
-        )}
-        {morePanel([...forChild(o.now), ...forChild(o.after), ...staff, ...(o.holds ? HOLDS : [])])}
-      </>
-    )
-  }
-
-  return (
-    <div className="min-h-screen bg-gray-50 pb-10 text-gray-900">
-      <div role="note" className="bg-gray-900 px-4 py-3 text-center text-sm text-white">
-        <strong>Preview.</strong> This tool is in testing and is not yet in use. Do not enter a child&apos;s name or other identifying details.
-      </div>
-
-      <header className="bg-gradient-to-br from-[#5E3989] to-[#A90533] px-4 py-5 text-white">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="flex items-center gap-2 text-2xl font-bold">
-              <Shield aria-hidden="true" /> Crisis Prevention and Decision Tool
-            </h1>
-            <p className="mt-1 text-base">Crisis prevention and decision support for Refuge House foster parents and staff</p>
-          </div>
-          {trail.length > 0 && (
-            <button type="button" onClick={startOver} className="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">
-              <RotateCcw size={18} aria-hidden="true" /> Start over
-            </button>
-          )}
-        </div>
-      </header>
-
-      <div className="sticky top-0 z-10 border-b-2 border-red-800 bg-red-700 px-4 py-2 text-white print:hidden">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
-          <p className="flex items-center gap-2 font-semibold">
-            <AlertTriangle size={20} aria-hidden="true" /> Life in danger? Call first.
-          </p>
-          <a href="tel:911" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 py-2 text-lg font-bold text-red-800 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white">
-            <Phone size={18} aria-hidden="true" /> Call 911
-          </a>
-        </div>
-      </div>
-
-      <main className="mx-auto max-w-3xl px-4 pt-6">
-        <div className="space-y-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          {!step && (
-            <>
-              <button type="button" onClick={() => go({ label: "Someone is in danger right now", to: "danger", tone: "red" })} className={`flex w-full items-center justify-between rounded-lg bg-red-700 p-4 text-left text-xl font-bold text-white hover:bg-red-800 ${FOCUS}`}>
-                Someone is in danger right now
-                <ChevronRight aria-hidden="true" />
-              </button>
-
-              {talkPanel()}
-
-              <div>
-                <label htmlFor="package" className="block text-xl font-semibold text-gray-900">
+  // The service package and the baby question, in one closed panel. On the start screen it sits under the
+  // choices; on a result screen it sits under the steps, so it can be set at any point without starting over.
+  const childPanel = () => (
+    <details className="group rounded-lg border border-gray-300 p-4 print:hidden">
+      <summary className={summaryClass}>
+        About this child (optional)
+        <span className="mt-0.5 block text-base font-normal text-gray-900">
+          {pkg ? PACKAGES.find((p) => p.id === pkg)?.label : "No service package chosen"}
+          {baby ? `. ${BABY.tag}` : ""}
+        </span>
+      </summary>
+      <div className="mt-3">
+                <label htmlFor="package" className="block text-lg font-semibold text-gray-900">
                   Service package
                 </label>
                 <p id="package-help" className="mb-2 text-base text-gray-700">
-                  Adds the steps for that package. Skip it if you are in a hurry.
+                  Adds the steps for that package. You can set this at any time.
                 </p>
                 <select
                   id="package"
@@ -464,15 +383,163 @@ export default function CrisisDecisionTool() {
                   </span>
                 </label>
               </div>
+    </details>
+  )
+
+  const renderQuestion = (q: Question) => (
+    <>
+      <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold text-gray-900 outline-none">
+        {q.title}
+      </h2>
+      {q.intro && <p className="text-base text-gray-800">{q.intro}</p>}
+      <div className="space-y-3">{q.options.map(optionButton)}</div>
+      {q.notes && <div className="rounded-lg border-l-4 border-[#5E3989] bg-purple-50 p-4">{list(q.notes)}</div>}
+      {q.signs && (
+        <div className="rounded-lg border-l-4 border-red-700 bg-red-50 p-4">
+          <h3 className="mb-2 font-semibold text-red-900">{q.signs.heading}</h3>
+          {list(q.signs.items, false, true)}
+        </div>
+      )}
+      {q.moreSigns && (
+        <details className="group rounded-lg border-l-4 border-red-700 bg-red-50 p-4">
+          <summary className={`${summaryBox} text-lg font-semibold text-red-900 ${FOCUS}`}>{q.moreSigns.heading}</summary>
+          <div className="mt-3">{list(q.moreSigns.items)}</div>
+        </details>
+      )}
+      {q.soonSigns && (
+        <details className="group rounded-lg border border-gray-300 p-4">
+          <summary className={summaryClass}>{q.soonSigns.heading}</summary>
+          <div className="mt-3">{list(q.soonSigns.items)}</div>
+        </details>
+      )}
+      {talkPanel()}
+      {morePanel([...(q.signs?.items ?? []), ...(q.moreSigns?.items ?? []), ...(q.soonSigns?.items ?? []), ...(q.notes ?? [])])}
+    </>
+  )
+
+  const renderOutcome = (o: Outcome) => {
+    const staff = forChild(o.staff)
+    const contacts = <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
+    return (
+      <div className="space-y-6 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+        <div className={`rounded-lg border-2 p-4 lg:sticky lg:top-20 ${TONES[o.tone].panel}`}>
+          <h2 ref={heading} tabIndex={-1} className={`text-2xl font-bold outline-none ${TONES[o.tone].heading}`}>
+            {o.title}
+          </h2>
+          {!o.stepsFirst && contacts}
+        </div>
+
+        <div className="space-y-6">
+        <section>
+          <h3 className="mb-3 text-xl font-semibold text-gray-900">Do this now</h3>
+          {list(o.now, true)}
+        </section>
+
+        {o.next && (
+          <section className="space-y-3 print:hidden">
+            <h3 className="text-xl font-semibold text-gray-900">What is happening now?</h3>
+            {o.next.map(optionButton)}
+          </section>
+        )}
+
+        {o.stepsFirst && (
+          <section>
+            <h3 className="text-xl font-semibold text-gray-900">{TALK.title}</h3>
+            {contacts}
+          </section>
+        )}
+
+        {o.holds && (
+          <details className="group rounded-lg border border-gray-300 p-4">
+            <summary className={summaryClass}>Rules for a physical hold</summary>
+            <div className="mt-3">{list(HOLDS)}</div>
+          </details>
+        )}
+        {o.strategies && (
+          <details className="group rounded-lg border border-gray-300 p-4">
+            <summary className={summaryClass}>TBRI® strategies to try, and what helped</summary>
+            <div className="mt-3">{strategyPicker()}</div>
+          </details>
+        )}
+
+        <section>
+          <h3 className="mb-3 text-xl font-semibold text-gray-900">When everyone is safe</h3>
+          {list(o.after)}
+        </section>
+
+        {staff.length > 0 && (
+          <details className="group rounded-lg border border-gray-300 p-4">
+            <summary className={summaryClass}>What Refuge House staff do next</summary>
+            <div className="mt-3">{list(staff)}</div>
+            <div className="print:hidden">{resourceLinks(staff)}</div>
+          </details>
+        )}
+        {morePanel([...forChild(o.now), ...forChild(o.after), ...(o.holds ? HOLDS : [])])}
+        {childPanel()}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-10 text-gray-900">
+      <div role="note" className="bg-gray-900 px-4 py-3 text-center text-sm text-white">
+        <strong>Preview.</strong> This tool is in testing and is not yet in use. Do not enter a child&apos;s name or other identifying details.
+      </div>
+
+      <header className={`bg-gradient-to-br from-[#5E3989] to-[#A90533] px-4 text-white ${trail.length ? "py-2 sm:py-5" : "py-5"}`}>
+        <div className="mx-auto flex max-w-3xl lg:max-w-5xl flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className={`flex items-center gap-2 font-bold ${trail.length ? "text-lg sm:text-2xl" : "text-2xl"}`}>
+              <Shield aria-hidden="true" /> Crisis Prevention and Decision Tool
+            </h1>
+            <p className={`mt-1 text-base ${trail.length ? "hidden sm:block" : ""}`}>Crisis prevention and decision support for Refuge House foster parents and staff</p>
+          </div>
+          {trail.length > 0 && (
+            <div className="flex gap-2 print:hidden">
+              <button type="button" onClick={back} className="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">
+                <ArrowLeft size={18} aria-hidden="true" /> Back
+              </button>
+              <button type="button" onClick={startOver} className="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">
+                <RotateCcw size={18} aria-hidden="true" /> Start over
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <div className="sticky top-0 z-10 border-b-2 border-red-800 bg-red-700 px-4 py-2 text-white print:hidden">
+        <div className="mx-auto flex max-w-3xl lg:max-w-5xl items-center justify-between gap-3">
+          <p className="flex items-center gap-2 font-semibold">
+            <AlertTriangle size={20} aria-hidden="true" /> Life in danger? Call first.
+          </p>
+          <a href="tel:911" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 py-2 text-lg font-bold text-red-800 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Phone size={18} aria-hidden="true" /> Call 911
+          </a>
+        </div>
+      </div>
+
+      <main className="mx-auto max-w-3xl lg:max-w-5xl px-4 pt-6">
+        <div className="space-y-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          {!step && (
+            <>
+              <button type="button" onClick={() => go({ label: "Someone is in danger right now", to: "danger", tone: "red" })} className={`flex w-full items-center justify-between rounded-lg bg-red-700 p-4 text-left text-xl font-bold text-white hover:bg-red-800 ${FOCUS}`}>
+                Someone is in danger right now
+                <ChevronRight aria-hidden="true" />
+              </button>
+
+              {talkPanel()}
 
               <section>
                 <h2 ref={heading} tabIndex={-1} className="mb-3 text-xl font-semibold text-gray-900 outline-none">
                   What is happening?
                 </h2>
-                <div className="space-y-3">{START_OPTIONS.map(optionButton)}</div>
+                <div className="grid gap-3 md:grid-cols-2">{START_OPTIONS.map(optionButton)}</div>
               </section>
 
-              <details className="rounded-lg border border-gray-300 p-4">
+              {childPanel()}
+
+              <details className="group rounded-lg border border-gray-300 p-4">
                 <summary className={summaryClass}>TBRI® quick reference</summary>
                 <div className="mt-3 grid gap-4 sm:grid-cols-3">
                   {TIPS.map((t) => (
@@ -498,7 +565,7 @@ export default function CrisisDecisionTool() {
           {step?.kind === "outcome" && renderOutcome(step)}
 
           {step?.kind === "outcome" && (
-            <details className="rounded-lg border border-gray-300 p-4 print:hidden">
+            <details className="group rounded-lg border border-gray-300 p-4 print:hidden">
               <summary className={summaryClass}>Keep notes for your report</summary>
               <div className="mt-3 space-y-5">
                 <p className="rounded bg-purple-50 p-3 text-base">
@@ -555,7 +622,7 @@ export default function CrisisDecisionTool() {
         </div>
       </main>
 
-      <footer className="mx-auto mt-6 max-w-3xl space-y-2 px-4 text-center text-sm text-gray-700">
+      <footer className="mx-auto mt-6 max-w-3xl lg:max-w-5xl space-y-2 px-4 text-center text-sm text-gray-700">
         <p>
           Follows {FOLLOWS.procedure}, last updated {FOLLOWS.updated}, effective {FOLLOWS.effective}.
         </p>
