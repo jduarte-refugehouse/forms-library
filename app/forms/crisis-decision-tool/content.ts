@@ -39,7 +39,7 @@ export const PACKAGES: { id: PackageChoice; label: string; detail?: string; appl
 // Contacts
 // ---------------------------------------------------------------------------
 
-export type ContactId = "911" | "rh" | "starCrisis" | "starNurse" | "988" | "hotline"
+export type ContactId = "911" | "rh" | "starCrisis" | "starNurse" | "988" | "hotline" | "poison"
 
 // WHO TO CALL AT REFUGE HOUSE (current practice, 12/26/2026; holds nights and weekends too)
 // Every first call starts with the Case Specialist, then falls back in this order.
@@ -105,6 +105,12 @@ export const CONTACTS: Record<ContactId, Contact> = {
     tel: "+18002525400",
     src: "FC-SIR-01.1, Mandatory Direct Reporting",
   },
+  poison: {
+    name: "Poison Help",
+    display: "1-800-222-1222",
+    tel: "+18002221222",
+    src: "National Capital Poison Center, Get Help for a Poisoning",
+  },
 }
 
 // Shown on the start screen and every question screen, so a person is always one tap away.
@@ -119,6 +125,11 @@ export const CONTACTS: Record<ContactId, Contact> = {
 
 export const RESOURCES: { match: string; label: string; href: string; checked: string }[] = [
   { match: "CDC, First Aid for Seizures", label: "First aid for seizures (CDC)", href: "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html", checked: "12/28/2026" },
+  { match: "AAP, When to Call 911", label: "When to call 911 for your child (American Academy of Pediatrics)", href: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/When-to-Call-Emergency-Medical-Services-EMS.aspx", checked: "12/28/2026" },
+  { match: "AAP, Anaphylaxis", label: "Severe allergic reactions in children (American Academy of Pediatrics)", href: "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Anaphylaxis.aspx", checked: "12/28/2026" },
+  { match: "MedlinePlus", label: "Recognizing medical emergencies (MedlinePlus)", href: "https://medlineplus.gov/ency/article/001927.htm", checked: "12/28/2026" },
+  { match: "CDC HEADS UP", label: "Concussion danger signs (CDC HEADS UP)", href: "https://www.cdc.gov/heads-up/signs-symptoms/", checked: "12/28/2026" },
+  { match: "National Capital Poison Center", label: "Get help for a poisoning (National Capital Poison Center)", href: "https://poison.org/need-immediate-assistance", checked: "12/28/2026" },
   { match: "TAC §749", label: "State minimum standards for child-placing agencies (Texas HHSC)", href: "https://www.hhs.texas.gov/providers/child-care-regulation/minimum-standards", checked: "12/28/2026" },
   { match: "DFPS 24-Hour RCC Requirements", label: "DFPS 24-Hour Residential Child Care Requirements (PDF)", href: "https://www.dfps.texas.gov/Doing_Business/Purchased_Client_Services/Residential_Child_Care_Contracts/documents/24_Hour_RCC_Requirements.pdf", checked: "12/28/2026" },
   { match: "Texas Family Code §261.101", label: "Texas Family Code, Chapter 261: who must report abuse or neglect", href: "https://statutes.capitol.texas.gov/Docs/FA/htm/FA.261.htm#261.101", checked: "12/28/2026" },
@@ -162,6 +173,10 @@ export interface Question {
   title: string
   intro?: string
   signs?: { heading: string; items: Item[] }
+  /** Shown closed under the signs: the rest of the 911 list. */
+  moreSigns?: { heading: string; items: Item[] }
+  /** Shown closed: signs that need prompt care but not always an ambulance. */
+  soonSigns?: { heading: string; items: Item[] }
   notes?: Item[]
   options: Option[]
 }
@@ -393,24 +408,84 @@ export const STEPS: Record<string, Step> = {
   medical: {
     kind: "question",
     title: "How serious is it?",
+    notes: [
+      { text: "When you are not sure, step up. Calling 911 is never the wrong choice.", src: "Refuge House decision, 12/28/2026" },
+      { text: "Severe pain, signs of dehydration, or a heat or cold injury: if a doctor has already seen the child for it, follow the doctor's guidance. If it is new, how bad it is decides the next step: the nurse line, urgent care, an emergency room, or 911.", src: "Refuge House decision, 12/28/2026; AAP, When to Call 911" },
+    ],
     signs: {
       heading: "Any one of these is a 911 call",
       items: [
-        { text: "Trouble breathing, or blue lips or fingertips", src: "FC-04.1 §4.1; Crisis Training Curriculum 2B-5" },
-        { text: "Unconscious, or cannot be woken", src: "FC-04.1 §4.1" },
-        { text: "Bleeding that will not stop", src: "Crisis Training Curriculum 2B-5" },
+        { text: "Not breathing, trouble breathing or speaking, or blue, gray or purple lips or skin", src: "AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies" },
+        { text: "Choking", src: "MedlinePlus, Recognizing medical emergencies" },
+        { text: "Unconscious, cannot be woken, or far less alert or responsive than usual", src: "AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies" },
+        { text: "A seizure in a child with no known seizure disorder", src: "CDC, First Aid for Seizures; Refuge House decision, 12/28/2026" },
         {
-          text: "A seizure that lasts more than 5 minutes, is the child's first, happens in water, repeats, or leaves them hurt or hard to wake",
-          src: "CDC, First Aid for Seizures",
+          text: "For a child with a known seizure disorder, follow the seizure plan. Call 911 if the seizure lasts more than 5 minutes, repeats, happens in water, or leaves the child hurt, struggling to breathe or hard to wake",
+          src: "CDC, First Aid for Seizures; Refuge House decision, 12/28/2026",
         },
-        { text: "Suspected overdose or poisoning", src: "FC-04.1 §4.1; Crisis Training Curriculum 2B-5" },
+        { text: "Any seizure in a child who has diabetes and passes out, or who is pregnant", src: "CDC, First Aid for Seizures" },
+        { text: "Bleeding that will not stop, or a deep or large cut", src: "AAP, When to Call 911" },
+        {
+          text: "A severe allergic reaction: swelling of the lips, tongue or face, a tight throat, trouble breathing or swallowing, or hives with vomiting, dizziness or fainting. If the child has prescribed epinephrine, give it first, then call 911",
+          src: "AAP, Anaphylaxis in Infants & Children; MedlinePlus, Recognizing medical emergencies",
+        },
+        {
+          text: "After a blow to the head: passing out, growing drowsiness, repeated vomiting, confusion, a headache that keeps getting worse, a seizure, slurred speech, weakness, or one pupil larger than the other. For a baby or toddler, also crying that cannot be soothed or refusing to eat",
+          src: "CDC HEADS UP, Signs and Symptoms of Concussion; AAP, When to Call 911",
+        },
+        { text: "Suspected overdose", src: "FC-04.1 §4.2" },
+        { text: "Suspected poisoning, or a medicine mistake, when the child has any symptoms", src: "Refuge House decision, 12/28/2026; National Capital Poison Center, Get Help for a Poisoning" },
+      ],
+    },
+    moreSigns: {
+      heading: "More 911 signs",
+      items: [
+        { text: "A deep or large burn, or breathing in smoke", src: "AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies" },
+        { text: "A serious injury from a car crash or a fall, a head or spine injury, or nearly drowning", src: "MedlinePlus, Recognizing medical emergencies" },
+        { text: "Vomiting blood or coughing up blood", src: "AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies" },
+        { text: "Fever with a stiff neck, confusion or unusual sleepiness, or with trouble breathing or poor color", src: "AAP, When to Call 911; MedlinePlus, Recognizing medical emergencies" },
+        { text: "A purple or red rash that appears fast or spreads quickly", src: "AAP, When to Call 911" },
+      ],
+    },
+    soonSigns: {
+      heading: "Signs that need the nurse line or the doctor now",
+      items: [
+        { text: "Fever in a child who looks more than mildly ill", src: "AAP, When to Call 911" },
+        { text: "Fever of 100.5°F or higher in a baby under 2 months old", src: "AAP, When to Call 911" },
+        { text: "A child of any age who seems very ill", src: "AAP, When to Call 911" },
+        { text: "Severe vomiting or diarrhea", src: "AAP, When to Call 911" },
+        { text: "A cut that probably needs stitches", src: "AAP, When to Call 911" },
+        { text: "An animal bite that breaks the skin", src: "AAP, When to Call 911" },
+        { text: "A bite or sting with spreading redness and swelling, or signs of illness", src: "AAP, When to Call 911" },
+        { text: "A condition named in the child's care plan as needing a call", src: "AAP, When to Call 911" },
+        { text: "A blow to the head with none of the 911 signs. Signs can appear hours or days later, so keep watching", src: "CDC HEADS UP, Signs and Symptoms of Concussion" },
       ],
     },
     options: [
-      { label: "Life-threatening, or I am not sure", detail: "Any sign above", to: "medical911", tone: "red" },
+      { label: "Life-threatening, or I am not sure", detail: "Any 911 sign", to: "medical911", tone: "red" },
+      { label: "Swallowed something harmful, or a medicine mistake", detail: "The wrong medicine, too much medicine, or a product. No symptoms", to: "poisonHelp", tone: "orange" },
       { label: "Needs advice soon", detail: "Not life-threatening, but it cannot wait for office hours", to: "medicalSoon", tone: "orange" },
       { label: "Can wait for office hours", to: "medicalRoutine", tone: "green" },
     ],
+  },
+  poisonHelp: {
+    kind: "outcome",
+    title: "Call Poison Help now",
+    tone: "orange",
+    contacts: ["poison", "911", "rh"],
+    now: [
+      { text: "If the child has any symptoms, call 911 now.", src: "Refuge House decision, 12/28/2026; National Capital Poison Center, Get Help for a Poisoning" },
+      { text: "With no symptoms, call Poison Help right away. Do not wait for symptoms to start.", src: "National Capital Poison Center, Get Help for a Poisoning" },
+      { text: "Then call the Case Specialist.", src: "Refuge House call order, 12/26/2026" },
+      ASK_THERAPIST,
+    ],
+    after: [
+      { text: "Write down what the child took, how much, when, and what Poison Help told you.", src: "FC-04.1 §7.1" },
+    ],
+    staff: [
+      { text: "Case Specialist decides with the caregiver whether this meets the serious incident standard.", src: "FC-SIR-01.1; TAC §749.503(b)" },
+    ],
+    next: [{ label: "The child has symptoms", to: "medical911", tone: "red" }],
   },
   medical911: {
     kind: "outcome",

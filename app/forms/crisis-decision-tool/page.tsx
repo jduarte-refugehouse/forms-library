@@ -307,9 +307,21 @@ export default function CrisisDecisionTool() {
           {list(q.signs.items)}
         </div>
       )}
+      {q.moreSigns && (
+        <details className="rounded-lg border-l-4 border-red-700 bg-red-50 p-4">
+          <summary className={`cursor-pointer rounded text-lg font-semibold text-red-900 ${FOCUS}`}>{q.moreSigns.heading}</summary>
+          <div className="mt-3">{list(q.moreSigns.items)}</div>
+        </details>
+      )}
+      {q.soonSigns && (
+        <details className="rounded-lg border border-gray-300 p-4">
+          <summary className={summaryClass}>{q.soonSigns.heading}</summary>
+          <div className="mt-3">{list(q.soonSigns.items)}</div>
+        </details>
+      )}
       <div className="space-y-3">{q.options.map(optionButton)}</div>
       {talkPanel()}
-      {morePanel([...(q.signs?.items ?? []), ...(q.notes ?? [])])}
+      {morePanel([...(q.signs?.items ?? []), ...(q.moreSigns?.items ?? []), ...(q.soonSigns?.items ?? []), ...(q.notes ?? [])])}
     </>
   )
 
