@@ -1,10 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { AlertTriangle, ArrowLeft, ChevronRight, ClipboardCopy, MessageSquare, Phone, Printer, RotateCcw, Shield } from "lucide-react"
+import { AlertTriangle, ArrowLeft, ChevronRight, ClipboardCopy, FileText, Link2, MessageSquare, Phone, Printer, RotateCcw, Shield } from "lucide-react"
 import {
   BABY,
+  CRISIS,
   MORE,
+  PREVENT,
+  PREVENT_OPTIONS,
   RESOURCES,
   CONTACTS,
   FOLLOWS,
@@ -102,6 +105,10 @@ export default function CrisisDecisionTool() {
   const hereRef = useRef("start")
   hereRef.current = here()
   useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("go")
+    if (want && STEPS[want]) setTrail([{ step: want, label: "Opened from a link", at: clock(new Date()) }])
+  }, [])
+  useEffect(() => {
     record({ type: "open" })
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a")
@@ -148,7 +155,7 @@ export default function CrisisDecisionTool() {
   }
 
   const summary = () => {
-    const lines = ["CRISIS SUMMARY (preview tool, not a filed report)", `Prepared: ${clock(new Date())}`]
+    const lines = ["SUMMARY (preview tool, not a filed report)", `Prepared: ${clock(new Date())}`]
     if (pkg) lines.push(`Service package: ${PACKAGES.find((p) => p.id === pkg)?.label}`)
     if (baby) lines.push(BABY.label)
     if (trail.length) lines.push("", "What was selected:", ...trail.map((t) => `- ${t.at}: ${t.label}`))
@@ -159,6 +166,16 @@ export default function CrisisDecisionTool() {
     if (tried.length) lines.push("", "What was tried:", ...tried.map(([k, v]) => `- ${k}: ${v}`))
     if (notes.text) lines.push("", "Notes:", notes.text)
     return lines.join("\n")
+  }
+  // A link to this screen. It names the screen and nothing else: no notes, no choices, no child.
+  const copyLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?go=${stepId}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setStatus("Link copied. It opens this screen. It does not carry your notes.")
+    } catch {
+      setStatus(`Your browser blocked copying. The link is ${url}`)
+    }
   }
   const copy = async () => {
     try {
@@ -280,9 +297,9 @@ export default function CrisisDecisionTool() {
     </fieldset>
   )
 
-  const strategyPicker = () => (
+  const strategyPicker = (groups?: string[]) => (
     <div className="space-y-4">
-      {STRATEGIES.map((g) => (
+      {STRATEGIES.filter((g) => !groups || groups.includes(g.group)).map((g) => (
         <div key={g.group}>
           <h4 className="mb-2 font-semibold text-gray-900">{g.group}</h4>
           <ul className="space-y-2">
@@ -467,13 +484,21 @@ export default function CrisisDecisionTool() {
 
         <div className="space-y-6">
         <section>
-          <h3 className="mb-3 text-xl font-semibold text-gray-900">Do this now</h3>
+          <h3 className="mb-3 text-xl font-semibold text-gray-900">{o.prevention ? "Reminders" : "Do this now"}</h3>
           {list(o.now, true)}
         </section>
 
+        {o.strategies && o.strategiesOpen && (
+          <section className="rounded-lg border-2 border-green-700 bg-green-50 p-4">
+            <h3 className="text-xl font-semibold text-gray-900">TBRI® strategies to try</h3>
+            <p className="mb-3 mt-1 text-base text-gray-800">Mark what you tried and whether it helped. It goes into your summary.</p>
+            {strategyPicker(o.strategyGroups)}
+          </section>
+        )}
+
         {o.next && (
           <section className="space-y-3 print:hidden">
-            <h3 className="text-xl font-semibold text-gray-900">What is happening now?</h3>
+            <h3 className="text-xl font-semibold text-gray-900">{o.prevention ? "What next?" : "What is happening now?"}</h3>
             {o.next.map(optionButton)}
           </section>
         )}
@@ -491,17 +516,19 @@ export default function CrisisDecisionTool() {
             <div className="mt-3">{list(HOLDS)}</div>
           </details>
         )}
-        {o.strategies && (
+        {o.strategies && !o.strategiesOpen && (
           <details className="group rounded-lg border border-gray-300 p-4">
             <summary className={summaryClass}>TBRI® strategies to try, and what helped</summary>
             <div className="mt-3">{strategyPicker()}</div>
           </details>
         )}
 
-        <section>
-          <h3 className="mb-3 text-xl font-semibold text-gray-900">When everyone is safe</h3>
-          {list(o.after)}
-        </section>
+        {o.after.length > 0 && (
+          <section>
+            <h3 className="mb-3 text-xl font-semibold text-gray-900">{o.prevention ? "Afterward" : "When everyone is safe"}</h3>
+            {list(o.after)}
+          </section>
+        )}
 
         {staff.length > 0 && (
           <details className="group rounded-lg border border-gray-300 p-4">
@@ -566,10 +593,16 @@ export default function CrisisDecisionTool() {
 
               {talkPanel()}
 
-              <section>
-                <h2 ref={heading} tabIndex={-1} className="mb-3 text-xl font-semibold text-gray-900 outline-none">
-                  What is happening?
+              <section className="rounded-lg border-2 border-green-700 bg-white p-4">
+                <h2 ref={heading} tabIndex={-1} className="text-xl font-semibold text-gray-900 outline-none">
+                  {PREVENT.title}
                 </h2>
+                <p className="mb-3 mt-1 text-base text-gray-800">{PREVENT.intro}</p>
+                <div className="grid gap-3 md:grid-cols-2">{PREVENT_OPTIONS.map(optionButton)}</div>
+              </section>
+
+              <section>
+                <h2 className="mb-3 text-xl font-semibold text-gray-900">{CRISIS.title}</h2>
                 <div className="grid gap-3 md:grid-cols-2">{START_OPTIONS.map(optionButton)}</div>
               </section>
 
@@ -602,7 +635,7 @@ export default function CrisisDecisionTool() {
 
           {step?.kind === "outcome" && (
             <details className="group rounded-lg border border-gray-300 p-4 print:hidden">
-              <summary className={summaryClass}>Keep notes for your report</summary>
+              <summary className={summaryClass}>{step.prevention ? "Keep your own notes" : "Keep notes for your report"}</summary>
               <div className="mt-3 space-y-5">
                 <p className="rounded bg-purple-50 p-3 text-base">
                   Nothing you enter is saved or sent. Copy or print it before you close this page. Leave out names.
@@ -638,8 +671,14 @@ export default function CrisisDecisionTool() {
                       <ClipboardCopy size={18} aria-hidden="true" /> Copy summary
                     </button>
                     <button type="button" onClick={() => window.print()} className={smallButton}>
-                      <Printer size={18} aria-hidden="true" /> Print
+                      <Printer size={18} aria-hidden="true" /> Print this page
                     </button>
+                    <button type="button" onClick={copyLink} className={smallButton}>
+                      <Link2 size={18} aria-hidden="true" /> Copy a link to this screen
+                    </button>
+                    <a href="/forms/crisis-decision-tool/sheet" target="_blank" rel="noopener noreferrer" className={smallButton}>
+                      <FileText size={18} aria-hidden="true" /> Blank tracking sheet
+                    </a>
                   </>
                 )}
               </div>

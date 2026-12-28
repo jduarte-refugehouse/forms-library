@@ -195,6 +195,12 @@ export interface Outcome {
   strategies?: boolean
   /** Nothing is wrong yet: show the steps before the call list. */
   stepsFirst?: boolean
+  /** A strategies-and-reminders screen, not a crisis screen: calmer headings. */
+  prevention?: boolean
+  /** Show the TBRI strategies open, as part of the screen, not in a closed panel. */
+  strategiesOpen?: boolean
+  /** Show only these strategy groups (Connecting, Empowering, Correcting). Absent = all three. */
+  strategyGroups?: string[]
   next?: Option[]
 }
 
@@ -370,6 +376,12 @@ const TRAINING_REF: Item = {
 // different words. These lines put them together by level: connect and talk it
 // through while the child can think, say less and give room as it climbs, and
 // come back to connection and a plan afterward.
+const REPAIR: Item[] = [
+  { text: "Wait until you are both calm. Then talk it through in the child's words: what happened and what was hard. Listen without judging.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
+  { text: "Keep the child and the behavior apart: the behavior was not okay, and the child is still wanted here.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
+  { text: "Make a plan together: what the child wanted, what they tried, and what they will try next time. Practice it once, as a re-do.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
+  { text: "Go back to the normal routine with something you enjoy together.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
+]
 const STEADY: Item = {
   text: "Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.",
   src: "Crisis Training Curriculum, Module 1; FC-04.1 §2.1",
@@ -392,8 +404,24 @@ const USE_PLAN: Item = {
 // The paths
 // ---------------------------------------------------------------------------
 
+// Strategies and reminders: the prevention half of the tool, shown first.
+// Jeannie, 12/28/2026: "I want this to be a resource where we are able to direct
+// caregivers early on for strategy and reminders."
+export const PREVENT = {
+  title: "Strategies and reminders",
+  intro: "For any day. You do not need a crisis to use this.",
+}
+export const PREVENT_OPTIONS: Option[] = [
+  { label: "Build connection every day", detail: "Small things that make hard moments rarer", to: "tbriConnect", tone: "green" },
+  { label: "A hard moment is coming", detail: "A visit, court, an appointment, a change, bedtime, a known trigger", to: "tbriPrepare", tone: "green" },
+  { label: "I see it building", detail: "Early signs. Nothing is wrong yet", to: "level12", tone: "green" },
+  { label: "The child will not do what I ask", detail: "Refusing, arguing or pushing limits. No one is in danger", to: "tbriCorrect", tone: "green" },
+  { label: "After a hard moment", detail: "Repairing, and planning for next time", to: "tbriRepair", tone: "green" },
+  { label: "I am worn down myself", detail: "Reminders for the caregiver", to: "tbriCaregiver", tone: "green" },
+]
+export const CRISIS = { title: "Something is happening now" }
+
 export const START_OPTIONS: Option[] = [
-  { label: "Nothing is wrong yet, but I see it building", detail: "Early signs, a known trigger, or a hard day ahead", to: "level12", tone: "green" },
   { label: "Medical", detail: "Injury, illness, seizure, medicine question", to: "medical", tone: "plain" },
   { label: "Behavior", detail: "Child is upset, escalating, or aggressive", to: "behavior", tone: "plain" },
   { label: "Suicide, self-harm or mental health", detail: "Wanting to die, self-harm, seeing or hearing things, panic", to: "mental", tone: "plain" },
@@ -633,13 +661,133 @@ export const STEPS: Record<string, Step> = {
       { label: "Level 1 or 2: Calm, or A Little Unsure", detail: "Thinking is clear or mostly clear", to: "level12", tone: "green" },
     ],
   },
+  tbriConnect: {
+    kind: "outcome",
+    title: "Build connection every day",
+    tone: "green",
+    stepsFirst: true,
+    prevention: true,
+    contacts: ["rh"],
+    strategies: true,
+    strategiesOpen: true,
+    strategyGroups: ["Connecting"],
+    now: [
+      { text: "Connect before you ask for anything: a greeting, eye level, a warm voice.", src: "TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1" },
+      { text: "Check in through the day, not only when something is wrong.", src: "Crisis Training Curriculum, Module 1" },
+      { text: "Spend a few minutes on something the child chooses. Play counts.", src: "TBRI Training Curriculum, Connecting Principles" },
+      { text: "Read the child's mood before you give a direction.", src: "Crisis Training Curriculum, Module 1" },
+      { text: "Notice your own mood first. A calm adult is what calms a child.", src: "TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1" },
+      USE_PLAN,
+    ],
+    after: [],
+    staff: [],
+    next: [
+      { label: "A hard moment is coming", to: "tbriPrepare", tone: "green" },
+      { label: "I see it building", to: "level12", tone: "yellow" },
+    ],
+  },
+  tbriPrepare: {
+    kind: "outcome",
+    title: "Get ahead of a hard moment",
+    tone: "green",
+    stepsFirst: true,
+    prevention: true,
+    contacts: ["rh"],
+    strategies: true,
+    strategiesOpen: true,
+    strategyGroups: ["Empowering"],
+    now: [
+      { text: "Food, water and rest first. Offer a snack and a drink before the hard part.", src: "TBRI Training Curriculum, Empowering Principles" },
+      { text: "Say what is coming, and when: \"In ten minutes we leave for the visit.\" Then give a second warning.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+      { text: "Keep the routine. If today is different, say how.", src: "TBRI Training Curriculum, Empowering Principles" },
+      { text: "Offer two choices you can live with, so the child has a say.", src: "TBRI Training Curriculum, Correcting Principles; Crisis Training Curriculum, Module 1" },
+      { text: "Have something ready that helps this child settle: something to hold, music, movement, a quiet spot.", src: "TBRI Training Curriculum, Empowering Principles" },
+      { text: "Practice the calming skill now, while things are calm. It is not learned in the middle of a hard moment.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+      { text: "If a known trigger is coming, such as a visit, court or an anniversary, tell the Case Specialist ahead of time.", src: "FC-04.1 §1.2" },
+      USE_PLAN,
+      ...IDD_CALM,
+    ],
+    after: [],
+    staff: [],
+    next: [
+      { label: "I see it building", to: "level12", tone: "yellow" },
+      { label: "It is getting bigger", to: "level", tone: "orange" },
+    ],
+  },
+  tbriCorrect: {
+    kind: "outcome",
+    title: "Correct without losing the connection",
+    tone: "green",
+    stepsFirst: true,
+    prevention: true,
+    contacts: ["rh"],
+    strategies: true,
+    strategiesOpen: true,
+    strategyGroups: ["Connecting", "Correcting"],
+    now: [
+      { text: "Check the need first: hungry, tired, scared, overwhelmed? Behavior is often a need the child cannot say.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+      { text: "Get close and calm. Use few words and a warm, firm voice.", src: "TBRI Training Curriculum, Correcting Principles" },
+      { text: "Share power: offer two choices, or ask for a compromise.", src: "TBRI Training Curriculum, Correcting Principles" },
+      { text: "Offer a re-do: \"Try that again with respect.\" Practice the right way once, then let it go.", src: "TBRI Training Curriculum, Correcting Principles" },
+      { text: "Start with the lightest response that works. Playful first. Add structure only if you need it.", src: "TBRI Training Curriculum, Correcting Principles" },
+      { text: "Correct the behavior, not the child. Keep it short, and about what to do next.", src: "TBRI Training Curriculum, Correcting Principles" },
+      { text: "When it is done, it is done. Come back to connection.", src: "TBRI Training Curriculum, Correcting Principles" },
+      SERIOUS,
+      USE_PLAN,
+      ...IDD_CALM,
+    ],
+    after: [],
+    staff: [],
+    next: [
+      { label: "I see it building", to: "level12", tone: "yellow" },
+      { label: "It is getting bigger", to: "level", tone: "orange" },
+    ],
+  },
+  tbriRepair: {
+    kind: "outcome",
+    title: "Repair, and plan for next time",
+    tone: "green",
+    stepsFirst: true,
+    prevention: true,
+    contacts: ["rh"],
+    now: [
+      { text: "Reconnect first: \"We're okay. I still care about you.\" Offer water and a snack.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
+      ...REPAIR,
+      { text: "Tell the Case Specialist what set it off and what helped, so it goes into the child's plan.", src: "FC-04.1 §7.1, §1.2" },
+    ],
+    after: [],
+    staff: [],
+    next: [
+      { label: "It was a crisis. Show me the follow-up steps", to: "afterCrisis", tone: "plain" },
+      { label: "A restraint was used", to: "restraint", tone: "plain" },
+    ],
+  },
+  tbriCaregiver: {
+    kind: "outcome",
+    title: "Take care of yourself too",
+    tone: "green",
+    stepsFirst: true,
+    prevention: true,
+    contacts: ["rh"],
+    now: [
+      { text: "Notice your own signs: a short temper, dread, trouble sleeping. They are common in this work, and they are a signal, not a failing.", src: "TBRI Training Curriculum, Caring for the caregiver" },
+      { text: "Step away for a few minutes when another adult can cover.", src: "TBRI Training Curriculum, Caring for the caregiver" },
+      { text: "Keep one or two daily practices that work for you: a walk, quiet time, a call to a friend, sleep.", src: "TBRI Training Curriculum, Caring for the caregiver" },
+      { text: "Ask for support early. You do not need a crisis to call the Case Specialist.", src: "FC-04.1 §7.1; Refuge House practice, 12/28/2026" },
+    ],
+    after: [],
+    staff: [],
+    next: [{ label: "I need to talk it through with someone now", to: "unsureCall", tone: "plain" }],
+  },
   level12: {
     kind: "outcome",
     title: "Stay close and check in",
     tone: "green",
     stepsFirst: true,
+    prevention: true,
     contacts: ["rh"],
     strategies: true,
+    strategiesOpen: true,
     now: [
       { text: "Check in often. Connect before you ask for anything.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
       { text: "Meet the need early: food, water, rest, movement, quiet.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
@@ -668,6 +816,7 @@ export const STEPS: Record<string, Step> = {
     tone: "yellow",
     contacts: ["rh"],
     strategies: true,
+    strategiesOpen: true,
     now: [
       STEADY,
       { text: "Give space, and keep one calm person nearby.", src: "FC-04.1 §2.1" },
@@ -780,10 +929,7 @@ export const STEPS: Record<string, Step> = {
     ],
     after: [
       WRITE_IT_UP,
-      { text: "Wait until you are both calm. Then talk it through in the child's words: what happened and what was hard. Listen without judging.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
-      { text: "Keep the child and the behavior apart: the behavior was not okay, and the child is still wanted here.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
-      { text: "Make a plan together: what the child wanted, what they tried, and what they will try next time. Practice it once, as a re-do.", src: "Crisis Training Curriculum, Module 1; FC-16.06, Training" },
-      { text: "Go back to the normal routine with something you enjoy together.", src: "FC-04.1 §7.1; Crisis Training Curriculum, Module 1" },
+      ...REPAIR,
       { text: "Ask for support for yourself. A Refuge House debrief with you is due within 24 hours.", src: "FC-04.1 §7.1" },
       { text: "If alcohol or drugs played a part, say so plainly and without blame.", src: "FC-04.1 §4.3", only: ["su"] },
       STASS_WRITE,

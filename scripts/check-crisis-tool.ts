@@ -5,14 +5,14 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
+import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, PREVENT_OPTIONS, START_OPTIONS, STEPS, TALK, type Item } from "../app/forms/crisis-decision-tool/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
 
 // 1. Links resolve, and every screen can be reached from the start.
 const seen = new Set<string>()
-const queue = ["danger", ...START_OPTIONS.map((o) => o.to)]
+const queue = ["danger", ...PREVENT_OPTIONS.map((o) => o.to), ...START_OPTIONS.map((o) => o.to)]
 while (queue.length) {
   const id = queue.shift() as string
   if (seen.has(id)) continue
@@ -53,7 +53,7 @@ checkItems("holds", HOLDS)
 
 // 3. Package rules that must hold on every crisis screen.
 const has = (items: Item[], p: string, re: RegExp) => items.some((i) => (!i.only || i.only.includes(p as never)) && re.test(i.text))
-const NOT_A_CRISIS = new Set(["level12", "medicalRoutine", "home911", "homeProblem"])
+const NOT_A_CRISIS = new Set(["level12", "medicalRoutine", "home911", "homeProblem", "tbriConnect", "tbriPrepare", "tbriCorrect", "tbriRepair", "tbriCaregiver"])
 for (const [id, s] of Object.entries(STEPS)) {
   if (s.kind !== "outcome" || NOT_A_CRISIS.has(id)) continue
   if (!has(s.now, "tffc", /Licensed Therapist/)) fail(`${id}: TFFC must bring in the On-Call Licensed Therapist`)
@@ -77,7 +77,7 @@ const walk = (id: string, visited: string[]) => {
   if (s.kind === "outcome") routes++
   for (const o of s.kind === "question" ? s.options : s.next ?? []) walk(o.to, [...visited, id])
 }
-for (const s of ["danger", ...START_OPTIONS.map((o) => o.to)]) walk(s, [])
+for (const s of ["danger", ...PREVENT_OPTIONS.map((o) => o.to), ...START_OPTIONS.map((o) => o.to)]) walk(s, [])
 
 if (errors.length) {
   console.error(errors.join("\n"))
@@ -98,6 +98,7 @@ const out: string[] = [
   "## Start",
   "",
   "- Someone is in danger right now → `danger`",
+  ...PREVENT_OPTIONS.map((o) => `- Strategies and reminders: ${o.label} → \`${o.to}\``),
   ...START_OPTIONS.map((o) => `- ${o.label} → \`${o.to}\``),
   "",
   "## On the start screen and every question screen",
