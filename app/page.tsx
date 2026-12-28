@@ -327,9 +327,9 @@ export default function FormDirectory() {
     },
     {
       id: "crisis-decision-tool",
-      title: "Crisis Decision Tool (Preview)",
+      title: "Crisis Prevention and Decision Tool (Preview)",
       description:
-        "Crisis decision support for foster parents and staff: medical, behavioral, mental health, substance, missing-child and abuse paths, with package-specific steps. In testing, not yet in use.",
+        "Crisis prevention and decision support for foster parents and staff: early signs, medical, behavioral, mental health, substance, missing-child and abuse paths, with package-specific steps. In testing, not yet in use.",
       icon: Shield,
       category: "Crisis Support",
       status: "draft",

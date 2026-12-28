@@ -327,9 +327,9 @@ export default function CrisisDecisionTool() {
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="flex items-center gap-2 text-2xl font-bold">
-              <Shield aria-hidden="true" /> Crisis Decision Tool
+              <Shield aria-hidden="true" /> Crisis Prevention and Decision Tool
             </h1>
-            <p className="mt-1 text-base">Crisis decision support for Refuge House foster parents and staff</p>
+            <p className="mt-1 text-base">Crisis prevention and decision support for Refuge House foster parents and staff</p>
           </div>
           {trail.length > 0 && (
             <button type="button" onClick={startOver} className="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white px-4 py-2 font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white print:hidden">

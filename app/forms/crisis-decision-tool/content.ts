@@ -1,4 +1,4 @@
-// Crisis Decision Tool: every word, number, time limit and path lives in this file.
+// Crisis Prevention and Decision Tool: every word, number, time limit and path lives in this file.
 // page.tsx only draws what is here. To change an instruction, change it here.
 //
 // RULES FOR EDITING
@@ -261,6 +261,7 @@ const USE_PLAN: Item = {
 // ---------------------------------------------------------------------------
 
 export const START_OPTIONS: Option[] = [
+  { label: "Nothing is wrong yet, but I see it building", detail: "Early signs, a known trigger, or a hard day ahead", to: "level12", tone: "green" },
   { label: "Medical", detail: "Injury, illness, seizure, medicine question", to: "medical", tone: "plain" },
   { label: "Behavior", detail: "Child is upset, escalating, or aggressive", to: "behavior", tone: "plain" },
   { label: "Suicide, self-harm or mental health", detail: "Wanting to die, self-harm, seeing or hearing things, panic", to: "mental", tone: "plain" },
